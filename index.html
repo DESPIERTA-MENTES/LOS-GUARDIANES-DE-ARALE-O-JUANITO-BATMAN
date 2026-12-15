@@ -1,0 +1,4016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PARA LOS 500 DE MI CASA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Chakra+Petch:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-epic: 'Cinzel', serif;
+            --font-gamer: 'Chakra Petch', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-gamer);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(6, 182, 212, 0.16), transparent 38%),
+                radial-gradient(circle at 82% 15%, rgba(245, 158, 11, 0.16), transparent 42%),
+                linear-gradient(180deg, #060913 0%, #0b1120 55%, #05070e 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-epic { font-family: var(--font-epic); letter-spacing: 0.04em; }
+        .font-gamer { font-family: var(--font-gamer); }
+
+        /* Paneles Obsidiana AAA / Esports Brawler */
+        .pro-panel {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94) 0%, rgba(7, 11, 22, 0.97) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.32);
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.78),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                inset 0 0 28px rgba(6, 182, 212, 0.07);
+            backdrop-filter: blur(14px);
+        }
+        .pro-panel-gold {
+            background: linear-gradient(160deg, rgba(20, 27, 45, 0.95) 0%, rgba(9, 13, 24, 0.98) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.48);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.8),
+                0 0 24px rgba(245, 158, 11, 0.14),
+                inset 0 1px 0 rgba(254, 243, 199, 0.2);
+        }
+        .btn-pro {
+            position: relative;
+            transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.65), 0 10px 22px rgba(0, 0, 0, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .btn-pro:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+        .btn-pro:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.7);
+        }
+        .hero-slot {
+            transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(155deg, rgba(17, 24, 39, 0.95), rgba(8, 12, 22, 0.95));
+            border: 1.5px solid rgba(71, 85, 105, 0.45);
+        }
+        .hero-slot:hover {
+            border-color: rgba(56, 189, 248, 0.7);
+            transform: translateY(-2px);
+        }
+        .hero-slot.selected {
+            border-color: #fbbf24;
+            background: linear-gradient(155deg, rgba(30, 41, 59, 0.98), rgba(17, 24, 39, 0.98));
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.38), inset 0 0 14px rgba(251, 191, 36, 0.16);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* Botones Arcade Táctiles Tipo Consola */
+        .arcade-pad {
+            background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.85), rgba(9, 13, 24, 0.9));
+            border: 2px solid rgba(148, 163, 184, 0.45);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255,255,255,0.2);
+            backdrop-filter: blur(6px);
+            touch-action: none;
+        }
+        .arcade-pad.pressed {
+            transform: scale(0.91);
+            border-color: #38bdf8;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+            background: rgba(14, 116, 144, 0.75);
+        }
+        @keyframes flashCam {
+            0% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+        .cam-flash { animation: flashCam 0.38s ease-out forwards; }
+
+        @keyframes slideFeed {
+            0% { opacity: 0; transform: translateX(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        .kill-item { animation: slideFeed 0.22s ease-out forwards; }
+
+        /* Scrollbar fino para grilla en pantallas chicas */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.45); border-radius: 9999px; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- CABECERA PRO ESPORTS -->
+    <header id="top-bar" class="w-full px-3 sm:px-6 py-2.5 bg-slate-950/90 border-b border-cyan-500/25 sticky top-0 z-30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 p-0.5 shadow-lg shadow-amber-500/20">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-xl sm:text-2xl">
+                        ⚔️
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-2xl font-epic font-black tracking-wider bg-gradient-to-r from-amber-200 via-amber-400 to-cyan-300 bg-clip-text text-transparent leading-none">
+                            LOS GUARDIANES DE ARALE O JUANITO BATMAN
+                        </h1>
+                        <span class="hidden md:inline-block bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-widest">
+                            OCHOCHENTOS
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">Plataformas &amp; Combate Multijugador en Tiempo Real • 5 Etapas • 10 Héroes</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div id="header-room-pill" class="hidden items-center gap-2 bg-slate-900 border border-amber-400/60 px-3 py-1 rounded-lg text-xs font-bold">
+                    <span class="text-slate-400">SALA</span>
+                    <span id="header-room-code" class="text-amber-300 font-black tracking-widest text-sm">----</span>
+                </div>
+                <button id="btn-audio-top" type="button" class="btn-pro bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 px-3 py-1.5 rounded-lg text-xs font-bold">
+                    🔊 AUDIO
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR DE PANTALLAS DE MENÚ -->
+    <main id="menu-wrapper" class="flex-1 w-full max-w-7xl mx-auto p-3 sm:p-5 flex items-center justify-center">
+
+        <!-- 1. PANTALLA PRINCIPAL: ROSTRO EN VIVO + 10 HÉROES + MODOS DE JUEGO -->
+        <section id="view-home" class="w-full pro-panel rounded-2xl p-4 sm:p-6">
+            <!-- Banner de Invitación Automática (?room=XXXX) -->
+            <div id="invite-banner" class="hidden mb-5 pro-panel-gold rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">⚡</span>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Invitación de Arena Detectada</p>
+                        <p class="text-sm sm:text-base font-bold text-white">Sala Multijugador <span id="invite-code-lbl" class="text-cyan-300 font-black tracking-widest text-lg">----</span> lista para entrar</p>
+                    </div>
+                </div>
+                <button id="btn-accept-invite" type="button" class="btn-pro w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black px-6 py-2.5 rounded-xl text-sm">
+                    🚀 Entrar a la Sala Ahora
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- COLUMNA IZQUIERDA: CABINA FOTOGRÁFICA PRO Y VISTA PREVIA DEL GUERRERO -->
+                <div class="lg:col-span-4 pro-panel-gold rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-black uppercase tracking-widest text-amber-400">Scanner Facial Pro</span>
+                            <span id="selected-hero-badge" class="text-[11px] font-bold bg-amber-400/15 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-md">
+                                Caballero Dorado
+                            </span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-epic font-black text-white">Tu Rostro en el Héroe</h2>
+                        <p id="cam-status-lbl" class="text-xs text-slate-300 mt-0.5">
+                            Captura tu cara con la cámara para que todos te vean combatir en la arena.
+                        </p>
+                    </div>
+
+                    <!-- Visor grande del Héroe (~240x240) + Cámara Circular Espejada con Casco -->
+                    <div class="relative w-60 h-60 mx-auto my-2 flex items-center justify-center">
+                        <div class="absolute inset-3 rounded-full bg-gradient-to-b from-cyan-500/10 to-amber-500/10 border border-cyan-400/20"></div>
+                        <canvas id="hero-showcase-canvas" width="240" height="240" class="w-60 h-60 relative z-10"></canvas>
+
+                        <!-- Vista de Cámara en Vivo con Accesorio del Héroe Superpuesto -->
+                        <div id="cam-live-box" class="hidden absolute inset-3 rounded-full overflow-hidden border-4 border-cyan-400 bg-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.45)] z-20">
+                            <video id="cam-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+                            <canvas id="cam-helmet-canvas" width="216" height="216" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                            <div id="cam-flash-overlay" class="pointer-events-none opacity-0 absolute inset-0 bg-white"></div>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Cámara WebRTC + Fallback Móvil Directo -->
+                    <div class="space-y-2">
+                        <div id="cam-idle-controls" class="space-y-2">
+                            <button id="btn-open-cam" type="button" class="btn-pro w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black text-xs sm:text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 border border-cyan-300/40">
+                                <span>📷</span>
+                                <span id="lbl-open-cam">Activar Cámara en Vivo</span>
+                            </button>
+                            <div class="flex gap-2">
+                                <label for="input-face-file" class="btn-pro flex-1 cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-center">
+                                    <span>📱</span>
+                                    <span>Cámara Móvil / Galería</span>
+                                </label>
+                                <input id="input-face-file" type="file" accept="image/*" capture="user" class="hidden">
+
+                                <button id="btn-clear-face" type="button" class="hidden btn-pro bg-rose-700 hover:bg-rose-600 border border-rose-400/40 text-white font-bold text-xs py-2.5 px-3 rounded-xl">
+                                    🔄 Avatar Pro
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="cam-active-controls" class="hidden space-y-2">
+                            <button id="btn-snap-face" type="button" class="btn-pro w-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm py-2.5 px-4 rounded-xl flex items-center justify-center gap-2">
+                                <span>⚡</span>
+                                <span>¡Capturar Rostro!</span>
+                            </button>
+                            <div class="flex gap-2">
+                                <label for="input-face-file" class="btn-pro flex-1 cursor-pointer bg-slate-800 border border-slate-600 text-white font-bold text-xs py-2 px-3 rounded-xl text-center">
+                                    📱 Subir Foto
+                                </label>
+                                <button id="btn-cancel-cam" type="button" class="btn-pro bg-slate-700 text-slate-200 font-bold text-xs py-2 px-4 rounded-xl">
+                                    ✕ Cerrar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <canvas id="face-crop-canvas" width="96" height="96" class="hidden"></canvas>
+                </div>
+
+                <!-- COLUMNA DERECHA: NOMBRE, 10 PERSONAJES PRO, CONFIGURACIÓN DE COMBATE Y SALAS -->
+                <div class="lg:col-span-8 flex flex-col justify-between space-y-4">
+                    <!-- Nombre de Jugador + Reglas de Empuje + Etapa Inicial -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-5">
+                            <label for="inp-gamer-name" class="block text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1">
+                                Nombre de Guerrero
+                            </label>
+                            <div class="flex gap-1.5">
+                                <input id="inp-gamer-name" type="text" maxlength="14" placeholder="Ej: TitanLeo, SofiPro..."
+                                    class="w-full bg-slate-950 text-white font-bold text-sm px-3.5 py-2.5 rounded-xl border border-slate-600 focus:outline-none focus:border-cyan-400">
+                                <button id="btn-rand-name" type="button" class="btn-pro bg-slate-800 border border-slate-600 text-amber-300 px-3 rounded-xl text-sm" title="Nombre Épico Aleatorio">
+                                    🎲
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-4">
+                            <label for="sel-combat-mode" class="block text-[11px] font-black uppercase tracking-wider text-amber-300 mb-1">
+                                Modo de Combate Arena
+                            </label>
+                            <select id="sel-combat-mode" class="w-full bg-slate-950 text-amber-200 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-amber-500/50 focus:outline-none focus:border-amber-400">
+                                <option value="arena">⚔️ Combate Arena (Empujones)</option>
+                                <option value="chaos">💥 Caos Total (Súper Empujones)</option>
+                                <option value="coop">🛡️ Cooperativo (Sin Empujarse)</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <label for="sel-start-stage" class="block text-[11px] font-black uppercase tracking-wider text-emerald-300 mb-1">
+                                Etapa Inicial (1-5)
+                            </label>
+                            <select id="sel-start-stage" class="w-full bg-slate-950 text-emerald-200 font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl border border-emerald-500/50 focus:outline-none focus:border-emerald-400">
+                                <option value="0">1. Murallas del Alba</option>
+                                <option value="1">2. Bosque Cristal</option>
+                                <option value="2">3. Forja de Lava</option>
+                                <option value="3">4. Hielo Eterno</option>
+                                <option value="4">5. Rey Dragón</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grilla de 10 Héroes Seleccionables -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">
+                                Selecciona tu Campeón (10 Clases con Arma Única)
+                            </span>
+                            <span id="hero-weapon-info" class="text-xs font-bold text-amber-300">
+                                Arma: Espada Solar ⚔️
+                            </span>
+                        </div>
+                        <div id="heroes-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <!-- Generado dinámicamente con los 10 personajes -->
+                        </div>
+                    </div>
+
+                    <!-- Resumen rápido de Controles Pro -->
+                    <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-800 border border-slate-600 text-cyan-300 font-black px-2 py-0.5 rounded">W / ESPACIO</span>
+                            <span class="text-slate-300">Salto y Doble Salto</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-800 border border-slate-600 text-amber-300 font-black px-2 py-0.5 rounded">J / Z</span>
+                            <span class="text-slate-300">Ataque Arma ⚔️</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-800 border border-slate-600 text-rose-400 font-black px-2 py-0.5 rounded">K / X / SHIFT</span>
+                            <span class="text-slate-300">Empujón Dash 💥</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-slate-800 border border-slate-600 text-purple-300 font-black px-2 py-0.5 rounded">S / ABAJO</span>
+                            <span class="text-slate-300">Pisotón Aéreo ⬇️</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones Principales de Acción -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="btn-arcade-bots" type="button" class="btn-pro bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-slate-950 font-black text-sm sm:text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5 border border-cyan-200/60">
+                            <span class="text-xl">⚡</span>
+                            <span>¡Jugar Ahora! (Arcade vs Bots Pro)</span>
+                        </button>
+
+                        <button id="btn-host-room" type="button" class="btn-pro bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-black text-sm sm:text-base py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5 border border-amber-200/60">
+                            <span class="text-xl">🏰</span>
+                            <span>Crear Sala Multijugador (QR / Link)</span>
+                        </button>
+                    </div>
+
+                    <!-- Unirse con Código de 4 letras -->
+                    <div class="pt-2.5 border-t border-slate-800 flex flex-col sm:flex-row gap-2.5">
+                        <input id="inp-room-code" type="text" maxlength="4" placeholder="CÓDIGO SALA (Ej: K9R4)"
+                            class="w-full sm:w-56 uppercase text-center tracking-[0.25em] bg-slate-950 text-amber-300 font-black text-base px-4 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-amber-400">
+                        <button id="btn-join-code" type="button" class="btn-pro flex-1 bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 font-black text-sm py-2.5 px-5 rounded-xl">
+                            🔑 Conectar a Sala Existente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SALA DE ESPERA MULTIJUGADOR (QR + ROSTER EN VIVO + SELECTOR DE ETAPA/MODO) -->
+        <section id="view-lobby" class="hidden w-full max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Panel QR y Enlace -->
+                <div class="lg:col-span-4 pro-panel-gold rounded-2xl p-5 flex flex-col items-center text-center justify-between">
+                    <div class="w-full">
+                        <span class="inline-block bg-amber-400/15 border border-amber-400/50 text-amber-300 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                            Conexión Simultánea Multi-Dispositivo
+                        </span>
+                        <p class="text-xs text-slate-400">Código de Arena:</p>
+                        <div id="lobby-code-big" class="text-4xl font-black tracking-[0.25em] text-amber-300 bg-slate-950 py-2.5 px-5 rounded-xl border border-amber-400/50 my-2">
+                            ----
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl shadow-2xl my-2 w-48 h-48 flex items-center justify-center border-2 border-amber-400">
+                        <img id="lobby-qr-image" alt="QR de la Sala" class="w-40 h-40 object-contain">
+                        <div id="lobby-qr-fallback" class="hidden text-slate-900 text-center p-2">
+                            <div class="text-3xl mb-1">📱</div>
+                            <p class="text-xs font-extrabold">Abre el enlace del juego e ingresa:</p>
+                            <p id="lobby-qr-code-txt" class="text-xl font-black text-amber-600 tracking-widest mt-1">----</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full space-y-2 mt-2">
+                        <p class="text-xs text-slate-300">Escanea con celular o tablet, o envía el enlace directo:</p>
+                        <button id="btn-copy-room-url" type="button" class="btn-pro w-full bg-cyan-500 text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs">
+                            🔗 Copiar Link Directo de Invitación
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Escenario Pre-Partida en Vivo -->
+                <div class="lg:col-span-8 pro-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-xl font-epic font-black text-white">Guerreros Conectados</h3>
+                                <p id="lobby-settings-summary" class="text-xs text-cyan-300 font-bold">
+                                    Etapa 1: Murallas del Alba • Combate Arena
+                                </p>
+                            </div>
+                            <span id="lobby-count-badge" class="bg-slate-900 border border-cyan-400/40 text-cyan-300 px-3.5 py-1 rounded-lg text-xs font-black">
+                                1 Guerrero
+                            </span>
+                        </div>
+
+                        <!-- Canvas interactivo de calentamiento -->
+                        <div class="relative w-full h-64 rounded-xl overflow-hidden border border-slate-700 bg-slate-950 mb-4">
+                            <canvas id="lobby-stage-canvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-2.5 right-2.5 flex gap-1.5">
+                                <button type="button" class="emote-btn btn-pro bg-slate-900/90 border border-slate-600 px-2.5 py-1 rounded-lg text-base" data-emote="⚔️">⚔️</button>
+                                <button type="button" class="emote-btn btn-pro bg-slate-900/90 border border-slate-600 px-2.5 py-1 rounded-lg text-base" data-emote="🔥">🔥</button>
+                                <button type="button" class="emote-btn btn-pro bg-slate-900/90 border border-slate-600 px-2.5 py-1 rounded-lg text-base" data-emote="😂">😂</button>
+                                <button type="button" class="emote-btn btn-pro bg-slate-900/90 border border-slate-600 px-2.5 py-1 rounded-lg text-base" data-emote="👑">👑</button>
+                            </div>
+                        </div>
+
+                        <!-- Opciones rápidas para el Anfitrión -->
+                        <div id="lobby-host-config" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                            <select id="lobby-sel-stage" class="bg-slate-950 text-emerald-300 font-bold text-xs px-3 py-2.5 rounded-xl border border-slate-700">
+                                <option value="0">Etapa 1: Murallas del Alba</option>
+                                <option value="1">Etapa 2: Ruinas del Bosque Cristal</option>
+                                <option value="2">Etapa 3: Forja del Dragón de Lava</option>
+                                <option value="3">Etapa 4: Fortaleza de Hielo Eterno</option>
+                                <option value="4">Etapa 5: Trono del Rey Dragón</option>
+                            </select>
+                            <select id="lobby-sel-combat" class="bg-slate-950 text-amber-300 font-bold text-xs px-3 py-2.5 rounded-xl border border-slate-700">
+                                <option value="arena">⚔️ Combate Arena (Empujones Normal)</option>
+                                <option value="chaos">💥 Caos Total (Súper Empujones x1.6)</option>
+                                <option value="coop">🛡️ Cooperativo (Sin Empujarse)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div id="lobby-host-btns" class="flex flex-col sm:flex-row gap-2.5">
+                            <button id="btn-add-lobby-bot" type="button" class="btn-pro sm:w-52 bg-slate-800 border border-cyan-400/50 text-cyan-300 font-black py-3 px-4 rounded-xl text-xs">
+                                🤖 + Agregar Bot Rival
+                            </button>
+                            <button id="btn-launch-online" type="button" class="btn-pro flex-1 bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 text-slate-950 font-black text-base sm:text-lg py-3 px-6 rounded-xl">
+                                🚀 ¡INICIAR BATALLA EN LA ARENA!
+                            </button>
+                        </div>
+                        <div id="lobby-guest-msg" class="hidden bg-slate-950/90 border border-amber-400/40 rounded-xl p-3 text-center text-amber-300 font-bold text-xs">
+                            ⏳ Esperando a que el Anfitrión inicie la Etapa... ¡Usa los emojis para retar a tus amigos!
+                        </div>
+                        <button id="btn-exit-lobby" type="button" class="w-full text-slate-400 hover:text-white text-xs font-bold py-1">
+                            ← Volver al Selector de Campeón y Cámara
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PANTALLA DE RESULTADOS DE ETAPA / PODIO FINAL DE CAMPAÑA -->
+        <section id="view-results" class="hidden w-full max-w-4xl pro-panel-gold rounded-2xl p-5 sm:p-8 text-center relative overflow-hidden">
+            <canvas id="results-fx-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+            <div class="relative z-10">
+                <span id="res-subtitle" class="inline-block bg-amber-400/20 border border-amber-400/60 text-amber-300 text-xs font-black uppercase tracking-widest px-3.5 py-1 rounded-full mb-2">
+                    ETAPA COMPLETADA
+                </span>
+                <h2 id="res-title" class="text-2xl sm:text-4xl font-epic font-black text-white mb-1">
+                    ¡PORTAL REAL DESBLOQUEADO!
+                </h2>
+                <p id="res-desc" class="text-slate-300 text-xs sm:text-sm mb-5">
+                    Clasificación de Puntos, Llaves Rúnicas y Derribos de Plataforma (KOs)
+                </p>
+
+                <!-- Tabla/Tarjetas Pro de Clasificación con Fotos Reales -->
+                <div id="res-standings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-left"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button id="btn-next-stage" type="button" class="btn-pro bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 text-slate-950 font-black text-base sm:text-lg py-3.5 px-8 rounded-xl">
+                        ⚡ AVANZAR A LA SIGUIENTE ETAPA →
+                    </button>
+                    <button id="btn-res-home" type="button" class="btn-pro bg-slate-800 border border-slate-600 text-white font-bold text-sm py-3.5 px-6 rounded-xl">
+                        🏠 Menú Principal
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. VISTA DE JUEGO ARENA PRO A PANTALLA COMPLETA -->
+    <div id="view-arena" class="hidden fixed inset-0 w-screen h-screen bg-slate-950 z-40 overflow-hidden">
+        <canvas id="arena-canvas" class="block w-full h-full"></canvas>
+
+        <!-- HUD SUPERIOR PROFESIONAL (3 ZONAS: TARJETAS DE BATALLA | OBJETIVO ETAPA | KILL-FEED & CONTROLES) -->
+        <div class="fixed top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2 pointer-events-none z-50">
+
+            <!-- ZONA IZQUIERDA: TARJETAS DE BATALLA EN VIVO (FOTOS, ESTABILIDAD, PUNTOS Y KOs) -->
+            <div id="hud-fighter-cards" class="flex flex-col sm:flex-row flex-wrap gap-1.5 max-w-[42vw]">
+                <!-- Actualizado dinámicamente -->
+            </div>
+
+            <!-- ZONA CENTRAL: PANEL DE ETAPA, LLAVES RÚNICAS Y PROGRESO -->
+            <div class="pro-panel-gold rounded-xl px-3.5 py-2 flex flex-col items-center text-center shadow-2xl min-w-[175px] sm:min-w-[270px]">
+                <div class="flex items-center gap-2 text-[10px] sm:text-xs font-black tracking-wider text-amber-300 uppercase">
+                    <span id="hud-stage-tag">ETAPA 1/5 • MURALLAS DEL ALBA</span>
+                </div>
+                <div class="flex items-center gap-3 mt-1">
+                    <div class="flex items-center gap-1 bg-slate-950/90 border border-amber-400/50 px-2.5 py-0.5 rounded-lg">
+                        <span class="text-sm">🔑</span>
+                        <span id="hud-keys-counter" class="font-black text-xs sm:text-sm text-amber-300">0/3</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-slate-950/90 border border-cyan-400/40 px-2.5 py-0.5 rounded-lg">
+                        <span class="text-sm">💎</span>
+                        <span id="hud-score-self" class="font-black text-xs sm:text-sm text-cyan-300">0</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-1 bg-slate-950/90 border border-rose-400/40 px-2.5 py-0.5 rounded-lg">
+                        <span class="text-sm">💥</span>
+                        <span id="hud-kos-self" class="font-black text-xs sm:text-sm text-rose-300">0 KO</span>
+                    </div>
+                </div>
+                <!-- Barra de progreso hacia el Portal -->
+                <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-1.5 border border-slate-700/80">
+                    <div id="hud-portal-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 w-0 transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- ZONA DERECHA: BOTONES DE SISTEMA + KILL FEED EN VIVO -->
+            <div class="flex flex-col items-end gap-2">
+                <div class="flex items-center gap-1.5 pointer-events-auto">
+                    <div class="hidden md:flex items-center gap-1 bg-slate-950/85 border border-slate-700 rounded-xl px-2 py-1">
+                        <button type="button" class="emote-btn hover:scale-125 transition px-1 text-base" data-emote="⚔️">⚔️</button>
+                        <button type="button" class="emote-btn hover:scale-125 transition px-1 text-base" data-emote="🔥">🔥</button>
+                        <button type="button" class="emote-btn hover:scale-125 transition px-1 text-base" data-emote="😂">😂</button>
+                        <button type="button" class="emote-btn hover:scale-125 transition px-1 text-base" data-emote="👑">👑</button>
+                    </div>
+                    <button id="btn-audio-hud" type="button" class="btn-pro bg-slate-900/90 border border-slate-700 text-amber-300 w-9 h-9 rounded-xl text-sm">
+                        🔊
+                    </button>
+                    <button id="btn-leave-arena" type="button" class="btn-pro bg-rose-700/90 hover:bg-rose-600 border border-rose-400/40 text-white px-3 h-9 rounded-xl font-black text-xs">
+                        SALIR
+                    </button>
+                </div>
+
+                <!-- Kill-Feed / Eventos de Combate -->
+                <div id="hud-kill-feed" class="flex flex-col items-end gap-1 max-w-[250px] sm:max-w-[310px]"></div>
+            </div>
+        </div>
+
+        <!-- CARTEL CINEMATOGRÁFICO DE PRESENTACIÓN DE ETAPA -->
+        <div id="stage-banner-overlay" class="hidden fixed inset-x-0 top-24 flex justify-center pointer-events-none z-50 px-4">
+            <div class="pro-panel-gold rounded-2xl px-7 py-4 text-center border-2 border-amber-400 shadow-[0_0_50px_rgba(245,158,11,0.35)]">
+                <p id="banner-stage-num" class="text-xs font-black uppercase tracking-[0.3em] text-cyan-300">ETAPA 1 DE 5</p>
+                <h3 id="banner-stage-title" class="text-2xl sm:text-4xl font-epic font-black text-white my-0.5">MURALLAS DEL ALBA</h3>
+                <p id="banner-stage-goal" class="text-xs sm:text-sm font-bold text-amber-300">🔑 Consigue 3 Llaves Rúnicas y domina las plataformas</p>
+            </div>
+        </div>
+
+        <!-- CONTROLES TÁCTILES ARCADE PRO (CRUCETA IZQUIERDA + 4 BOTONES DE CONSOLA A LA DERECHA) -->
+        <div class="fixed bottom-3.5 left-3.5 right-3.5 flex items-end justify-between pointer-events-none z-50">
+            <!-- Cruceta Izquierda / Derecha -->
+            <div class="flex items-center gap-2.5 pointer-events-auto">
+                <button id="pad-left" type="button" class="arcade-pad w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl text-cyan-300 font-black">
+                    ◀
+                </button>
+                <button id="pad-right" type="button" class="arcade-pad w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl text-cyan-300 font-black">
+                    ▶
+                </button>
+            </div>
+
+            <!-- Cluster de Combate y Salto tipo Consola Pro -->
+            <div class="grid grid-cols-2 gap-2 sm:gap-2.5 pointer-events-auto items-end">
+                <!-- Ataque con Arma -->
+                <button id="pad-attack" type="button" class="arcade-pad relative overflow-hidden w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full border-amber-400/80 flex flex-col items-center justify-center">
+                    <div id="cd-attack" class="absolute bottom-0 inset-x-0 bg-amber-400/35 h-0 transition-all"></div>
+                    <span class="text-xl sm:text-2xl leading-none relative z-10">⚔️</span>
+                    <span class="text-[9px] sm:text-[10px] font-black text-amber-300 mt-0.5 relative z-10">ATAQUE</span>
+                </button>
+
+                <!-- Salto / Doble Salto -->
+                <button id="pad-jump" type="button" class="arcade-pad w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full border-cyan-400/90 bg-cyan-950/60 flex flex-col items-center justify-center">
+                    <span class="text-xl sm:text-2xl leading-none">🚀</span>
+                    <span class="text-[10px] font-black text-cyan-200 mt-0.5">SALTAR</span>
+                </button>
+
+                <!-- Pisotón / Aplastón -->
+                <button id="pad-slam" type="button" class="arcade-pad w-14 h-14 sm:w-16 sm:h-16 rounded-full border-purple-400/75 flex flex-col items-center justify-center justify-self-end">
+                    <span class="text-lg sm:text-xl leading-none">⬇️</span>
+                    <span class="text-[9px] font-black text-purple-200">PISOTÓN</span>
+                </button>
+
+                <!-- Empujón Épico / Dash Bash -->
+                <button id="pad-dash" type="button" class="arcade-pad relative overflow-hidden w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full border-rose-400/85 flex flex-col items-center justify-center">
+                    <div id="cd-dash" class="absolute bottom-0 inset-x-0 bg-rose-500/40 h-0 transition-all"></div>
+                    <span class="text-xl sm:text-2xl leading-none relative z-10">💥</span>
+                    <span class="text-[9px] sm:text-[10px] font-black text-rose-300 mt-0.5 relative z-10">EMPUJÓN</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE SISTEMA PRO (SIN ALERT NATIVO) -->
+    <div id="pro-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="pro-panel-gold rounded-2xl max-w-sm w-full p-6 text-center">
+            <div id="modal-ico" class="text-4xl mb-2">⚡</div>
+            <h3 id="modal-ttl" class="text-xl font-epic font-black text-amber-300 mb-2">AVISO</h3>
+            <p id="modal-txt" class="text-slate-200 text-xs sm:text-sm mb-5 font-semibold"></p>
+            <button id="btn-modal-close" type="button" class="btn-pro w-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black py-2.5 rounded-xl text-sm">
+                ENTENDIDO
+            </button>
+        </div>
+    </div>
+
+    <!-- MOTOR COMPLETO AUTOCONTENIDO -->
+    <script type="module">
+        // =========================================================================
+        // 1. MOTOR DE AUDIO PRO SINTETIZADO (Web Audio API - Golpes, Espadas, KOs)
+        // =========================================================================
+        class ProSoundEngine {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+            unlock() {
+                try {
+                    if (!this.ctx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (AC) this.ctx = new AC();
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                } catch (e) {}
+            }
+            tone(f1, f2, dur = 0.14, type = 'sawtooth', vol = 0.13, delay = 0) {
+                if (!this.enabled) return;
+                try {
+                    this.unlock();
+                    if (!this.ctx) return;
+                    const t = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(f1, t);
+                    if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), t + dur);
+                    gain.gain.setValueAtTime(vol, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + dur);
+                } catch (e) {}
+            }
+            ui() { this.tone(580, 860, 0.06, 'triangle', 0.1); }
+            jump() { this.tone(220, 560, 0.14, 'sine', 0.13); }
+            doubleJump() { this.tone(420, 960, 0.16, 'triangle', 0.13); }
+            swing() { this.tone(480, 150, 0.12, 'sawtooth', 0.12); }
+            dash() { this.tone(180, 720, 0.18, 'sawtooth', 0.15); }
+            hit() {
+                this.tone(160, 48, 0.16, 'square', 0.18);
+                this.tone(320, 90, 0.11, 'sawtooth', 0.14);
+            }
+            slam() { this.tone(140, 38, 0.24, 'square', 0.2); }
+            ko() {
+                this.tone(240, 55, 0.28, 'sawtooth', 0.2);
+                [523, 659, 784, 1046].forEach((n, i) => this.tone(n, n, 0.11, 'triangle', 0.13, 0.05 + i * 0.05));
+            }
+            key() { [587, 880, 1174, 1567].forEach((n, i) => this.tone(n, n, 0.16, 'triangle', 0.15, i * 0.06)); }
+            gem() { this.tone(980, 1480, 0.1, 'triangle', 0.11); }
+            chest() { [440, 554, 659, 880].forEach((n, i) => this.tone(n, n, 0.15, 'triangle', 0.15, i * 0.07)); }
+            spring() { this.tone(170, 980, 0.26, 'sine', 0.16); }
+            shutter() { this.tone(1200, 380, 0.07, 'square', 0.12); this.tone(760, 1280, 0.12, 'triangle', 0.12, 0.07); }
+            stageClear() { [523, 659, 784, 1046, 1318, 1567].forEach((n, i) => this.tone(n, n, 0.22, 'triangle', 0.16, i * 0.09)); }
+        }
+        const sfx = new ProSoundEngine();
+
+        // =========================================================================
+        // 2. LOS 10 CAMPEONES GRANDES CON CASCOS Y ARMAS ANIMADAS
+        // =========================================================================
+        const HEROES = [
+            { id: 'knight',   name: 'Caballero Dorado', weapon: 'Espada Solar',     icon: '🛡️', primary: '#f59e0b', secondary: '#92400e', accent: '#fef08a', cape: '#dc2626', projColor: '#fde047' },
+            { id: 'mage',     name: 'Maga Astral',      weapon: 'Bastón Cósmico',   icon: '🧙‍♀️', primary: '#a855f7', secondary: '#581c87', accent: '#38bdf8', cape: '#ec4899', projColor: '#e879f9' },
+            { id: 'ninja',    name: 'Ninja Sombra',     weapon: 'Katana Relámpago', icon: '🥷', primary: '#38bdf8', secondary: '#0f172a', accent: '#22d3ee', cape: '#e11d48', projColor: '#38bdf8' },
+            { id: 'dragon',   name: 'Dragón Ígneo',     weapon: 'Garras de Fuego',  icon: '🐉', primary: '#ef4444', secondary: '#7f1d1d', accent: '#fbbf24', cape: '#f97316', projColor: '#fb923c' },
+            { id: 'valkyrie', name: 'Valquiria Real',   weapon: 'Lanza Celestial',  icon: '👑', primary: '#f472b6', secondary: '#831843', accent: '#fde047', cape: '#38bdf8', projColor: '#f9a8d4' },
+            { id: 'viking',   name: 'Vikingo Trueno',   weapon: 'Martillo Mjolnir', icon: '🪓', primary: '#60a5fa', secondary: '#1e3a8a', accent: '#e2e8f0', cape: '#b45309', projColor: '#93c5fd' },
+            { id: 'cyborg',   name: 'Cyborg Titán',     weapon: 'Cañón de Plasma',  icon: '🤖', primary: '#06b6d4', secondary: '#164e63', accent: '#a3e635', cape: '#3b82f6', projColor: '#22d3ee' },
+            { id: 'archer',   name: 'Arquero Élfico',   weapon: 'Arco Élfico',      icon: '🏹', primary: '#10b981', secondary: '#064e3b', accent: '#fde047', cape: '#15803d', projColor: '#34d399' },
+            { id: 'pirate',   name: 'Pirata Corsario',  weapon: 'Sable Pirata',     icon: '🏴‍☠️', primary: '#fb7185', secondary: '#4c0519', accent: '#fbbf24', cape: '#1e293b', projColor: '#fda4af' },
+            { id: 'fairy',    name: 'Hada Guardiana',   weapon: 'Cetro de Luz',     icon: '🧚', primary: '#a3e635', secondary: '#14532d', accent: '#fef08a', cape: '#38bdf8', projColor: '#bef264' }
+        ];
+
+        const PRO_NAMES = [
+            'TitanLeo', 'SofiValkiria', 'MateoDraco', 'LunaShinobi',
+            'MaxTrueno', 'ZoeAstral', 'NicoPlasma', 'EmmaCorsaria',
+            'GaelDorado', 'MiaCeleste', 'LucasFenix', 'ValenPro'
+        ];
+
+        // =========================================================================
+        // 3. ESTADO DE APLICACIÓN, MULTIJUGADOR Y CACHÉ DE ROSTROS
+        // =========================================================================
+        const state = {
+            screen: 'home', // home | lobby | arena | results
+            uid: 'p_' + Math.random().toString(36).slice(2, 9),
+            name: '',
+            heroId: 'knight',
+            faceData: '',
+            roomCode: '',
+            isHost: true,
+            isOffline: true,
+            combatMode: 'arena', // arena | chaos | coop
+            stageIndex: 0,
+            remotePlayers: {},
+            bots: [],
+            sharedKeys: [],
+            pendingHits: {},
+            lastNetSync: 0
+        };
+
+        const faceImgCache = new Map();
+        function getCachedFace(dataUrl) {
+            if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image')) return null;
+            if (faceImgCache.has(dataUrl)) return faceImgCache.get(dataUrl);
+            const img = new Image();
+            img.src = dataUrl;
+            faceImgCache.set(dataUrl, img);
+            if (faceImgCache.size > 40) {
+                const k = faceImgCache.keys().next().value;
+                faceImgCache.delete(k);
+            }
+            return img;
+        }
+
+        function showModal(ico, ttl, txt) {
+            document.getElementById('modal-ico').textContent = ico;
+            document.getElementById('modal-ttl').textContent = ttl;
+            document.getElementById('modal-txt').textContent = txt;
+            document.getElementById('pro-modal').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 4. RENDERIZADOR PRO DE LOS 10 PERSONAJES GRANDES (~88x112 px, Cabeza ~58 px)
+        // =========================================================================
+        const FEET_Y = 48;
+        const HEAD_Y = -18;
+        const HEAD_R = 29; // 58 px de diámetro para que la cara real se vea súper nítida
+
+        function drawHeroHeadgear(ctx, hero, hy, R, time = 0) {
+            ctx.save();
+            ctx.translate(0, hy);
+
+            switch (hero.id) {
+                case 'knight': {
+                    // Yelmo Real Dorado abierto para enmarcar el rostro
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 7.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, R + 1, Math.PI * 0.77, Math.PI * 2.23);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#b45309';
+                    ctx.beginPath();
+                    ctx.roundRect(-R - 3, -R - 7, (R + 3) * 2, 13, 6);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fef08a';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Cresta real roja y oro
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.moveTo(-8, -R - 7);
+                    ctx.quadraticCurveTo(4, -R - 30, 18, -R - 6);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'mage': {
+                    // Sombrero Arcano Estelar
+                    ctx.save();
+                    ctx.translate(0, -R + 6);
+                    ctx.fillStyle = '#581c87';
+                    ctx.beginPath();
+                    ctx.moveTo(-27, 2);
+                    ctx.quadraticCurveTo(-4, -40, -14, -45);
+                    ctx.quadraticCurveTo(14, -33, 27, 2);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(-24, -4, 48, 5.5);
+
+                    ctx.fillStyle = '#7e22ce';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 3, R + 13, 7, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fde047';
+                    ctx.beginPath();
+                    ctx.arc(0, -15, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    break;
+                }
+                case 'ninja': {
+                    // Cinta Shinobi con placa metálica y lazos al viento
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 7;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, R + 1, Math.PI * 0.8, Math.PI * 2.2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#e11d48';
+                    ctx.beginPath();
+                    ctx.roundRect(-R - 2, -R - 3, (R + 2) * 2, 11, 4);
+                    ctx.fill();
+
+                    // Placa shinobi cian
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.beginPath();
+                    ctx.roundRect(-12, -R - 1, 24, 7, 2);
+                    ctx.fill();
+
+                    const tail = Math.sin(time * 0.018) * 5;
+                    ctx.strokeStyle = '#e11d48';
+                    ctx.lineWidth = 4.5;
+                    ctx.beginPath();
+                    ctx.moveTo(-R, -R + 2);
+                    ctx.lineTo(-R - 16, -R - 4 + tail);
+                    ctx.moveTo(-R, -R + 5);
+                    ctx.lineTo(-R - 14, -R + 9 - tail);
+                    ctx.stroke();
+                    break;
+                }
+                case 'dragon': {
+                    // Capucha con Cuernos de Dragón Ígneo
+                    ctx.strokeStyle = '#dc2626';
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, R + 1, Math.PI * 0.75, Math.PI * 2.25);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.moveTo(-18, -R + 3); ctx.lineTo(-30, -R - 19); ctx.lineTo(-7, -R - 1);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(18, -R + 3); ctx.lineTo(30, -R - 19); ctx.lineTo(7, -R - 1);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f97316';
+                    ctx.beginPath();
+                    ctx.moveTo(-6, -R - 2); ctx.lineTo(0, -R - 17); ctx.lineTo(6, -R - 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'valkyrie': {
+                    // Corona Alada Celestial
+                    ctx.save();
+                    ctx.translate(0, -R + 4);
+                    ctx.fillStyle = '#facc15';
+                    ctx.beginPath();
+                    ctx.moveTo(-22, 3);
+                    ctx.lineTo(-16, -15);
+                    ctx.lineTo(-6, -6);
+                    ctx.lineTo(0, -23);
+                    ctx.lineTo(6, -6);
+                    ctx.lineTo(16, -15);
+                    ctx.lineTo(22, 3);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Alas blancas a los costados
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.beginPath();
+                    ctx.moveTo(-22, 4); ctx.quadraticCurveTo(-39, -12, -31, -24); ctx.lineTo(-18, -3);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(22, 4); ctx.quadraticCurveTo(39, -12, 31, -24); ctx.lineTo(18, -3);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                    break;
+                }
+                case 'viking': {
+                    // Casco Vikingo de Hierro con Cuernos Blancos
+                    ctx.save();
+                    ctx.translate(0, -R + 7);
+                    ctx.fillStyle = '#475569';
+                    ctx.beginPath();
+                    ctx.arc(0, 2, R + 1, Math.PI, 0);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(-R - 2, -2, (R + 2) * 2, 7);
+
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.beginPath();
+                    ctx.moveTo(-R, -1); ctx.quadraticCurveTo(-R - 18, -12, -R - 10, -27); ctx.quadraticCurveTo(-R - 2, -12, -R + 5, -3);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(R, -1); ctx.quadraticCurveTo(R + 18, -12, R + 10, -27); ctx.quadraticCurveTo(R + 2, -12, R - 5, -3);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                    break;
+                }
+                case 'cyborg': {
+                    // Casco Titán + Visor LED Neón Superior
+                    ctx.strokeStyle = '#06b6d4';
+                    ctx.lineWidth = 7;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, R + 1, Math.PI * 0.78, Math.PI * 2.22);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath();
+                    ctx.roundRect(-R - 2, -R - 5, (R + 2) * 2, 12, 5);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#a3e635';
+                    ctx.beginPath();
+                    ctx.roundRect(-16, -R - 2, 32, 6, 3);
+                    ctx.fill();
+
+                    // Antena lateral
+                    ctx.strokeStyle = '#22d3ee';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(-R - 2, -4); ctx.lineTo(-R - 8, -22);
+                    ctx.stroke();
+                    break;
+                }
+                case 'archer': {
+                    // Capucha Esmeralda Élfica con Pluma Dorada
+                    ctx.strokeStyle = '#059669';
+                    ctx.lineWidth = 7.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, R + 1, Math.PI * 0.78, Math.PI * 2.22);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#047857';
+                    ctx.beginPath();
+                    ctx.moveTo(-R, -R + 8);
+                    ctx.quadraticCurveTo(0, -R - 22, R, -R + 8);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fde047';
+                    ctx.beginPath();
+                    ctx.moveTo(12, -R - 3);
+                    ctx.quadraticCurveTo(28, -R - 25, 32, -R - 8);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'pirate': {
+                    // Tricornio de Capitán Corsario
+                    ctx.save();
+                    ctx.translate(0, -R + 7);
+                    ctx.fillStyle = '#1e293b';
+                    ctx.beginPath();
+                    ctx.moveTo(-R - 14, 4);
+                    ctx.quadraticCurveTo(-18, -24, 0, -22);
+                    ctx.quadraticCurveTo(18, -24, R + 14, 4);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#e11d48';
+                    ctx.fillRect(-R + 2, 0, (R - 2) * 2, 5);
+                    ctx.restore();
+                    break;
+                }
+                case 'fairy': {
+                    // Tiara de Cristal + Antenas de Luz
+                    ctx.save();
+                    ctx.translate(0, -R + 4);
+                    ctx.strokeStyle = '#bef264';
+                    ctx.lineWidth = 3.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 6, R - 3, Math.PI * 1.15, Math.PI * 1.85);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -17); ctx.lineTo(7, -4); ctx.lineTo(0, 2); ctx.lineTo(-7, -4);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                    break;
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawHeroWeapon(ctx, hero, swingAngle = 0) {
+            ctx.save();
+            ctx.translate(18, 17);
+            ctx.rotate(swingAngle);
+
+            switch (hero.id) {
+                case 'knight':
+                case 'pirate': {
+                    // Espada Solar / Sable
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(-3, -5, 8, 10);
+                    ctx.fillStyle = hero.id === 'knight' ? '#fef08a' : '#e2e8f0';
+                    ctx.beginPath();
+                    ctx.moveTo(3, -4);
+                    ctx.lineTo(34, -2);
+                    ctx.lineTo(38, 0);
+                    ctx.lineTo(34, 3);
+                    ctx.lineTo(3, 4);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'ninja': {
+                    // Katana Relámpago
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillRect(-4, -3, 9, 6);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.moveTo(5, -2.5);
+                    ctx.lineTo(40, -1);
+                    ctx.lineTo(36, 2.5);
+                    ctx.lineTo(5, 2.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'mage':
+                case 'fairy': {
+                    // Bastón Cósmico / Cetro de Luz
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillRect(0, -16, 5, 34);
+                    ctx.fillStyle = hero.projColor;
+                    ctx.beginPath();
+                    ctx.arc(2.5, -20, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    break;
+                }
+                case 'viking': {
+                    // Martillo Mjolnir
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(2, -10, 5, 24);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-7, -23, 24, 15, 4);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                }
+                case 'valkyrie': {
+                    // Lanza Celestial
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(-4, -2, 34, 4);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.moveTo(30, -7); ctx.lineTo(44, 0); ctx.lineTo(30, 7);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                case 'cyborg': {
+                    // Cañón de Plasma en el brazo
+                    ctx.fillStyle = '#0e7490';
+                    ctx.beginPath();
+                    ctx.roundRect(-2, -7, 26, 14, 5);
+                    ctx.fill();
+                    ctx.fillStyle = '#a3e635';
+                    ctx.beginPath();
+                    ctx.arc(23, 0, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                }
+                case 'archer': {
+                    // Arco Élfico
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 3.5;
+                    ctx.beginPath();
+                    ctx.arc(8, 0, 18, -Math.PI * 0.45, Math.PI * 0.45);
+                    ctx.stroke();
+                    break;
+                }
+                case 'dragon': {
+                    // Garras de Fuego
+                    ctx.fillStyle = '#fb923c';
+                    for (let k = -1; k <= 1; k++) {
+                        ctx.beginPath();
+                        ctx.moveTo(4, k * 4);
+                        ctx.lineTo(22, k * 6 - 2);
+                        ctx.lineTo(4, k * 4 + 3);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                    break;
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawArenaFighter(ctx, opts) {
+            const {
+                x, y, hero, facing = 1, vx = 0, vy = 0,
+                sx = 1, sy = 1, time = 0, name = '',
+                faceData = '', emote = '', emoteUntil = 0,
+                attackAnim = 0, dashAnim = 0, shieldBubble = 0,
+                powerTimer = 0, stability = 100, isLocal = false
+            } = opts;
+
+            const faceImg = faceData ? getCachedFace(faceData) : null;
+            const hasFace = !!(faceImg && faceImg.complete && faceImg.naturalWidth > 0);
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Sombra dinámica
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+            ctx.beginPath();
+            ctx.ellipse(0, FEET_Y + 3, 27 * sx, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Estela de Dash / Empujón
+            if (dashAnim > 0) {
+                ctx.fillStyle = 'rgba(244, 63, 94, 0.32)';
+                ctx.beginPath();
+                ctx.ellipse(-facing * 26, 6, 36, 26, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Aura de Potenciador de Cofre
+            if (powerTimer > 0) {
+                const rad = 60 + Math.sin(time * 0.02) * 5;
+                const g = ctx.createRadialGradient(0, 0, 14, 0, 0, rad);
+                g.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
+                g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(0, 0, rad, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.save();
+            ctx.scale(sx, sy);
+            ctx.rotate(Math.max(-0.15, Math.min(0.15, vx * 0.016)));
+
+            // 1. Cuerpo, Capa y Arma (orientados hacia donde mira)
+            ctx.save();
+            ctx.scale(facing, 1);
+
+            const wave = Math.sin(time * 0.015 + Math.abs(vx) * 0.35) * (6 + Math.min(12, Math.abs(vx) * 1.5));
+            ctx.fillStyle = hero.cape;
+            ctx.beginPath();
+            ctx.moveTo(-10, 4);
+            ctx.quadraticCurveTo(-37 - Math.abs(vx) * 1.8, 18 + wave, -31 - Math.abs(vx) * 1.5, 42 + wave * 0.4);
+            ctx.lineTo(-4, 34);
+            ctx.closePath();
+            ctx.fill();
+
+            if (hero.id === 'fairy' || hero.id === 'dragon' || hero.id === 'valkyrie') {
+                const flap = Math.sin(time * 0.026) * 7;
+                ctx.fillStyle = hero.id === 'dragon' ? 'rgba(251, 146, 60, 0.85)' : 'rgba(224, 242, 254, 0.82)';
+                ctx.beginPath();
+                ctx.ellipse(-22, 10 + flap * 0.35, 18, 9, -0.35, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            const moving = Math.abs(vx) > 0.45;
+            const stride = moving ? Math.sin(time * 0.023) * 11 : (Math.abs(vy) > 1 ? 6 : 0);
+
+            // Botas blindadas
+            ctx.fillStyle = hero.secondary;
+            ctx.beginPath();
+            ctx.roundRect(-13 - stride * 0.7, 29, 12, 16, 5);
+            ctx.roundRect(3 + stride * 0.7, 29, 12, 16, 5);
+            ctx.fill();
+
+            ctx.fillStyle = hero.accent;
+            ctx.beginPath();
+            ctx.ellipse(-7 - stride * 0.7, 44, 8, 4.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(9 + stride * 0.7, 44, 8, 4.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Armadura de Torso
+            const armor = ctx.createLinearGradient(0, 4, 0, 34);
+            armor.addColorStop(0, hero.primary);
+            armor.addColorStop(1, hero.secondary);
+            ctx.fillStyle = armor;
+            ctx.beginPath();
+            ctx.roundRect(-20, 5, 40, 28, 11);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Núcleo de pecho
+            ctx.fillStyle = hero.accent;
+            ctx.beginPath();
+            ctx.arc(3, 18, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Arma animada al atacar o hacer empujón
+            const swing = attackAnim > 0
+                ? Math.sin((1 - attackAnim / 16) * Math.PI) * 1.45 - 0.45
+                : (dashAnim > 0 ? 0.25 : Math.sin(time * 0.005) * 0.08);
+            drawHeroWeapon(ctx, hero, swing);
+
+            // Arco luminoso de corte cuando ataca
+            if (attackAnim > 4) {
+                ctx.strokeStyle = hero.projColor;
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(16, 12, 42, -0.75, 0.75);
+                ctx.stroke();
+            }
+
+            ctx.restore(); // Fin de orientación horizontal para que la foto real nunca salga invertida
+
+            // 2. GRAN ROSTRO DEL JUGADOR (Foto Real en Círculo o Rostro Pro Ilustrado)
+            const bob = moving ? Math.abs(Math.sin(time * 0.023)) * -2.2 : Math.sin(time * 0.005) * 1.4;
+            const hy = HEAD_Y + bob;
+
+            ctx.fillStyle = hero.secondary;
+            ctx.beginPath();
+            ctx.arc(0, hy, HEAD_R + 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (hasFace) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(0, hy, HEAD_R, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                ctx.drawImage(faceImg, -HEAD_R, hy - HEAD_R, HEAD_R * 2, HEAD_R * 2);
+                ctx.restore();
+
+                ctx.strokeStyle = isLocal ? '#fde047' : '#38bdf8';
+                ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                ctx.arc(0, hy, HEAD_R, 0, Math.PI * 2);
+                ctx.stroke();
+            } else {
+                ctx.save();
+                ctx.scale(facing, 1);
+                ctx.fillStyle = hero.id === 'cyborg' ? '#cbd5e1' : '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(0, hy, HEAD_R, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = hero.primary;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Ojos intensos estilo videojuego pro
+                const blink = (Math.floor(time / 170) % 27) === 0;
+                ctx.fillStyle = hero.id === 'cyborg' ? '#06b6d4' : '#0f172a';
+                if (blink) {
+                    ctx.fillRect(-10, hy - 3, 8, 2.8);
+                    ctx.fillRect(6, hy - 3, 8, 2.8);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(-5, hy - 2, 4.6, 0, Math.PI * 2);
+                    ctx.arc(10, hy - 2, 4.6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(-3.5, hy - 3.8, 1.8, 0, Math.PI * 2);
+                    ctx.arc(11.5, hy - 3.8, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Cejas heroicas y sonrisa confiada
+                ctx.strokeStyle = '#451a03';
+                ctx.lineWidth = 2.6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-10, hy - 9); ctx.lineTo(-2, hy - 7);
+                ctx.moveTo(15, hy - 9); ctx.lineTo(7, hy - 7);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(3, hy + 5, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 3. Casco / Corona / Sombrero del Campeón
+            ctx.save();
+            ctx.scale(facing, 1);
+            drawHeroHeadgear(ctx, hero, hy, HEAD_R, time);
+            ctx.restore();
+
+            ctx.restore(); // Fin squash/stretch
+
+            // Escudo burbuja de reaparición invulnerable
+            if (shieldBubble > 0) {
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.92)';
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, -2, 60, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // 4. Placa de Nombre + Barra de Estabilidad sobre el personaje
+            if (name) {
+                const ny = -90;
+                ctx.font = '800 12px "Chakra Petch", sans-serif';
+                const tw = Math.max(58, ctx.measureText(name).width + 18);
+
+                ctx.fillStyle = isLocal ? 'rgba(251, 191, 36, 0.96)' : 'rgba(15, 23, 42, 0.9)';
+                ctx.beginPath();
+                ctx.roundRect(-tw / 2, ny - 13, tw, 20, 6);
+                ctx.fill();
+
+                ctx.fillStyle = isLocal ? '#0f172a' : '#f8fafc';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(name, 0, ny - 3);
+
+                // Micro-barra de Estabilidad (Verde -> Ámbar -> Rojo cuando es fácil botarlo)
+                const stabPct = Math.max(0, Math.min(1, stability / 100));
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                ctx.fillRect(-26, ny + 9, 52, 5);
+                ctx.fillStyle = stabPct > 0.6 ? '#22c55e' : (stabPct > 0.3 ? '#f59e0b' : '#ef4444');
+                ctx.fillRect(-25, ny + 10, 50 * stabPct, 3);
+            }
+
+            // 5. Emote de Combate
+            if (emote && emoteUntil > Date.now()) {
+                const ey = -124 - Math.sin(time * 0.014) * 4;
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.roundRect(-21, ey - 17, 42, 34, 12);
+                ctx.fill();
+                ctx.stroke();
+                ctx.font = '20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(emote, 0, ey + 1);
+            }
+
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // 5. CABINA FOTOGRÁFICA PRO (WebRTC + Casco en Tiempo Real + Fallback Móvil)
+        // =========================================================================
+        const camVideo = document.getElementById('cam-video');
+        const camHelmetCanvas = document.getElementById('cam-helmet-canvas');
+        const camHelmetCtx = camHelmetCanvas.getContext('2d');
+        const faceCropCanvas = document.getElementById('face-crop-canvas');
+        const faceCropCtx = faceCropCanvas.getContext('2d');
+        let mediaStream = null;
+        let isCamOpen = false;
+
+        async function openProCamera() {
+            sfx.ui();
+            document.getElementById('cam-live-box').classList.remove('hidden');
+            document.getElementById('cam-idle-controls').classList.add('hidden');
+            document.getElementById('cam-active-controls').classList.remove('hidden');
+            document.getElementById('cam-status-lbl').textContent = 'Encuadra tus ojos y sonrisa dentro del casco y pulsa ¡Capturar Rostro!';
+            isCamOpen = true;
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('WebRTC no disponible');
+                }
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 480 } },
+                    audio: false
+                });
+                camVideo.srcObject = mediaStream;
+                await camVideo.play();
+            } catch (e) {
+                document.getElementById('cam-status-lbl').textContent = '📱 Cámara web restringida aquí: usa el botón "Subir Foto" abajo.';
+            }
+        }
+
+        function closeProCamera() {
+            try {
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(t => t.stop());
+                    mediaStream = null;
+                }
+                camVideo.srcObject = null;
+            } catch (e) {}
+            isCamOpen = false;
+            document.getElementById('cam-live-box').classList.add('hidden');
+            document.getElementById('cam-active-controls').classList.add('hidden');
+            document.getElementById('cam-idle-controls').classList.remove('hidden');
+            document.getElementById('cam-status-lbl').textContent = state.faceData
+                ? '✅ Rostro sincronizado en alta velocidad para todos los dispositivos.'
+                : 'Captura tu cara con la cámara para que todos te vean combatir en la arena.';
+            document.getElementById('lbl-open-cam').textContent = state.faceData
+                ? 'Actualizar Foto en Vivo'
+                : 'Activar Cámara en Vivo';
+            document.getElementById('btn-clear-face').classList.toggle('hidden', !state.faceData);
+        }
+
+        function cropFaceTo96(source, sw, sh, mirror = false) {
+            faceCropCanvas.width = 96;
+            faceCropCanvas.height = 96;
+            faceCropCtx.clearRect(0, 0, 96, 96);
+            const side = Math.min(sw, sh) * 0.78;
+            const sx = (sw - side) / 2;
+            const sy = (sh - side) / 2;
+
+            faceCropCtx.save();
+            if (mirror) {
+                faceCropCtx.translate(96, 0);
+                faceCropCtx.scale(-1, 1);
+            }
+            faceCropCtx.drawImage(source, sx, sy, side, side, 0, 0, 96, 96);
+            faceCropCtx.restore();
+            return faceCropCanvas.toDataURL('image/jpeg', 0.62);
+        }
+
+        function snapLiveFace() {
+            try {
+                if (!camVideo.videoWidth || !camVideo.videoHeight) {
+                    document.getElementById('input-face-file').click();
+                    return;
+                }
+                sfx.shutter();
+                const fl = document.getElementById('cam-flash-overlay');
+                fl.classList.remove('cam-flash');
+                void fl.offsetWidth;
+                fl.classList.add('cam-flash');
+
+                state.faceData = cropFaceTo96(camVideo, camVideo.videoWidth, camVideo.videoHeight, true);
+                getCachedFace(state.faceData);
+                setTimeout(() => closeProCamera(), 240);
+            } catch (e) {
+                closeProCamera();
+            }
+        }
+
+        function loadFaceFromFile(file) {
+            if (!file) return;
+            try {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        sfx.shutter();
+                        state.faceData = cropFaceTo96(img, img.naturalWidth, img.naturalHeight, false);
+                        getCachedFace(state.faceData);
+                        closeProCamera();
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            } catch (e) {}
+        }
+
+        function renderCameraHelmetGuide(now) {
+            if (!isCamOpen) return;
+            const w = camHelmetCanvas.width;
+            const h = camHelmetCanvas.height;
+            camHelmetCtx.clearRect(0, 0, w, h);
+
+            const hero = HEROES.find(c => c.id === state.heroId) || HEROES[0];
+            camHelmetCtx.save();
+            camHelmetCtx.translate(w / 2, h / 2 + 14);
+            const sc = 64 / HEAD_R;
+            camHelmetCtx.scale(sc, sc);
+            drawHeroHeadgear(camHelmetCtx, hero, 0, HEAD_R, now);
+            camHelmetCtx.restore();
+
+            // Retícula circular guía
+            camHelmetCtx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+            camHelmetCtx.setLineDash([6, 6]);
+            camHelmetCtx.lineWidth = 2;
+            camHelmetCtx.beginPath();
+            camHelmetCtx.arc(w / 2, h / 2 + 14, 65, 0, Math.PI * 2);
+            camHelmetCtx.stroke();
+            camHelmetCtx.setLineDash([]);
+        }
+
+        // =========================================================================
+        // 6. CAMPAÑA DE 5 ETAPAS ÉPICAS CON TRAMPAS, PROYECTILES, LLAVES Y DRAGÓN
+        // =========================================================================
+        function buildStageData(idx) {
+            const stages = [
+                // ETAPA 1: MURALLAS DEL ALBA
+                {
+                    index: 0,
+                    name: 'MURALLAS DEL ALBA',
+                    goalText: '🔑 Recolecta 3 Llaves Rúnicas, salta los Golems y domina los puentes',
+                    skyTop: '#090d1e', skyMid: '#1e1b4b', skyBot: '#c2410c',
+                    platFill: '#334155', platTop: '#22c55e',
+                    ice: false, lavaY: null,
+                    width: 3200, height: 1800,
+                    spawn: { x: 200, y: 1520 },
+                    portal: { x: 2940, y: 310 },
+                    platforms: [
+                        { x: 40, y: 1620, w: 820, h: 90 },
+                        { x: 960, y: 1530, w: 460, h: 44 },
+                        { x: 1520, y: 1450, w: 500, h: 44, moveX: 110, speed: 1.3 },
+                        { x: 2150, y: 1520, w: 560, h: 80 },
+                        { x: 2180, y: 1200, w: 480, h: 44 },
+                        { x: 1500, y: 1120, w: 500, h: 44 },
+                        { x: 850, y: 1050, w: 500, h: 44, moveY: 75, speed: 1.4 },
+                        { x: 200, y: 980, w: 500, h: 48 },
+                        { x: 340, y: 680, w: 480, h: 44 },
+                        { x: 960, y: 600, w: 500, h: 44, moveX: 120, speed: 1.5 },
+                        { x: 1620, y: 520, w: 520, h: 44 },
+                        { x: 2280, y: 430, w: 820, h: 80 }
+                    ],
+                    springs: [
+                        { x: 760, y: 1620, anim: 0 },
+                        { x: 2580, y: 1520, anim: 0 },
+                        { x: 320, y: 980, anim: 0 },
+                        { x: 2040, y: 520, anim: 0 }
+                    ],
+                    keys: [
+                        { id: 'k1', x: 2440, y: 1430 },
+                        { id: 'k2', x: 380, y: 890 },
+                        { id: 'k3', x: 1860, y: 430 }
+                    ],
+                    chests: [
+                        { id: 'c1', x: 1180, y: 1475, opened: false, kind: 'power' },
+                        { id: 'c2', x: 1740, y: 1065, opened: false, kind: 'speed' }
+                    ],
+                    monsters: [
+                        { id: 'm1', kind: 'golem', x: 1160, y: 1530, minX: 990, maxX: 1380, vx: 2.1, alive: true },
+                        { id: 'm2', kind: 'golem', x: 1750, y: 1120, minX: 1540, maxX: 1960, vx: -2.3, alive: true },
+                        { id: 'm3', kind: 'golem', x: 2560, y: 430, minX: 2330, maxX: 2800, vx: 2.5, alive: true }
+                    ],
+                    pendulums: [],
+                    saws: [],
+                    cannons: [],
+                    winds: [],
+                    rings: [{ x: 1460, y: 1330 }, { x: 1540, y: 410 }],
+                    boss: null
+                },
+
+                // ETAPA 2: RUINAS DEL BOSQUE CRISTAL
+                {
+                    index: 1,
+                    name: 'RUINAS DEL BOSQUE CRISTAL',
+                    goalText: '🔑 Esquiva las Mazas Oscilantes, usa el Viento Mágico y cruza puentes frágiles',
+                    skyTop: '#041b15', skyMid: '#064e3b', skyBot: '#0f766e',
+                    platFill: '#1e293b', platTop: '#2dd4bf',
+                    ice: false, lavaY: null,
+                    width: 3300, height: 1850,
+                    spawn: { x: 190, y: 1550 },
+                    portal: { x: 3000, y: 290 },
+                    platforms: [
+                        { x: 40, y: 1650, w: 740, h: 90 },
+                        { x: 900, y: 1560, w: 380, h: 42, crumbling: true, timer: 0, broken: 0 },
+                        { x: 1400, y: 1500, w: 520, h: 46 },
+                        { x: 2060, y: 1540, w: 620, h: 80 },
+                        { x: 2220, y: 1160, w: 500, h: 44 },
+                        { x: 1560, y: 1100, w: 460, h: 42, crumbling: true, timer: 0, broken: 0 },
+                        { x: 920, y: 1040, w: 500, h: 44 },
+                        { x: 200, y: 990, w: 540, h: 50 },
+                        { x: 380, y: 640, w: 520, h: 44 },
+                        { x: 1050, y: 580, w: 480, h: 42, crumbling: true, timer: 0, broken: 0 },
+                        { x: 1680, y: 510, w: 520, h: 44 },
+                        { x: 2350, y: 410, w: 840, h: 80 }
+                    ],
+                    springs: [
+                        { x: 690, y: 1650, anim: 0 },
+                        { x: 2100, y: 510, anim: 0 }
+                    ],
+                    winds: [
+                        { x: 2480, y: 1160, w: 150, h: 380 },
+                        { x: 320, y: 640, w: 150, h: 350 }
+                    ],
+                    pendulums: [
+                        { x: 1650, y: 1240, len: 195, speed: 0.0024, phase: 0 },
+                        { x: 1170, y: 780, len: 195, speed: 0.0026, phase: 1.7 },
+                        { x: 1940, y: 260, len: 185, speed: 0.0028, phase: 0.9 }
+                    ],
+                    keys: [
+                        { id: 'k1', x: 1650, y: 1410 },
+                        { id: 'k2', x: 1170, y: 950 },
+                        { id: 'k3', x: 620, y: 550 }
+                    ],
+                    chests: [
+                        { id: 'c1', x: 2340, y: 1485, opened: false, kind: 'shield' },
+                        { id: 'c2', x: 1880, y: 455, opened: false, kind: 'power' }
+                    ],
+                    monsters: [
+                        { id: 'm1', kind: 'bat', x: 1800, y: 1340, minX: 1480, maxX: 2040, vx: 2.8, alive: true },
+                        { id: 'm2', kind: 'bat', x: 860, y: 890, minX: 560, maxX: 1220, vx: -3.0, alive: true }
+                    ],
+                    saws: [],
+                    cannons: [],
+                    rings: [{ x: 1320, y: 1390 }, { x: 1560, y: 390 }],
+                    boss: null
+                },
+
+                // ETAPA 3: FORJA DEL DRAGÓN DE LAVA
+                {
+                    index: 2,
+                    name: 'FORJA DEL DRAGÓN DE LAVA',
+                    goalText: '🔥 Esquiva los Cañones de Fuego y no caigas al Río de Magma',
+                    skyTop: '#140505', skyMid: '#450a0a', skyBot: '#ea580c',
+                    platFill: '#292524', platTop: '#f97316',
+                    ice: false, lavaY: 1730,
+                    width: 3350, height: 1820,
+                    spawn: { x: 190, y: 1500 },
+                    portal: { x: 3040, y: 300 },
+                    platforms: [
+                        { x: 50, y: 1600, w: 720, h: 80 },
+                        { x: 890, y: 1520, w: 440, h: 44, moveY: 85, speed: 1.5 },
+                        { x: 1460, y: 1460, w: 500, h: 44 },
+                        { x: 2100, y: 1510, w: 620, h: 75 },
+                        { x: 2160, y: 1180, w: 520, h: 44 },
+                        { x: 1480, y: 1110, w: 500, h: 44, moveX: 130, speed: 1.6 },
+                        { x: 800, y: 1050, w: 500, h: 44 },
+                        { x: 160, y: 980, w: 500, h: 48 },
+                        { x: 260, y: 670, w: 480, h: 44 },
+                        { x: 880, y: 600, w: 520, h: 44, moveY: 80, speed: 1.6 },
+                        { x: 1550, y: 520, w: 540, h: 44 },
+                        { x: 2260, y: 420, w: 920, h: 80 }
+                    ],
+                    springs: [
+                        { x: 2560, y: 1510, anim: 0 },
+                        { x: 290, y: 980, anim: 0 },
+                        { x: 1990, y: 520, anim: 0 }
+                    ],
+                    cannons: [
+                        { x: 2680, y: 1455, dir: -1, period: 135, timer: 40, kind: 'fire' },
+                        { x: 180, y: 925, dir: 1, period: 130, timer: 85, kind: 'fire' },
+                        { x: 3120, y: 365, dir: -1, period: 115, timer: 20, kind: 'fire' }
+                    ],
+                    keys: [
+                        { id: 'k1', x: 1710, y: 1370 },
+                        { id: 'k2', x: 1050, y: 960 },
+                        { id: 'k3', x: 1140, y: 490 }
+                    ],
+                    chests: [
+                        { id: 'c1', x: 2380, y: 1125, opened: false, kind: 'power' },
+                        { id: 'c2', x: 1760, y: 465, opened: false, kind: 'speed' }
+                    ],
+                    monsters: [
+                        { id: 'm1', kind: 'golem', x: 1720, y: 1460, minX: 1500, maxX: 1920, vx: 2.5, alive: true },
+                        { id: 'm2', kind: 'golem', x: 2580, y: 420, minX: 2320, maxX: 2860, vx: -2.8, alive: true }
+                    ],
+                    pendulums: [{ x: 1220, y: 1240, len: 185, speed: 0.0027, phase: 0.4 }],
+                    saws: [],
+                    winds: [],
+                    rings: [{ x: 820, y: 1380 }, { x: 1480, y: 400 }],
+                    boss: null
+                },
+
+                // ETAPA 4: FORTALEZA DE HIELO ETERNO
+                {
+                    index: 3,
+                    name: 'FORTALEZA DE HIELO ETERNO',
+                    goalText: '❄️ Piso Helado Resbaladizo: salta las Sierras de Cristal y Torretas Gélidas',
+                    skyTop: '#020617', skyMid: '#0c4a6e', skyBot: '#38bdf8',
+                    platFill: '#1e3a8a', platTop: '#bae6fd',
+                    ice: true, lavaY: null,
+                    width: 3400, height: 1840,
+                    spawn: { x: 190, y: 1530 },
+                    portal: { x: 3080, y: 290 },
+                    platforms: [
+                        { x: 40, y: 1630, w: 780, h: 90 },
+                        { x: 940, y: 1550, w: 500, h: 44 },
+                        { x: 1560, y: 1470, w: 520, h: 44, moveX: 135, speed: 1.7 },
+                        { x: 2220, y: 1530, w: 600, h: 80 },
+                        { x: 2200, y: 1190, w: 520, h: 44 },
+                        { x: 1520, y: 1110, w: 520, h: 44 },
+                        { x: 840, y: 1040, w: 520, h: 44, moveX: 125, speed: 1.7 },
+                        { x: 160, y: 970, w: 520, h: 48 },
+                        { x: 280, y: 660, w: 500, h: 44 },
+                        { x: 920, y: 580, w: 520, h: 44 },
+                        { x: 1580, y: 500, w: 540, h: 44, moveY: 75, speed: 1.7 },
+                        { x: 2280, y: 410, w: 940, h: 80 }
+                    ],
+                    springs: [
+                        { x: 730, y: 1630, anim: 0 },
+                        { x: 2680, y: 1530, anim: 0 },
+                        { x: 280, y: 970, anim: 0 },
+                        { x: 2040, y: 500, anim: 0 }
+                    ],
+                    saws: [
+                        { x: 1190, y: 1550, minX: 980, maxX: 1400, vx: 3.1, r: 28 },
+                        { x: 1780, y: 1110, minX: 1560, maxX: 2000, vx: -3.4, r: 28 },
+                        { x: 1180, y: 580, minX: 960, maxX: 1400, vx: 3.5, r: 28 },
+                        { x: 2660, y: 410, minX: 2360, maxX: 2920, vx: -3.6, r: 30 }
+                    ],
+                    cannons: [
+                        { x: 2780, y: 1475, dir: -1, period: 130, timer: 50, kind: 'ice' },
+                        { x: 180, y: 915, dir: 1, period: 125, timer: 20, kind: 'ice' }
+                    ],
+                    keys: [
+                        { id: 'k1', x: 1190, y: 1440 },
+                        { id: 'k2', x: 1780, y: 1000 },
+                        { id: 'k3', x: 1180, y: 470 },
+                        { id: 'k4', x: 2640, y: 300 }
+                    ],
+                    chests: [
+                        { id: 'c1', x: 2440, y: 1135, opened: false, kind: 'shield' },
+                        { id: 'c2', x: 520, y: 605, opened: false, kind: 'power' }
+                    ],
+                    monsters: [
+                        { id: 'm1', kind: 'bat', x: 1100, y: 880, minX: 740, maxX: 1420, vx: 3.2, alive: true }
+                    ],
+                    pendulums: [],
+                    winds: [],
+                    rings: [{ x: 1500, y: 1340 }, { x: 840, y: 470 }],
+                    boss: null
+                },
+
+                // ETAPA 5: TRONO DEL REY DRAGÓN (JEFE FINAL + 4 LLAVES RÚNICAS)
+                {
+                    index: 4,
+                    name: 'TRONO DEL REY DRAGÓN',
+                    goalText: '👑 Esquiva las Llamas del Rey Dragón, reúne 4 Llaves Rúnicas y conquista el Trono',
+                    skyTop: '#090418', skyMid: '#3b0764', skyBot: '#be123c',
+                    platFill: '#1e1b4b', platTop: '#fbbf24',
+                    ice: false, lavaY: 1760,
+                    width: 3500, height: 1860,
+                    spawn: { x: 190, y: 1540 },
+                    portal: { x: 3160, y: 290 },
+                    platforms: [
+                        { x: 40, y: 1640, w: 780, h: 90 },
+                        { x: 940, y: 1550, w: 460, h: 44, crumbling: true, timer: 0, broken: 0 },
+                        { x: 1520, y: 1480, w: 520, h: 44, moveX: 130, speed: 1.7 },
+                        { x: 2180, y: 1540, w: 640, h: 80 },
+                        { x: 2240, y: 1200, w: 520, h: 44 },
+                        { x: 1560, y: 1120, w: 500, h: 44 },
+                        { x: 860, y: 1050, w: 520, h: 44, moveY: 85, speed: 1.7 },
+                        { x: 160, y: 980, w: 520, h: 48 },
+                        { x: 300, y: 660, w: 500, h: 44 },
+                        { x: 940, y: 580, w: 520, h: 44, crumbling: true, timer: 0, broken: 0 },
+                        { x: 1600, y: 500, w: 540, h: 44 },
+                        { x: 2300, y: 410, w: 1060, h: 85 }
+                    ],
+                    springs: [
+                        { x: 740, y: 1640, anim: 0 },
+                        { x: 2700, y: 1540, anim: 0 },
+                        { x: 290, y: 980, anim: 0 },
+                        { x: 2060, y: 500, anim: 0 }
+                    ],
+                    pendulums: [
+                        { x: 1810, y: 880, len: 190, speed: 0.0029, phase: 0.2 },
+                        { x: 1200, y: 340, len: 185, speed: 0.003, phase: 1.5 }
+                    ],
+                    saws: [
+                        { x: 2520, y: 1200, minX: 2280, maxX: 2720, vx: 3.4, r: 28 },
+                        { x: 2700, y: 410, minX: 2380, maxX: 3020, vx: -3.8, r: 30 }
+                    ],
+                    cannons: [
+                        { x: 2780, y: 1485, dir: -1, period: 120, timer: 30, kind: 'fire' }
+                    ],
+                    keys: [
+                        { id: 'k1', x: 1170, y: 1450 },
+                        { id: 'k2', x: 1810, y: 1020 },
+                        { id: 'k3', x: 540, y: 560 },
+                        { id: 'k4', x: 2740, y: 290 }
+                    ],
+                    chests: [
+                        { id: 'c1', x: 2480, y: 1485, opened: false, kind: 'power' },
+                        { id: 'c2', x: 420, y: 925, opened: false, kind: 'shield' },
+                        { id: 'c3', x: 1860, y: 445, opened: false, kind: 'speed' }
+                    ],
+                    monsters: [
+                        { id: 'm1', kind: 'golem', x: 1800, y: 1120, minX: 1590, maxX: 2020, vx: 2.8, alive: true },
+                        { id: 'm2', kind: 'bat', x: 1850, y: 360, minX: 1580, maxX: 2220, vx: -3.3, alive: true }
+                    ],
+                    winds: [],
+                    rings: [{ x: 1460, y: 1350 }, { x: 1520, y: 380 }],
+                    boss: {
+                        x: 3330, y: 260, baseY: 260,
+                        fireTimer: 95
+                    }
+                }
+            ];
+
+            const st = stages[idx % stages.length];
+            // Poblar gemas arcanas automáticamente a lo largo de las plataformas
+            st.gems = [];
+            st.platforms.forEach((p, pi) => {
+                if (pi === 0) return;
+                const count = Math.min(4, Math.floor(p.w / 145));
+                for (let g = 0; g < count; g++) {
+                    st.gems.push({
+                        id: `g_${pi}_${g}`,
+                        x: p.x + 80 + g * 125,
+                        y: p.y - 46
+                    });
+                }
+            });
+            return st;
+        }
+
+        // =========================================================================
+        // 7. FÍSICA DE PLATAFORMAS + COMBATE ARENA (ATAQUE, DASH BASH, PISOTÓN Y KO)
+        // =========================================================================
+        let stage = null;
+        let pickedGems = new Set();
+        let pickedKeys = new Set();
+        let waves = [];        // Ondas de ataque de jugadores/bots
+        let hazards = [];      // Bolas de fuego, hielo y aliento del Rey Dragón
+        let particles = [];
+        let floatingTexts = [];
+        let confetti = [];
+        const camera = { x: 0, y: 900, shake: 0 };
+        const input = { left: false, right: false, jumpHeld: false };
+        let jumpQueued = false;
+        let attackQueued = false;
+        let dashQueued = false;
+        let slamQueued = false;
+        let stageBannerTimer = null;
+
+        const player = {
+            x: 200, y: 1500,
+            vx: 0, vy: 0,
+            knockVx: 0,
+            facing: 1,
+            grounded: false,
+            coyote: 0,
+            jumpsLeft: 2,
+            sx: 1, sy: 1,
+            safePos: { x: 200, y: 1500 },
+            stability: 100,
+            score: 0,
+            kos: 0,
+            keysCount: 0,
+            attackCd: 0,
+            attackAnim: 0,
+            dashCd: 0,
+            dashTimer: 0,
+            slamming: false,
+            shieldBubble: 0,
+            powerKind: '', // power | speed | shield
+            powerTimer: 0,
+            lastHitBy: null,
+            lastHitName: '',
+            lastHitTime: 0,
+            emote: '',
+            emoteUntil: 0
+        };
+
+        function addFloatingText(x, y, text, color = '#fde047') {
+            floatingTexts.push({ x, y, vy: -1.6, text, color, life: 48 });
+        }
+
+        function spawnBurst(x, y, color, count = 14, speed = 4.5) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = 1.2 + Math.random() * speed;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(a) * sp,
+                    vy: Math.sin(a) * sp - 1,
+                    r: 2.5 + Math.random() * 3.8,
+                    color,
+                    alpha: 1
+                });
+            }
+        }
+
+        function pushKillFeed(htmlMsg, borderClass = 'border-amber-400/60') {
+            const feed = document.getElementById('hud-kill-feed');
+            const item = document.createElement('div');
+            item.className = `kill-item bg-slate-950/90 border ${borderClass} px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-100 shadow-lg`;
+            item.innerHTML = htmlMsg;
+            feed.prepend(item);
+            while (feed.children.length > 4) feed.lastChild.remove();
+            setTimeout(() => { if (item.parentNode) item.remove(); }, 4600);
+        }
+
+        function combatMultiplier() {
+            if (state.combatMode === 'coop') return 0;
+            if (state.combatMode === 'chaos') return 1.55;
+            return 1.0;
+        }
+
+        function startArenaStage(stageIdx) {
+            closeProCamera();
+            state.stageIndex = stageIdx;
+            stage = buildStageData(stageIdx);
+            stage.platforms.forEach(p => {
+                p.baseX = p.x;
+                p.baseY = p.y;
+                p.prevX = p.x;
+                p.prevY = p.y;
+            });
+
+            pickedGems = new Set();
+            pickedKeys = new Set(state.sharedKeys || []);
+            waves = [];
+            hazards = [];
+            particles = [];
+            floatingTexts = [];
+
+            player.x = stage.spawn.x;
+            player.y = stage.spawn.y;
+            player.vx = 0;
+            player.vy = 0;
+            player.knockVx = 0;
+            player.safePos = { x: stage.spawn.x, y: stage.spawn.y };
+            player.stability = 100;
+            player.attackCd = 0;
+            player.attackAnim = 0;
+            player.dashCd = 0;
+            player.dashTimer = 0;
+            player.slamming = false;
+            player.shieldBubble = 100;
+            player.powerTimer = 0;
+            player.lastHitBy = null;
+
+            state.bots.forEach((b, i) => {
+                b.x = stage.spawn.x + (i + 1) * 75;
+                b.y = stage.spawn.y;
+                b.vx = 0;
+                b.vy = 0;
+                b.knockVx = 0;
+                b.facing = 1;
+                b.grounded = false;
+                b.stability = 100;
+                b.safePos = { x: stage.spawn.x + 60, y: stage.spawn.y };
+                b.attackCd = 45 + i * 20;
+                b.dashCd = 90 + i * 25;
+                b.attackAnim = 0;
+                b.dashTimer = 0;
+                b.shieldBubble = 90;
+                b.lastHitBy = null;
+                b.lastHitName = '';
+                b.lastHitTime = 0;
+                if (stageIdx === 0) { b.score = 0; b.kos = 0; }
+            });
+
+            const ac = document.getElementById('arena-canvas');
+            ac.width = window.innerWidth;
+            ac.height = window.innerHeight;
+            camera.x = Math.max(0, player.x - ac.width / 2);
+            camera.y = Math.max(0, player.y - ac.height / 2);
+            camera.shake = 0;
+
+            document.getElementById('top-bar').classList.add('hidden');
+            document.getElementById('menu-wrapper').classList.add('hidden');
+            document.getElementById('view-arena').classList.remove('hidden');
+            state.screen = 'arena';
+
+            // Mostrar Cartel Épico de Etapa
+            document.getElementById('banner-stage-num').textContent = `ETAPA ${stage.index + 1} DE 5`;
+            document.getElementById('banner-stage-title').textContent = stage.name;
+            document.getElementById('banner-stage-goal').textContent = stage.goalText;
+            const ov = document.getElementById('stage-banner-overlay');
+            ov.classList.remove('hidden');
+            if (stageBannerTimer) clearTimeout(stageBannerTimer);
+            stageBannerTimer = setTimeout(() => ov.classList.add('hidden'), 3200);
+
+            updateHudCards();
+        }
+
+        // Aplicar un empujón / golpe a nuestro jugador local
+        function receiveKnockback(rawVx, rawVy, attackerId, attackerName, label = '¡EMPUJÓN!') {
+            if (player.shieldBubble > 0) return;
+            if (player.powerKind === 'shield' && player.powerTimer > 0) {
+                addFloatingText(player.x, player.y - 60, '🛡️ ¡BLOQUEADO!', '#38bdf8');
+                return;
+            }
+            const mult = (1 + (100 - player.stability) / 95);
+            player.knockVx = rawVx * mult;
+            player.vy = Math.min(-5, rawVy * Math.min(1.35, mult));
+            player.grounded = false;
+            player.stability = Math.max(15, player.stability - 22);
+            player.sx = 1.28;
+            player.sy = 0.76;
+            if (attackerId) {
+                player.lastHitBy = attackerId;
+                player.lastHitName = attackerName || 'Rival';
+                player.lastHitTime = Date.now();
+            }
+            camera.shake = 11;
+            sfx.hit();
+            spawnBurst(player.x, player.y, '#fbbf24', 14, 5.5);
+            addFloatingText(player.x, player.y - 55, label, '#fb7185');
+        }
+
+        // Aplicar un empujón a otro luchador (Bot o Jugador Remoto vía red)
+        function hitOtherFighter(target, isBot, baseVx, baseVy, attackLabel) {
+            const cm = combatMultiplier();
+            if (cm <= 0) return;
+            const powerMult = (player.powerKind === 'power' && player.powerTimer > 0) ? 1.45 : 1.0;
+            const fVx = baseVx * cm * powerMult;
+            const fVy = baseVy * Math.min(1.3, cm) * powerMult;
+
+            camera.shake = 10;
+            sfx.hit();
+            spawnBurst(target.x, target.y, '#fde047', 15, 5.5);
+            addFloatingText(target.x, target.y - 58, attackLabel, '#fde047');
+            player.score += 35;
+
+            if (isBot) {
+                if (target.shieldBubble > 0) return;
+                const stMult = 1 + (100 - (target.stability || 100)) / 95;
+                target.knockVx = fVx * stMult;
+                target.vy = fVy;
+                target.grounded = false;
+                target.stability = Math.max(15, (target.stability || 100) - 24);
+                target.lastHitBy = state.uid;
+                target.lastHitName = state.name || 'Tú';
+                target.lastHitTime = Date.now();
+            } else {
+                // Enviar evento de impulso directo al jugador remoto
+                sendNetworkImpulse(target.id, fVx, fVy, state.name || 'Guerrero');
+            }
+        }
+
+        function performWeaponAttack(ownerId, ownerName, x, y, facing, heroObj, isPlayer) {
+            sfx.swing();
+            waves.push({
+                ownerId,
+                ownerName,
+                x: x + facing * 34,
+                y: y + 6,
+                vx: facing * 12.5,
+                facing,
+                color: heroObj.projColor,
+                life: 18,
+                hitSet: new Set()
+            });
+
+            // Golpe cuerpo a cuerpo inmediato a enemigos patrulla y rivales cercanos
+            if (stage) {
+                stage.monsters.forEach(m => {
+                    if (m.alive && Math.hypot((x + facing * 46) - m.x, y - (m.y - 24)) < 68) {
+                        m.alive = false;
+                        m.respawn = 420;
+                        sfx.hit();
+                        spawnBurst(m.x, m.y - 22, '#fb923c', 16);
+                        if (isPlayer) {
+                            player.score += 80;
+                            addFloatingText(m.x, m.y - 45, '+80 ¡DERRIBADO!', '#4ade80');
+                        }
+                    }
+                });
+            }
+
+            if (isPlayer && combatMultiplier() > 0) {
+                const reachX = x + facing * 52;
+                state.bots.forEach(b => {
+                    if (Math.hypot(reachX - b.x, y - b.y) < 68) {
+                        hitOtherFighter(b, true, facing * 13.5, -8.5, '⚔️ ¡IMPACTO!');
+                    }
+                });
+                Object.values(state.remotePlayers).forEach(rp => {
+                    if (rp.id !== state.uid && Math.hypot(reachX - (rp.rx || rp.x), y - (rp.ry || rp.y)) < 72) {
+                        hitOtherFighter(rp, false, facing * 13.5, -8.5, '⚔️ ¡IMPACTO!');
+                    }
+                });
+            }
+        }
+
+        function updateArenaSimulation(now) {
+            if (!stage) return;
+
+            if (camera.shake > 0) camera.shake *= 0.84;
+            if (camera.shake < 0.3) camera.shake = 0;
+
+            // Regeneración gradual de estabilidad
+            if (player.stability < 100) player.stability = Math.min(100, player.stability + 0.09);
+            if (player.attackCd > 0) player.attackCd--;
+            if (player.attackAnim > 0) player.attackAnim--;
+            if (player.dashCd > 0) player.dashCd--;
+            if (player.shieldBubble > 0) player.shieldBubble--;
+            if (player.powerTimer > 0) player.powerTimer--;
+
+            // Indicadores visuales de cooldown en botones táctiles
+            document.getElementById('cd-attack').style.height = `${Math.round((player.attackCd / 24) * 100)}%`;
+            document.getElementById('cd-dash').style.height = `${Math.round((player.dashCd / 55) * 100)}%`;
+
+            // 1. Plataformas móviles y quebradizas
+            stage.platforms.forEach(p => {
+                p.prevX = p.x;
+                p.prevY = p.y;
+                if (p.moveX) p.x = p.baseX + Math.sin(now * 0.0016 * p.speed) * p.moveX;
+                if (p.moveY) p.y = p.baseY + Math.sin(now * 0.0018 * p.speed) * p.moveY;
+                if (p.crumbling) {
+                    if (p.broken > 0) {
+                        p.broken--;
+                        if (p.broken === 0) p.timer = 0;
+                    } else if (p.timer > 0) {
+                        p.timer++;
+                        if (p.timer > 46) {
+                            p.broken = 190;
+                            spawnBurst(p.x + p.w / 2, p.y + 12, '#94a3b8', 14);
+                        }
+                    }
+                }
+            });
+
+            // 2. Acciones de Combate del Jugador Local (Ataque, Dash Bash, Pisotón)
+            const myHero = HEROES.find(h => h.id === state.heroId) || HEROES[0];
+
+            if (attackQueued && player.attackCd <= 0) {
+                player.attackCd = 22;
+                player.attackAnim = 16;
+                performWeaponAttack(state.uid, state.name || 'Tú', player.x, player.y, player.facing, myHero, true);
+            }
+            attackQueued = false;
+
+            if (dashQueued && player.dashCd <= 0) {
+                player.dashCd = 54;
+                player.dashTimer = 13;
+                player.vy = -2.2;
+                player.sx = 1.3;
+                player.sy = 0.78;
+                sfx.dash();
+                spawnBurst(player.x, player.y + 10, '#fb7185', 14);
+            }
+            dashQueued = false;
+
+            if (slamQueued && !player.grounded && !player.slamming) {
+                player.slamming = true;
+                player.vy = 18.5;
+                player.sx = 0.75;
+                player.sy = 1.3;
+                sfx.swing();
+            }
+            slamQueued = false;
+
+            // 3. Movimiento Horizontal (con inercia de hielo en Etapa 4 y Dash Bash)
+            const speedBoost = (player.powerKind === 'speed' && player.powerTimer > 0) ? 1.32 : 1.0;
+            const maxSpd = 6.8 * speedBoost;
+            const accel = stage.ice ? (player.grounded ? 0.42 : 0.48) : (player.grounded ? 0.95 : 0.68);
+            const friction = stage.ice ? (player.grounded ? 0.955 : 0.94) : (player.grounded ? 0.76 : 0.91);
+
+            if (player.dashTimer > 0) {
+                player.dashTimer--;
+                player.vx = player.facing * 15.2;
+                // Colisión de Empujón Dash Bash contra Bots y Jugadores
+                if (combatMultiplier() > 0) {
+                    state.bots.forEach(b => {
+                        if (Math.hypot(player.x - b.x, player.y - b.y) < 62 && player.dashTimer > 1) {
+                            hitOtherFighter(b, true, player.facing * 17.5, -10.2, '💥 ¡MEGA EMPUJÓN!');
+                            player.dashTimer = 1;
+                        }
+                    });
+                    Object.values(state.remotePlayers).forEach(rp => {
+                        if (rp.id !== state.uid && Math.hypot(player.x - (rp.rx || rp.x), player.y - (rp.ry || rp.y)) < 64 && player.dashTimer > 1) {
+                            hitOtherFighter(rp, false, player.facing * 17.5, -10.2, '💥 ¡MEGA EMPUJÓN!');
+                            player.dashTimer = 1;
+                        }
+                    });
+                }
+            } else {
+                if (input.left) {
+                    player.vx = Math.max(-maxSpd, player.vx - accel);
+                    player.facing = -1;
+                } else if (input.right) {
+                    player.vx = Math.min(maxSpd, player.vx + accel);
+                    player.facing = 1;
+                } else {
+                    player.vx *= friction;
+                    if (Math.abs(player.vx) < 0.07) player.vx = 0;
+                }
+            }
+
+            player.knockVx *= 0.88;
+            if (Math.abs(player.knockVx) < 0.12) player.knockVx = 0;
+
+            // 4. Salto y Doble Salto
+            if (player.grounded) {
+                player.coyote = 10;
+                player.jumpsLeft = 2;
+            } else if (player.coyote > 0) {
+                player.coyote--;
+            }
+
+            if (jumpQueued) {
+                const jForce = (player.powerKind === 'speed' && player.powerTimer > 0) ? -16.4 : -14.8;
+                if (player.coyote > 0) {
+                    player.vy = jForce;
+                    player.grounded = false;
+                    player.coyote = 0;
+                    player.jumpsLeft = 1;
+                    player.slamming = false;
+                    player.sx = 0.8;
+                    player.sy = 1.22;
+                    sfx.jump();
+                    spawnBurst(player.x, player.y + FEET_Y, '#38bdf8', 9, 3.5);
+                } else if (player.jumpsLeft > 0) {
+                    player.vy = jForce * 0.94;
+                    player.jumpsLeft = 0;
+                    player.slamming = false;
+                    player.sx = 0.78;
+                    player.sy = 1.25;
+                    sfx.doubleJump();
+                    spawnBurst(player.x, player.y + FEET_Y, '#fde047', 14, 4);
+                }
+                jumpQueued = false;
+            }
+
+            // Corrientes de Viento Ascendente (Etapa 2)
+            stage.winds.forEach(w => {
+                if (player.x > w.x && player.x < w.x + w.w && player.y > w.y && player.y < w.y + w.h) {
+                    player.vy = Math.max(-11.5, player.vy - 1.05);
+                    player.jumpsLeft = Math.max(1, player.jumpsLeft);
+                }
+            });
+
+            // 5. Gravedad y Colisión con Plataformas
+            player.vy = Math.min(18.5, player.vy + 0.58);
+            const prevFeet = player.y + FEET_Y;
+            player.x = Math.max(50, Math.min(stage.width - 50, player.x + player.vx + player.knockVx));
+            player.y += player.vy;
+
+            const wasGrounded = player.grounded;
+            player.grounded = false;
+
+            stage.platforms.forEach(p => {
+                if (p.broken > 0) return;
+                const inX = (player.x + 22 > p.x) && (player.x - 22 < p.x + p.w);
+                const currFeet = player.y + FEET_Y;
+                if (inX && player.vy >= 0 && prevFeet <= p.prevY + 22 && currFeet >= p.y) {
+                    player.y = p.y - FEET_Y;
+                    player.vy = 0;
+                    player.grounded = true;
+                    player.x += (p.x - p.prevX);
+
+                    if (p.crumbling && p.timer === 0) p.timer = 1;
+                    if (!p.crumbling && !p.moveX && !p.moveY) {
+                        player.safePos = {
+                            x: Math.max(p.x + 55, Math.min(p.x + p.w - 55, player.x)),
+                            y: p.y - FEET_Y - 6
+                        };
+                    }
+
+                    if (!wasGrounded) {
+                        player.sx = 1.22;
+                        player.sy = 0.8;
+                        // Onda expansiva de Pisotón al aterrizar
+                        if (player.slamming) {
+                            player.slamming = false;
+                            camera.shake = 12;
+                            sfx.slam();
+                            spawnBurst(player.x, player.y + FEET_Y, '#c084fc', 20, 6);
+                            if (combatMultiplier() > 0) {
+                                state.bots.forEach(b => {
+                                    if (Math.hypot(player.x - b.x, player.y - b.y) < 125) {
+                                        const dir = b.x >= player.x ? 1 : -1;
+                                        hitOtherFighter(b, true, dir * 15, -11, '⬇️ ¡ONDA SÍSMICA!');
+                                    }
+                                });
+                                Object.values(state.remotePlayers).forEach(rp => {
+                                    if (rp.id !== state.uid && Math.hypot(player.x - (rp.rx || rp.x), player.y - (rp.ry || rp.y)) < 125) {
+                                        const dir = (rp.rx || rp.x) >= player.x ? 1 : -1;
+                                        hitOtherFighter(rp, false, dir * 15, -11, '⬇️ ¡ONDA SÍSMICA!');
+                                    }
+                                });
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 6. Pisotón en la cabeza estilo Mario/Smash al caer sobre otro personaje
+            if (player.vy > 1.5 && combatMultiplier() > 0) {
+                state.bots.forEach(b => {
+                    if (Math.abs(player.x - b.x) < 42 && player.y < b.y - 24 && player.y > b.y - 78) {
+                        player.vy = -14.5;
+                        player.jumpsLeft = 1;
+                        player.slamming = false;
+                        const dir = b.x >= player.x ? 1 : -1;
+                        hitOtherFighter(b, true, dir * 11, 8, '👟 ¡PISOTÓN!');
+                    }
+                });
+                Object.values(state.remotePlayers).forEach(rp => {
+                    const rx = rp.rx || rp.x;
+                    const ry = rp.ry || rp.y;
+                    if (rp.id !== state.uid && Math.abs(player.x - rx) < 42 && player.y < ry - 24 && player.y > ry - 78) {
+                        player.vy = -14.5;
+                        player.jumpsLeft = 1;
+                        player.slamming = false;
+                        const dir = rx >= player.x ? 1 : -1;
+                        hitOtherFighter(rp, false, dir * 11, 8, '👟 ¡PISOTÓN!');
+                    }
+                });
+            }
+
+            // Empujón físico ligero cuerpo a cuerpo cuando se chocan en la plataforma
+            if (combatMultiplier() > 0) {
+                state.bots.forEach(b => {
+                    const dx = player.x - b.x;
+                    const dy = player.y - b.y;
+                    if (Math.abs(dx) < 38 && Math.abs(dy) < 54) {
+                        const push = (dx >= 0 ? 1 : -1) * 1.45;
+                        player.x += push;
+                        b.x -= push;
+                    }
+                });
+            }
+
+            player.sx += (1 - player.sx) * 0.2;
+            player.sy += (1 - player.sy) * 0.2;
+
+            // 7. Ring-Out / Caída al Vacío o Lava (Otorga KO al atacante y reaparece en burbuja)
+            const fellOut = player.y > stage.height + 40 || (stage.lavaY && player.y + FEET_Y > stage.lavaY + 12);
+            if (fellOut) {
+                const recentAttacker = player.lastHitBy && (Date.now() - player.lastHitTime < 6500);
+                if (recentAttacker) {
+                    const killerBot = state.bots.find(b => b.id === player.lastHitBy);
+                    if (killerBot) {
+                        killerBot.kos = (killerBot.kos || 0) + 1;
+                        killerBot.score = (killerBot.score || 0) + 150;
+                    }
+                    pushKillFeed(`💥 <span class="text-amber-300">${player.lastHitName}</span> botó a <span class="text-cyan-300">${state.name || 'Ti'}</span>! <span class="text-emerald-400">+150</span>`, 'border-rose-500/70');
+                } else {
+                    addFloatingText(player.safePos.x, player.safePos.y - 40, '🫧 RESCATE RÚNICO', '#38bdf8');
+                }
+
+                player.x = player.safePos.x;
+                player.y = player.safePos.y - 20;
+                player.vx = 0;
+                player.vy = -3;
+                player.knockVx = 0;
+                player.slamming = false;
+                player.stability = 100;
+                player.shieldBubble = 115;
+                player.lastHitBy = null;
+                sfx.spring();
+                spawnBurst(player.x, player.y, '#38bdf8', 18);
+                updateHudCards();
+            }
+
+            // 8. Resortes / Hongos Elásticos, Aros de Turbo, Llaves, Gemas y Cofres
+            stage.springs.forEach(sp => {
+                if (Math.abs(player.x - sp.x) < 44 && Math.abs((player.y + FEET_Y) - sp.y) < 28 && player.vy >= -2) {
+                    player.vy = -20.6;
+                    player.grounded = false;
+                    player.jumpsLeft = 1;
+                    player.slamming = false;
+                    player.sx = 0.74;
+                    player.sy = 1.3;
+                    sp.anim = 15;
+                    sfx.spring();
+                    spawnBurst(sp.x, sp.y - 12, '#22d3ee', 15);
+                }
+                if (sp.anim > 0) sp.anim--;
+            });
+
+            stage.rings.forEach(rg => {
+                if (Math.hypot(player.x - rg.x, player.y - rg.y) < 52 && (!rg.cd || rg.cd <= 0)) {
+                    rg.cd = 45;
+                    player.vx = player.facing * 13.5;
+                    player.vy = -12.5;
+                    player.score += 50;
+                    sfx.dash();
+                    spawnBurst(rg.x, rg.y, '#38bdf8', 16);
+                    addFloatingText(rg.x, rg.y - 30, '⚡ ¡TURBO ARO! +50', '#38bdf8');
+                }
+                if (rg.cd > 0) rg.cd--;
+            });
+
+            stage.gems.forEach(gm => {
+                if (!pickedGems.has(gm.id) && Math.hypot(player.x - gm.x, player.y - gm.y) < 48) {
+                    pickedGems.add(gm.id);
+                    player.score += 25;
+                    sfx.gem();
+                    spawnBurst(gm.x, gm.y, '#38bdf8', 9, 3.5);
+                }
+            });
+
+            stage.keys.forEach(ky => {
+                if (!pickedKeys.has(ky.id) && Math.hypot(player.x - ky.x, player.y - ky.y) < 56) {
+                    pickedKeys.add(ky.id);
+                    player.score += 200;
+                    player.keysCount++;
+                    sfx.key();
+                    spawnBurst(ky.x, ky.y, '#fde047', 22, 6);
+                    addFloatingText(ky.x, ky.y - 40, '🔑 ¡LLAVE RÚNICA! +200', '#fde047');
+                    pushKillFeed(`🔑 <span class="text-amber-300">${state.name || 'Tú'}</span> consiguió una Llave Rúnica (${pickedKeys.size}/${stage.keys.length})`, 'border-amber-400');
+                    syncRoomKeysOnline();
+                }
+            });
+
+            stage.chests.forEach(ch => {
+                if (!ch.opened && Math.hypot(player.x - ch.x, player.y - ch.y) < 58) {
+                    ch.opened = true;
+                    player.score += 200;
+                    player.powerKind = ch.kind;
+                    player.powerTimer = 540;
+                    player.stability = 100;
+                    sfx.chest();
+                    spawnBurst(ch.x, ch.y, '#fde047', 22, 6);
+                    const label = ch.kind === 'power' ? '💥 ¡MEGA EMPUJÓN!' : (ch.kind === 'shield' ? '🛡️ ¡ESCUDO TITÁN!' : '⚡ ¡SÚPER VELOCIDAD!');
+                    addFloatingText(ch.x, ch.y - 44, `${label} +200`, '#4ade80');
+                }
+            });
+
+            // 9. Trampas y Enemigos: Monstruos, Péndulos, Sierras, Cañones y Rey Dragón
+            stage.monsters.forEach(m => {
+                if (!m.alive) {
+                    if (m.respawn > 0) m.respawn--;
+                    else m.alive = true;
+                    return;
+                }
+                m.x += m.vx;
+                if (m.x < m.minX || m.x > m.maxX) m.vx *= -1;
+                const my = m.kind === 'bat' ? m.y + Math.sin(now * 0.006 + m.x * 0.02) * 18 : m.y - 24;
+
+                if (Math.hypot(player.x - m.x, player.y - my) < 52) {
+                    if (player.vy > 1.5 && player.y < my - 12) {
+                        // Aplastar monstruo saltando encima
+                        m.alive = false;
+                        m.respawn = 420;
+                        player.vy = -13.8;
+                        player.score += 80;
+                        sfx.hit();
+                        spawnBurst(m.x, my, '#4ade80', 16);
+                        addFloatingText(m.x, my - 30, '+80 ¡APLASTADO!', '#4ade80');
+                    } else {
+                        const dir = player.x >= m.x ? 1 : -1;
+                        receiveKnockback(dir * 11.5, -8.5, null, '', '👾 ¡GOLPE!');
+                    }
+                }
+            });
+
+            stage.pendulums.forEach(pd => {
+                const ang = Math.sin(now * pd.speed + pd.phase) * 0.95;
+                pd.bx = pd.x + Math.sin(ang) * pd.len;
+                pd.by = pd.y + Math.cos(ang) * pd.len;
+                if (Math.hypot(player.x - pd.bx, player.y - pd.by) < 54) {
+                    const dir = Math.cos(now * pd.speed + pd.phase) >= 0 ? 1 : -1;
+                    receiveKnockback(dir * 15, -9.5, null, '', '⚙️ ¡MAZA!');
+                }
+            });
+
+            stage.saws.forEach(sw => {
+                sw.x += sw.vx;
+                if (sw.x < sw.minX || sw.x > sw.maxX) sw.vx *= -1;
+                if (Math.hypot(player.x - sw.x, (player.y + 12) - sw.y) < sw.r + 28) {
+                    const dir = player.x >= sw.x ? 1 : -1;
+                    receiveKnockback(dir * 13.5, -10, null, '', '❄️ ¡SIERRA!');
+                }
+            });
+
+            stage.cannons.forEach(cn => {
+                cn.timer--;
+                if (cn.timer <= 0) {
+                    cn.timer = cn.period;
+                    hazards.push({
+                        x: cn.x + cn.dir * 28,
+                        y: cn.y,
+                        vx: cn.dir * 7.4,
+                        vy: 0,
+                        kind: cn.kind,
+                        r: 16,
+                        life: 240
+                    });
+                }
+            });
+
+            // Jefe Rey Dragón en la Etapa 5
+            if (stage.boss) {
+                const b = stage.boss;
+                b.y = b.baseY + Math.sin(now * 0.003) * 42;
+                b.fireTimer--;
+                if (b.fireTimer <= 0) {
+                    b.fireTimer = 88;
+                    const aimY = Math.max(-3.2, Math.min(3.5, (player.y - b.y) * 0.008));
+                    hazards.push({
+                        x: b.x - 65,
+                        y: b.y + 10,
+                        vx: -8.6,
+                        vy: aimY,
+                        kind: 'dragon',
+                        r: 22,
+                        life: 280
+                    });
+                }
+            }
+
+            // Actualizar proyectiles de cañones y del Rey Dragón
+            for (let i = hazards.length - 1; i >= 0; i--) {
+                const hz = hazards[i];
+                hz.x += hz.vx;
+                hz.y += hz.vy;
+                hz.life--;
+                if (Math.hypot(player.x - hz.x, player.y - hz.y) < hz.r + 30) {
+                    const dir = hz.vx >= 0 ? 1 : -1;
+                    receiveKnockback(dir * 14, -9, null, '', hz.kind === 'ice' ? '❄️ ¡HIELO!' : '🔥 ¡FUEGO!');
+                    hazards.splice(i, 1);
+                    continue;
+                }
+                if (hz.life <= 0) hazards.splice(i, 1);
+            }
+
+            // Actualizar ondas de ataque con arma
+            for (let i = waves.length - 1; i >= 0; i--) {
+                const wv = waves[i];
+                wv.x += wv.vx;
+                wv.life--;
+
+                // Golpear monstruos con la onda
+                stage.monsters.forEach(m => {
+                    if (m.alive && Math.hypot(wv.x - m.x, wv.y - (m.y - 22)) < 48) {
+                        m.alive = false;
+                        m.respawn = 420;
+                        spawnBurst(m.x, m.y - 22, wv.color, 14);
+                        if (wv.ownerId === state.uid) player.score += 80;
+                    }
+                });
+
+                if (combatMultiplier() > 0) {
+                    if (wv.ownerId === state.uid) {
+                        state.bots.forEach(b => {
+                            if (!wv.hitSet.has(b.id) && Math.hypot(wv.x - b.x, wv.y - b.y) < 52) {
+                                wv.hitSet.add(b.id);
+                                hitOtherFighter(b, true, wv.facing * 12.5, -8, '⚔️ ¡ONDA!');
+                            }
+                        });
+                        Object.values(state.remotePlayers).forEach(rp => {
+                            if (rp.id !== state.uid && !wv.hitSet.has(rp.id) && Math.hypot(wv.x - (rp.rx || rp.x), wv.y - (rp.ry || rp.y)) < 54) {
+                                wv.hitSet.add(rp.id);
+                                hitOtherFighter(rp, false, wv.facing * 12.5, -8, '⚔️ ¡ONDA!');
+                            }
+                        });
+                    } else if (wv.ownerId !== state.uid && !wv.hitSet.has(state.uid)) {
+                        if (Math.hypot(wv.x - player.x, wv.y - player.y) < 50) {
+                            wv.hitSet.add(state.uid);
+                            receiveKnockback(wv.facing * 12 * combatMultiplier(), -7.8, wv.ownerId, wv.ownerName, '⚔️ ¡GOLPEADO!');
+                        }
+                    }
+                }
+
+                if (wv.life <= 0) waves.splice(i, 1);
+            }
+
+            // 10. IA Pro de los Bots (Buscan llaves/portal, saltan abismos y empujan rivales)
+            updateBotsAI(now);
+
+            // 11. Verificar Llegada al Gran Portal Real (Desbloqueado con las Llaves Rúnicas)
+            const allKeysReady = pickedKeys.size >= stage.keys.length;
+            if (Math.hypot(player.x - stage.portal.x, player.y - stage.portal.y) < 88) {
+                if (allKeysReady) {
+                    completeCurrentStage();
+                } else if (Math.floor(now / 500) % 2 === 0 && floatingTexts.length < 3) {
+                    addFloatingText(stage.portal.x, stage.portal.y - 95, `🔒 FALTAN ${stage.keys.length - pickedKeys.size} LLAVES`, '#fbbf24');
+                }
+            }
+
+            // 12. Partículas, Textos Flotantes y HUD
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.alpha -= 0.032;
+                if (pt.alpha <= 0) particles.splice(i, 1);
+            }
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y += ft.vy;
+                ft.life--;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+
+            document.getElementById('hud-stage-tag').textContent = `ETAPA ${stage.index + 1}/5 • ${stage.name}`;
+            document.getElementById('hud-keys-counter').textContent = `${pickedKeys.size}/${stage.keys.length}`;
+            document.getElementById('hud-score-self').textContent = player.score;
+            document.getElementById('hud-kos-self').textContent = `${player.kos} KO`;
+            const pct = Math.max(4, Math.min(100, Math.round(((stage.spawn.y - player.y) / (stage.spawn.y - stage.portal.y)) * 100)));
+            document.getElementById('hud-portal-bar').style.width = `${pct}%`;
+
+            // Cámara cinematográfica con adelantamiento suave
+            const ac = document.getElementById('arena-canvas');
+            const targetX = Math.max(0, Math.min(Math.max(0, stage.width - ac.width), player.x + player.facing * 75 - ac.width * 0.5));
+            const targetY = Math.max(0, Math.min(Math.max(0, stage.height - ac.height), player.y - ac.height * 0.52));
+            camera.x += (targetX - camera.x) * 0.13;
+            camera.y += (targetY - camera.y) * 0.13;
+
+            if (Math.floor(now / 400) !== Math.floor((now - 16) / 400)) {
+                updateHudCards();
+            }
+
+            // Sincronización Multijugador (~130 ms)
+            if (now - state.lastNetSync > 130) {
+                state.lastNetSync = now;
+                publishPlayerState();
+            }
+        }
+
+        function updateBotsAI(now) {
+            if (!stage) return;
+            state.bots.forEach((b, idx) => {
+                if (b.stability < 100) b.stability = Math.min(100, b.stability + 0.09);
+                if (b.attackCd > 0) b.attackCd--;
+                if (b.attackAnim > 0) b.attackAnim--;
+                if (b.dashCd > 0) b.dashCd--;
+                if (b.dashTimer > 0) b.dashTimer--;
+                if (b.shieldBubble > 0) b.shieldBubble--;
+
+                // Objetivo del Bot: Llave Rúnica más cercana no recolectada, o seguir hacia el Portal/Jugador
+                let goal = stage.portal;
+                let bestDist = Infinity;
+                stage.keys.forEach(k => {
+                    if (!pickedKeys.has(k.id)) {
+                        const d = Math.hypot(k.x - b.x, k.y - b.y);
+                        if (d < bestDist) { bestDist = d; goal = k; }
+                    }
+                });
+                if (Math.hypot(goal.x - b.x, goal.y - b.y) > 950) {
+                    goal = { x: player.x + (idx % 2 === 0 ? -95 : 95), y: player.y };
+                }
+
+                const dx = goal.x - b.x;
+                if (b.dashTimer > 0) {
+                    b.vx = b.facing * 13.5;
+                } else if (Math.abs(dx) > 26) {
+                    b.vx = Math.sign(dx) * 5.2;
+                    b.facing = Math.sign(dx) || 1;
+                } else {
+                    b.vx *= 0.8;
+                }
+
+                b.knockVx = (b.knockVx || 0) * 0.88;
+                if (Math.abs(b.knockVx) < 0.1) b.knockVx = 0;
+
+                if (b.grounded && (goal.y < b.y - 45 || Math.random() < 0.028)) {
+                    b.vy = -15.2;
+                    b.grounded = false;
+                }
+
+                // Combate del Bot en modo Arena o Caos
+                if (combatMultiplier() > 0 && b.shieldBubble <= 0) {
+                    const distToPlayer = Math.hypot(player.x - b.x, player.y - b.y);
+                    if (distToPlayer < 88 && b.attackCd <= 0 && Math.random() < 0.08) {
+                        b.facing = player.x >= b.x ? 1 : -1;
+                        b.attackCd = 55;
+                        b.attackAnim = 16;
+                        const bHero = HEROES.find(h => h.id === b.heroId) || HEROES[0];
+                        performWeaponAttack(b.id, b.name, b.x, b.y, b.facing, bHero, false);
+                    } else if (distToPlayer < 130 && b.dashCd <= 0 && Math.random() < 0.035) {
+                        b.facing = player.x >= b.x ? 1 : -1;
+                        b.dashCd = 120;
+                        b.dashTimer = 11;
+                        if (distToPlayer < 75) {
+                            receiveKnockback(b.facing * 13 * combatMultiplier(), -8.5, b.id, b.name, '💥 ¡BOT DASH!');
+                        }
+                    }
+                }
+
+                b.vy = Math.min(16, (b.vy || 0) + 0.58);
+                const prevFeet = b.y + FEET_Y;
+                b.x = Math.max(55, Math.min(stage.width - 55, b.x + b.vx + b.knockVx));
+                b.y += b.vy;
+                b.grounded = false;
+
+                stage.platforms.forEach(p => {
+                    if (p.broken > 0) return;
+                    if (b.x + 18 > p.x && b.x - 18 < p.x + p.w && b.vy >= 0 && prevFeet <= p.y + 22 && b.y + FEET_Y >= p.y) {
+                        b.y = p.y - FEET_Y;
+                        b.vy = 0;
+                        b.grounded = true;
+                        if (!p.crumbling && !p.moveX) {
+                            b.safePos = { x: Math.max(p.x + 45, Math.min(p.x + p.w - 45, b.x)), y: p.y - FEET_Y - 6 };
+                        }
+                    }
+                });
+
+                stage.springs.forEach(sp => {
+                    if (Math.abs(b.x - sp.x) < 42 && Math.abs((b.y + FEET_Y) - sp.y) < 26 && b.vy >= 0) {
+                        b.vy = -20;
+                        b.grounded = false;
+                    }
+                });
+
+                // Los Bots también ayudan a recoger llaves cercanas
+                stage.keys.forEach(ky => {
+                    if (!pickedKeys.has(ky.id) && Math.hypot(b.x - ky.x, b.y - ky.y) < 52) {
+                        pickedKeys.add(ky.id);
+                        b.score = (b.score || 0) + 200;
+                        sfx.key();
+                        spawnBurst(ky.x, ky.y, '#fde047', 18);
+                        pushKillFeed(`🔑 <span class="text-cyan-300">${b.name}</span> obtuvo una Llave Rúnica (${pickedKeys.size}/${stage.keys.length})`, 'border-cyan-400/60');
+                    }
+                });
+
+                // Caída de un Bot fuera de las plataformas -> ¡KO y +150 puntos para el jugador si lo empujó!
+                const botFell = b.y > stage.height + 40 || (stage.lavaY && b.y + FEET_Y > stage.lavaY + 12);
+                if (botFell) {
+                    if (b.lastHitBy === state.uid && Date.now() - (b.lastHitTime || 0) < 6500) {
+                        player.kos++;
+                        player.score += 150;
+                        sfx.ko();
+                        addFloatingText(player.x, player.y - 75, '🏆 +150 ¡KO DE ARENA!', '#4ade80');
+                        pushKillFeed(`⚔️ <span class="text-amber-300">${state.name || 'Tú'}</span> botó a <span class="text-rose-300">${b.name}</span> de la plataforma! <span class="text-emerald-400">+150</span>`, 'border-amber-400');
+                    }
+                    const sp = b.safePos || stage.spawn;
+                    b.x = sp.x;
+                    b.y = sp.y - 25;
+                    b.vx = 0;
+                    b.vy = 0;
+                    b.knockVx = 0;
+                    b.stability = 100;
+                    b.shieldBubble = 95;
+                    b.lastHitBy = null;
+                    spawnBurst(b.x, b.y, '#38bdf8', 14);
+                    updateHudCards();
+                }
+            });
+        }
+
+        // =========================================================================
+        // 8. RENDERIZADOR GRÁFICO AAA EN CANVAS 2D (60 FPS + ILUMINACIÓN + EFECTOS)
+        // =========================================================================
+        function renderArenaFrame(now) {
+            if (!stage) return;
+            const ac = document.getElementById('arena-canvas');
+            const ctx = ac.getContext('2d');
+            const W = ac.width;
+            const H = ac.height;
+
+            // 1. Cielo Atmosférico por Etapa
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, stage.skyTop);
+            sky.addColorStop(0.55, stage.skyMid);
+            sky.addColorStop(1, stage.skyBot);
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            // Luna / Sol Arcano y Siluetas de Fortalezas en Parallax
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.beginPath();
+            ctx.arc(W * 0.78, H * 0.22, 74, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(9, 13, 26, 0.45)';
+            for (let i = -1; i < 7; i++) {
+                const bx = i * 380 - (camera.x * 0.16) % 380;
+                ctx.fillRect(bx + 120, H - 300, 95, 300);
+                ctx.beginPath();
+                ctx.moveTo(bx + 105, H - 300);
+                ctx.lineTo(bx + 167, H - 375);
+                ctx.lineTo(bx + 230, H - 300);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            const shakeX = camera.shake ? (Math.random() - 0.5) * camera.shake : 0;
+            const shakeY = camera.shake ? (Math.random() - 0.5) * camera.shake : 0;
+
+            ctx.save();
+            ctx.translate(-camera.x + shakeX, -camera.y + shakeY);
+
+            // 2. Corrientes de Viento Ascendente
+            stage.winds.forEach(w => {
+                const wg = ctx.createLinearGradient(w.x, w.y + w.h, w.x, w.y);
+                wg.addColorStop(0, 'rgba(45, 212, 191, 0.28)');
+                wg.addColorStop(1, 'rgba(45, 212, 191, 0.02)');
+                ctx.fillStyle = wg;
+                ctx.fillRect(w.x, w.y, w.w, w.h);
+
+                ctx.strokeStyle = 'rgba(153, 246, 228, 0.5)';
+                ctx.lineWidth = 2;
+                for (let k = 0; k < 4; k++) {
+                    const lx = w.x + 25 + k * 34;
+                    const ly = w.y + w.h - ((now * 0.22 + k * 85) % w.h);
+                    ctx.beginPath();
+                    ctx.moveTo(lx, ly);
+                    ctx.lineTo(lx, ly - 32);
+                    ctx.stroke();
+                }
+            });
+
+            // 3. Plataformas Biseladas Pro (Normales, Hielo y Quebradizas)
+            stage.platforms.forEach(p => {
+                if (p.broken > 0) {
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                    ctx.setLineDash([8, 8]);
+                    ctx.strokeRect(p.x, p.y, p.w, p.h);
+                    ctx.setLineDash([]);
+                    return;
+                }
+                const jiggle = (p.crumbling && p.timer > 0) ? (Math.random() - 0.5) * 5 : 0;
+
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+                ctx.beginPath();
+                ctx.roundRect(p.x + 4 + jiggle, p.y + 9, p.w, p.h, 12);
+                ctx.fill();
+
+                ctx.fillStyle = p.crumbling ? '#78350f' : stage.platFill;
+                ctx.beginPath();
+                ctx.roundRect(p.x + jiggle, p.y, p.w, p.h, 12);
+                ctx.fill();
+
+                ctx.fillStyle = p.crumbling ? '#f59e0b' : stage.platTop;
+                ctx.beginPath();
+                ctx.roundRect(p.x + jiggle, p.y, p.w, 13, [12, 12, 4, 4]);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(p.x + 2 + jiggle, p.y + 2, p.w - 4, p.h - 4);
+            });
+
+            // 4. Resortes Rúnicos, Aros de Turbo, Cofres, Gemas y Llaves Rúnicas
+            stage.springs.forEach(sp => {
+                const sq = sp.anim ? Math.sin(sp.anim * 0.5) * 6 : 0;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(sp.x - 18, sp.y - 12 + sq * 0.3, 36, 12 - sq * 0.3);
+                ctx.fillStyle = '#22d3ee';
+                ctx.beginPath();
+                ctx.roundRect(sp.x - 26, sp.y - 22 + sq * 0.5, 52, 12, 6);
+                ctx.fill();
+            });
+
+            stage.rings.forEach(rg => {
+                ctx.save();
+                ctx.translate(rg.x, rg.y);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 16, 34, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            stage.chests.forEach(ch => {
+                ctx.save();
+                ctx.translate(ch.x, ch.y + Math.sin(now * 0.005 + ch.x) * 3);
+                ctx.font = '34px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ch.opened ? '✨' : '🎁', 0, 0);
+                ctx.restore();
+            });
+
+            stage.gems.forEach(gm => {
+                if (pickedGems.has(gm.id)) return;
+                ctx.save();
+                ctx.translate(gm.x, gm.y + Math.sin(now * 0.006 + gm.x) * 5);
+                ctx.font = '22px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('💎', 0, 0);
+                ctx.restore();
+            });
+
+            stage.keys.forEach(ky => {
+                if (pickedKeys.has(ky.id)) return;
+                const fy = ky.y + Math.sin(now * 0.006 + ky.x) * 7;
+                ctx.save();
+                ctx.translate(ky.x, fy);
+                const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
+                glow.addColorStop(0, 'rgba(250, 204, 21, 0.65)');
+                glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, 0, 34, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.font = '34px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🔑', 0, 0);
+                ctx.restore();
+            });
+
+            // 5. Péndulos con Mazas, Sierras de Cristal, Cañones, Monstruos y Jefe Rey Dragón
+            stage.pendulums.forEach(pd => {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(pd.x, pd.y);
+                ctx.lineTo(pd.bx || pd.x, pd.by || pd.y + pd.len);
+                ctx.stroke();
+
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#f43f5e';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.arc(pd.bx || pd.x, pd.by || pd.y + pd.len, 25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            stage.saws.forEach(sw => {
+                ctx.save();
+                ctx.translate(sw.x, sw.y);
+                ctx.rotate(now * 0.012);
+                ctx.fillStyle = '#38bdf8';
+                ctx.strokeStyle = '#e0f2fe';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let i = 0; i < 8; i++) {
+                    const a = (i / 8) * Math.PI * 2;
+                    const rOut = sw.r + 6;
+                    ctx.lineTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
+                    ctx.lineTo(Math.cos(a + 0.38) * (sw.r - 7), Math.sin(a + 0.38) * (sw.r - 7));
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            stage.cannons.forEach(cn => {
+                ctx.save();
+                ctx.translate(cn.x, cn.y);
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = cn.kind === 'ice' ? '#38bdf8' : '#f97316';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-22, -18, 44, 36, 10);
+                ctx.fill();
+                ctx.stroke();
+                ctx.font = '22px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(cn.kind === 'ice' ? '❄️' : '🐉', 0, 0);
+                ctx.restore();
+            });
+
+            stage.monsters.forEach(m => {
+                if (!m.alive) return;
+                const my = m.kind === 'bat' ? m.y + Math.sin(now * 0.006 + m.x * 0.02) * 18 : m.y - 24;
+                ctx.save();
+                ctx.translate(m.x, my);
+                ctx.fillStyle = m.kind === 'bat' ? '#7e22ce' : '#dc2626';
+                ctx.beginPath();
+                ctx.arc(0, 0, 23, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.font = '24px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(m.kind === 'bat' ? '🦇' : '👹', 0, 1);
+                ctx.restore();
+            });
+
+            if (stage.boss) {
+                const b = stage.boss;
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                const bg = ctx.createRadialGradient(0, 0, 15, 0, 0, 95);
+                bg.addColorStop(0, 'rgba(244, 63, 94, 0.55)');
+                bg.addColorStop(1, 'rgba(244, 63, 94, 0)');
+                ctx.fillStyle = bg;
+                ctx.beginPath();
+                ctx.arc(0, 0, 95, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.font = '86px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🐉', 0, 0);
+                ctx.font = '900 13px "Chakra Petch", sans-serif';
+                ctx.fillStyle = '#fde047';
+                ctx.fillText('👑 REY DRAGÓN GUARDIÁN', 0, -64);
+                ctx.restore();
+            }
+
+            // 6. Gran Portal Real (Cerrado con candado o Abierto radiante cuando tienen las llaves)
+            const unlocked = pickedKeys.size >= stage.keys.length;
+            ctx.save();
+            ctx.translate(stage.portal.x, stage.portal.y);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.roundRect(-64, -86, 128, 146, [64, 64, 10, 10]);
+            ctx.fill();
+            ctx.strokeStyle = unlocked ? '#fde047' : '#64748b';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            const pg = ctx.createRadialGradient(0, -12, 8, 0, -12, 54);
+            if (unlocked) {
+                pg.addColorStop(0, '#fef08a');
+                pg.addColorStop(0.55, '#10b981');
+                pg.addColorStop(1, '#047857');
+            } else {
+                pg.addColorStop(0, '#334155');
+                pg.addColorStop(1, '#0f172a');
+            }
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.roundRect(-48, -66, 96, 122, [48, 48, 6, 6]);
+            ctx.fill();
+
+            ctx.font = '32px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(unlocked ? '👑' : '🔒', 0, -16);
+            ctx.font = '800 12px "Chakra Petch", sans-serif';
+            ctx.fillStyle = unlocked ? '#4ade80' : '#fbbf24';
+            ctx.fillText(unlocked ? '¡PORTAL ABIERTO!' : `LLAVES ${pickedKeys.size}/${stage.keys.length}`, 0, -100);
+            ctx.restore();
+
+            // 7. Ondas de Armas y Proyectiles de Fuego/Hielo
+            waves.forEach(wv => {
+                ctx.save();
+                ctx.translate(wv.x, wv.y);
+                ctx.scale(wv.facing, 1);
+                ctx.strokeStyle = wv.color;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(0, 0, 26, -0.85, 0.85);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            hazards.forEach(hz => {
+                ctx.save();
+                ctx.translate(hz.x, hz.y);
+                ctx.fillStyle = hz.kind === 'ice' ? '#38bdf8' : '#f97316';
+                ctx.beginPath();
+                ctx.arc(0, 0, hz.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.font = '20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(hz.kind === 'ice' ? '❄️' : '🔥', 0, 1);
+                ctx.restore();
+            });
+
+            // 8. Dibujar Jugadores Remotos en Red + Bots + Campeón Local
+            Object.values(state.remotePlayers).forEach(rp => {
+                if (rp.id === state.uid) return;
+                if (Date.now() - (rp.updatedAt || 0) > 45000) return;
+                rp.rx = rp.rx !== undefined ? rp.rx + (rp.x - rp.rx) * 0.25 : rp.x;
+                rp.ry = rp.ry !== undefined ? rp.ry + (rp.y - rp.ry) * 0.25 : rp.y;
+                const h = HEROES.find(c => c.id === rp.heroId) || HEROES[0];
+                drawArenaFighter(ctx, {
+                    x: rp.rx, y: rp.ry, hero: h,
+                    facing: rp.facing || 1, vx: rp.vx || 0,
+                    time: now, name: rp.name,
+                    faceData: rp.faceData || '',
+                    emote: rp.emote || '', emoteUntil: rp.emoteUntil || 0,
+                    attackAnim: rp.attacking ? 12 : 0,
+                    dashAnim: rp.dashing ? 8 : 0,
+                    stability: rp.stability ?? 100,
+                    isLocal: false
+                });
+            });
+
+            state.bots.forEach(b => {
+                const h = HEROES.find(c => c.id === b.heroId) || HEROES[0];
+                drawArenaFighter(ctx, {
+                    x: b.x, y: b.y, hero: h,
+                    facing: b.facing || 1, vx: b.vx || 0,
+                    time: now, name: b.name,
+                    attackAnim: b.attackAnim || 0,
+                    dashAnim: b.dashTimer || 0,
+                    shieldBubble: b.shieldBubble || 0,
+                    stability: b.stability ?? 100,
+                    isLocal: false
+                });
+            });
+
+            const myHero = HEROES.find(c => c.id === state.heroId) || HEROES[0];
+            drawArenaFighter(ctx, {
+                x: player.x, y: player.y, hero: myHero,
+                facing: player.facing, vx: player.vx, vy: player.vy,
+                sx: player.sx, sy: player.sy, time: now,
+                name: state.name || 'Tú',
+                faceData: state.faceData,
+                emote: player.emote, emoteUntil: player.emoteUntil,
+                attackAnim: player.attackAnim,
+                dashAnim: player.dashTimer,
+                shieldBubble: player.shieldBubble,
+                powerTimer: player.powerTimer,
+                stability: player.stability,
+                isLocal: true
+            });
+
+            // 9. Río de Lava Brillante en Etapas 3 y 5
+            if (stage.lavaY) {
+                const lg = ctx.createLinearGradient(0, stage.lavaY, 0, stage.height + 120);
+                lg.addColorStop(0, 'rgba(251, 146, 60, 0.92)');
+                lg.addColorStop(0.4, 'rgba(220, 38, 38, 0.96)');
+                lg.addColorStop(1, '#450a0a');
+                ctx.fillStyle = lg;
+                ctx.fillRect(0, stage.lavaY, stage.width, 220);
+            }
+
+            // 10. Partículas y Mensajes de Impacto Flotantes
+            particles.forEach(pt => {
+                ctx.globalAlpha = Math.max(0, pt.alpha);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            floatingTexts.forEach(ft => {
+                ctx.globalAlpha = Math.min(1, ft.life / 18);
+                ctx.font = '900 16px "Chakra Petch", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.strokeStyle = '#020617';
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+            });
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // 9. TARJETAS HUD DE LUCHADORES + VISTAS PREVIAS DE MENÚ Y LOBBY
+        // =========================================================================
+        function getAllFighters() {
+            const list = [{
+                id: state.uid,
+                name: state.name || 'Tú',
+                heroId: state.heroId,
+                faceData: state.faceData,
+                stability: Math.round(player.stability),
+                score: player.score,
+                kos: player.kos,
+                emote: player.emote,
+                emoteUntil: player.emoteUntil,
+                isSelf: true
+            }];
+            Object.values(state.remotePlayers).forEach(rp => {
+                if (rp.id !== state.uid && Date.now() - (rp.updatedAt || 0) < 45000) {
+                    list.push({
+                        id: rp.id,
+                        name: rp.name || 'Aliado',
+                        heroId: rp.heroId,
+                        faceData: rp.faceData || '',
+                        stability: rp.stability ?? 100,
+                        score: rp.score || 0,
+                        kos: rp.kos || 0,
+                        emote: rp.emote || '',
+                        emoteUntil: rp.emoteUntil || 0
+                    });
+                }
+            });
+            state.bots.forEach(b => {
+                list.push({
+                    id: b.id,
+                    name: b.name,
+                    heroId: b.heroId,
+                    faceData: '',
+                    stability: Math.round(b.stability ?? 100),
+                    score: b.score || 0,
+                    kos: b.kos || 0
+                });
+            });
+            return list.slice(0, 6);
+        }
+
+        function updateHudCards() {
+            const box = document.getElementById('hud-fighter-cards');
+            if (!box) return;
+            const fighters = getAllFighters();
+            box.innerHTML = '';
+
+            fighters.slice(0, 4).forEach(f => {
+                const h = HEROES.find(c => c.id === f.heroId) || HEROES[0];
+                const stabColor = f.stability > 60 ? 'bg-emerald-400' : (f.stability > 30 ? 'bg-amber-400' : 'bg-rose-500');
+                const card = document.createElement('div');
+                card.className = `pro-panel rounded-xl px-2.5 py-1.5 flex items-center gap-2 border ${f.isSelf ? 'border-amber-400/80' : 'border-slate-700/90'}`;
+
+                const avatarHtml = (f.faceData && f.faceData.startsWith('data:image'))
+                    ? `<img src="${f.faceData}" alt="" class="w-8 h-8 rounded-full object-cover border border-amber-300">`
+                    : `<div class="w-8 h-8 rounded-full flex items-center justify-center text-base border border-slate-500" style="background:${h.secondary}">${h.icon}</div>`;
+
+                card.innerHTML = `
+                    ${avatarHtml}
+                    <div class="min-w-[68px]">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-black text-white truncate max-w-[74px]">${f.name}</span>
+                            <span class="text-[10px] font-black text-rose-300">${f.kos}💥</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-0.5">
+                            <div class="h-full ${stabColor}" style="width:${Math.max(8, f.stability)}%"></div>
+                        </div>
+                    </div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        const showcaseCanvas = document.getElementById('hero-showcase-canvas');
+        const showcaseCtx = showcaseCanvas.getContext('2d');
+        const lobbyCanvas = document.getElementById('lobby-stage-canvas');
+        const lobbyCtx = lobbyCanvas.getContext('2d');
+
+        function renderMenuCanvases(now) {
+            if (state.screen === 'home') {
+                if (isCamOpen) {
+                    renderCameraHelmetGuide(now);
+                    return;
+                }
+                const w = showcaseCanvas.width;
+                const h = showcaseCanvas.height;
+                showcaseCtx.clearRect(0, 0, w, h);
+
+                const hero = HEROES.find(c => c.id === state.heroId) || HEROES[0];
+                const hop = Math.abs(Math.sin(now * 0.003)) * -12;
+
+                // Pedestal de Arena Pro
+                const ped = showcaseCtx.createLinearGradient(40, 194, 200, 214);
+                ped.addColorStop(0, '#0f172a');
+                ped.addColorStop(0.5, '#1e293b');
+                ped.addColorStop(1, '#0f172a');
+                showcaseCtx.fillStyle = ped;
+                showcaseCtx.strokeStyle = '#38bdf8';
+                showcaseCtx.lineWidth = 2;
+                showcaseCtx.beginPath();
+                showcaseCtx.roundRect(44, 195, 152, 20, 8);
+                showcaseCtx.fill();
+                showcaseCtx.stroke();
+
+                const demoSwing = (Math.floor(now / 1600) % 2 === 0 && (now % 1600) < 260) ? 12 : 0;
+
+                showcaseCtx.save();
+                showcaseCtx.translate(w / 2, 142 + hop);
+                showcaseCtx.scale(1.12, 1.12);
+                drawArenaFighter(showcaseCtx, {
+                    x: 0, y: 0, hero, facing: 1, vx: 0.8,
+                    time: now, faceData: state.faceData,
+                    attackAnim: demoSwing, stability: 100, isLocal: true
+                });
+                showcaseCtx.restore();
+
+            } else if (state.screen === 'lobby') {
+                const rect = lobbyCanvas.getBoundingClientRect();
+                if (rect.width > 0 && (lobbyCanvas.width !== Math.floor(rect.width) || lobbyCanvas.height !== Math.floor(rect.height))) {
+                    lobbyCanvas.width = Math.floor(rect.width);
+                    lobbyCanvas.height = Math.floor(rect.height);
+                }
+                const w = lobbyCanvas.width;
+                const h = lobbyCanvas.height;
+                const g = lobbyCtx.createLinearGradient(0, 0, 0, h);
+                g.addColorStop(0, '#090d1e');
+                g.addColorStop(1, '#1e1b4b');
+                lobbyCtx.fillStyle = g;
+                lobbyCtx.fillRect(0, 0, w, h);
+
+                lobbyCtx.fillStyle = '#334155';
+                lobbyCtx.fillRect(0, h - 26, w, 26);
+                lobbyCtx.fillStyle = '#38bdf8';
+                lobbyCtx.fillRect(0, h - 26, w, 4);
+
+                const fighters = getAllFighters();
+                const gap = w / (fighters.length + 1);
+                const sc = fighters.length > 4 ? 0.78 : 0.9;
+
+                fighters.forEach((f, idx) => {
+                    const hero = HEROES.find(c => c.id === f.heroId) || HEROES[0];
+                    const bounce = Math.abs(Math.sin(now * 0.004 + idx * 1.3)) * 16;
+                    lobbyCtx.save();
+                    lobbyCtx.translate(gap * (idx + 1), h - 26 - FEET_Y * sc - bounce);
+                    lobbyCtx.scale(sc, sc);
+                    drawArenaFighter(lobbyCtx, {
+                        x: 0, y: 0, hero,
+                        facing: Math.sin(now * 0.0014 + idx) >= 0 ? 1 : -1,
+                        vx: 0.9, time: now, name: f.name,
+                        faceData: f.faceData || '',
+                        emote: f.emote || '', emoteUntil: f.emoteUntil || 0,
+                        stability: 100, isLocal: !!f.isSelf
+                    });
+                    lobbyCtx.restore();
+                });
+
+            } else if (state.screen === 'results') {
+                const rc = document.getElementById('results-fx-canvas');
+                const rect = rc.getBoundingClientRect();
+                if (rect.width > 0 && rc.width !== Math.floor(rect.width)) {
+                    rc.width = Math.floor(rect.width);
+                    rc.height = Math.floor(rect.height);
+                }
+                const rctx = rc.getContext('2d');
+                rctx.clearRect(0, 0, rc.width, rc.height);
+                confetti.forEach(c => {
+                    c.y += c.vy;
+                    c.x += Math.sin(now * 0.004 + c.phase) * 1.3;
+                    c.rot += c.vrot;
+                    if (c.y > rc.height + 20) c.y = -15;
+                    rctx.save();
+                    rctx.translate(c.x, c.y);
+                    rctx.rotate(c.rot);
+                    rctx.fillStyle = c.color;
+                    rctx.fillRect(-5, -3, 10, 6);
+                    rctx.restore();
+                });
+            }
+        }
+
+        // =========================================================================
+        // 10. MULTIJUGADOR EN TIEMPO REAL (FIREBASE FIRESTORE + FALLBACK LOCAL TABS)
+        // =========================================================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'guardianes-arena-pro';
+        let fbDb = null;
+        let fbUser = null;
+        let fbApi = null;
+        let unsubRoomDoc = null;
+        let unsubPlayersCol = null;
+        let localChannel = null;
+        let lastProcessedHitTime = 0;
+
+        async function initNetworking() {
+            // Canal local entre pestañas del mismo navegador como respaldo instantáneo
+            try {
+                if ('BroadcastChannel' in window) {
+                    localChannel = new BroadcastChannel('guardianes_arena_pro_net');
+                    localChannel.onmessage = (ev) => handleLocalBroadcast(ev.data);
+                }
+            } catch (e) {}
+
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                const cfg = JSON.parse(__firebase_config);
+                const app = initializeApp(cfg);
+                const auth = authMod.getAuth(app);
+                fbDb = fsMod.getFirestore(app);
+                fbApi = fsMod;
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await authMod.signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await authMod.signInAnonymously(auth);
+                }
+                fbUser = auth.currentUser;
+                if (fbUser) state.uid = fbUser.uid;
+            } catch (e) {
+                console.warn('Modo multijugador cloud no activo, BroadcastChannel y Bots listos:', e);
+            }
+        }
+
+        function handleLocalBroadcast(msg) {
+            if (!msg || state.isOffline || msg.roomCode !== state.roomCode) return;
+            if (msg.type === 'player_sync' && msg.player.id !== state.uid) {
+                const prev = state.remotePlayers[msg.player.id];
+                if (prev) { msg.player.rx = prev.rx; msg.player.ry = prev.ry; }
+                state.remotePlayers[msg.player.id] = msg.player;
+                refreshLobbyCounter();
+            } else if (msg.type === 'room_state') {
+                applyIncomingRoomState(msg.data);
+            } else if (msg.type === 'impulse' && msg.targetId === state.uid) {
+                receiveKnockback(msg.vx, msg.vy, msg.fromId, msg.fromName, '💥 ¡IMPACTO!');
+            }
+        }
+
+        function ensureGamerName() {
+            const inp = document.getElementById('inp-gamer-name');
+            let v = inp.value.trim();
+            if (!v) {
+                v = PRO_NAMES[Math.floor(Math.random() * PRO_NAMES.length)];
+                inp.value = v;
+            }
+            state.name = v;
+            return v;
+        }
+
+        function makeRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let out = '';
+            for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+            return out;
+        }
+
+        function startArcadeVsBots() {
+            sfx.ui();
+            ensureGamerName();
+            state.isOffline = true;
+            state.isHost = true;
+            state.roomCode = 'PRO';
+            state.combatMode = document.getElementById('sel-combat-mode').value;
+            const stIdx = parseInt(document.getElementById('sel-start-stage').value, 10) || 0;
+            state.remotePlayers = {};
+            state.sharedKeys = [];
+            player.score = 0;
+            player.kos = 0;
+
+            // 3 Bots Pro con clases variadas
+            const pool = HEROES.filter(h => h.id !== state.heroId);
+            state.bots = [0, 1, 2].map(i => {
+                const ch = pool[(i * 3) % pool.length];
+                return {
+                    id: 'bot_' + (i + 1),
+                    name: `${ch.name.split(' ')[0]} Bot`,
+                    heroId: ch.id,
+                    x: 240 + i * 70,
+                    y: 1500,
+                    vx: 0, vy: 0, facing: 1,
+                    stability: 100, score: 0, kos: 0
+                };
+            });
+
+            startArenaStage(stIdx);
+        }
+
+        async function hostOnlineRoom() {
+            sfx.ui();
+            closeProCamera();
+            ensureGamerName();
+            const code = makeRoomCode();
+            state.roomCode = code;
+            state.isHost = true;
+            state.isOffline = false;
+            state.combatMode = document.getElementById('sel-combat-mode').value;
+            state.stageIndex = parseInt(document.getElementById('sel-start-stage').value, 10) || 0;
+            state.remotePlayers = {};
+            state.bots = [];
+            state.sharedKeys = [];
+            player.score = 0;
+            player.kos = 0;
+
+            document.getElementById('lobby-sel-stage').value = String(state.stageIndex);
+            document.getElementById('lobby-sel-combat').value = state.combatMode;
+
+            if (fbDb && fbUser && fbApi) {
+                try {
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', code);
+                    await fbApi.setDoc(roomRef, {
+                        code,
+                        hostId: state.uid,
+                        status: 'lobby',
+                        stageIndex: state.stageIndex,
+                        combatMode: state.combatMode,
+                        sharedKeys: [],
+                        updatedAt: Date.now()
+                    });
+                    await publishPlayerState();
+                    subscribeToRoom(code);
+                } catch (e) {
+                    console.warn('Error registrando sala en Firestore:', e);
+                }
+            }
+            showLobbyView();
+        }
+
+        async function joinOnlineRoom(forcedCode) {
+            sfx.ui();
+            closeProCamera();
+            const code = (forcedCode || document.getElementById('inp-room-code').value || '').trim().toUpperCase();
+            if (code.length !== 4) {
+                showModal('🔑', 'CÓDIGO DE 4 CARACTERES', 'Escribe el código de 4 letras y números que aparece en la pantalla del anfitrión.');
+                return;
+            }
+            ensureGamerName();
+            player.score = 0;
+            player.kos = 0;
+
+            if (fbDb && fbUser && fbApi) {
+                try {
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', code);
+                    const snap = await fbApi.getDoc(roomRef);
+                    if (!snap.exists()) {
+                        showModal('🔍', 'SALA NO ENCONTRADA', `No existe una sala activa con el código "${code}". Verifica las letras e inténtalo de nuevo.`);
+                        return;
+                    }
+                    const data = snap.data();
+                    state.roomCode = code;
+                    state.isOffline = false;
+                    state.isHost = (data.hostId === state.uid);
+                    state.stageIndex = data.stageIndex || 0;
+                    state.combatMode = data.combatMode || 'arena';
+                    state.sharedKeys = data.sharedKeys || [];
+                    state.bots = [];
+
+                    await publishPlayerState();
+                    subscribeToRoom(code);
+
+                    if (data.status === 'arena') {
+                        startArenaStage(state.stageIndex);
+                    } else {
+                        showLobbyView();
+                    }
+                    return;
+                } catch (e) {
+                    showModal('⚠️', 'ERROR DE CONEXIÓN', 'No fue posible conectar con la sala remota.');
+                    return;
+                }
+            }
+
+            // Respaldo por BroadcastChannel si abren dos pestañas sin Firebase
+            state.roomCode = code;
+            state.isOffline = false;
+            state.isHost = false;
+            publishPlayerState();
+            showLobbyView();
+        }
+
+        function applyIncomingRoomState(data) {
+            if (!data) return;
+            state.isHost = (data.hostId === state.uid);
+            state.combatMode = data.combatMode || 'arena';
+            if (Array.isArray(data.sharedKeys)) {
+                data.sharedKeys.forEach(k => pickedKeys.add(k));
+                state.sharedKeys = data.sharedKeys;
+            }
+            updateLobbySummaryText();
+
+            if (data.status === 'arena' && (state.screen !== 'arena' || state.stageIndex !== data.stageIndex)) {
+                startArenaStage(data.stageIndex || 0);
+            } else if (data.status === 'results' && state.screen !== 'results') {
+                showStageResultsScreen();
+            } else if (data.status === 'lobby' && state.screen === 'results') {
+                showLobbyView();
+            }
+        }
+
+        function subscribeToRoom(code) {
+            try {
+                if (unsubRoomDoc) unsubRoomDoc();
+                if (unsubPlayersCol) unsubPlayersCol();
+                if (!fbDb || !fbUser || !fbApi) return;
+
+                const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', code);
+                unsubRoomDoc = fbApi.onSnapshot(roomRef, (snap) => {
+                    if (!snap.exists()) return;
+                    applyIncomingRoomState(snap.data());
+                }, (err) => console.warn(err));
+
+                const colRef = fbApi.collection(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_players');
+                unsubPlayersCol = fbApi.onSnapshot(colRef, (snap) => {
+                    const map = {};
+                    snap.forEach(d => {
+                        const p = d.data();
+                        if (!p || p.roomCode !== code) return;
+                        if (p.id === state.uid) {
+                            // Revisar si otro jugador nos envió un empujón directo
+                            if (p.incomingHit && p.incomingHit.ts > lastProcessedHitTime) {
+                                lastProcessedHitTime = p.incomingHit.ts;
+                                receiveKnockback(p.incomingHit.vx, p.incomingHit.vy, p.incomingHit.fromId, p.incomingHit.fromName, '💥 ¡EMPUJADO!');
+                            }
+                            return;
+                        }
+                        const prev = state.remotePlayers[p.id];
+                        if (prev) { p.rx = prev.rx; p.ry = prev.ry; }
+                        map[p.id] = p;
+                    });
+                    state.remotePlayers = map;
+                    refreshLobbyCounter();
+                }, (err) => console.warn(err));
+            } catch (e) {}
+        }
+
+        async function sendNetworkImpulse(targetId, vx, vy, fromName) {
+            if (state.isOffline || !state.roomCode) return;
+            if (localChannel) {
+                localChannel.postMessage({ type: 'impulse', roomCode: state.roomCode, targetId, vx, vy, fromId: state.uid, fromName });
+            }
+            if (!fbDb || !fbUser || !fbApi) return;
+            try {
+                const targetRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_players', `${state.roomCode}_${targetId}`);
+                await fbApi.updateDoc(targetRef, {
+                    incomingHit: { vx: Math.round(vx), vy: Math.round(vy), fromId: state.uid, fromName, ts: Date.now() }
+                });
+            } catch (e) {}
+        }
+
+        async function syncRoomKeysOnline() {
+            if (state.isOffline || !state.roomCode) return;
+            const arr = Array.from(pickedKeys);
+            state.sharedKeys = arr;
+            if (localChannel) {
+                localChannel.postMessage({
+                    type: 'room_state',
+                    roomCode: state.roomCode,
+                    data: { hostId: state.isHost ? state.uid : '', status: 'arena', stageIndex: state.stageIndex, combatMode: state.combatMode, sharedKeys: arr }
+                });
+            }
+            if (!fbDb || !fbUser || !fbApi) return;
+            try {
+                const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                await fbApi.updateDoc(roomRef, { sharedKeys: arr, updatedAt: Date.now() });
+            } catch (e) {}
+        }
+
+        async function publishPlayerState() {
+            if (state.isOffline || !state.roomCode) return;
+            const payload = {
+                id: state.uid,
+                roomCode: state.roomCode,
+                name: state.name || 'Guerrero',
+                heroId: state.heroId,
+                faceData: state.faceData || '',
+                x: Math.round(player.x),
+                y: Math.round(player.y),
+                vx: Number(player.vx.toFixed(1)),
+                facing: player.facing,
+                attacking: player.attackAnim > 0,
+                dashing: player.dashTimer > 0,
+                stability: Math.round(player.stability),
+                score: player.score,
+                kos: player.kos,
+                emote: player.emoteUntil > Date.now() ? player.emote : '',
+                emoteUntil: player.emoteUntil,
+                updatedAt: Date.now()
+            };
+            if (localChannel) {
+                localChannel.postMessage({ type: 'player_sync', roomCode: state.roomCode, player: payload });
+            }
+            if (!fbDb || !fbUser || !fbApi) return;
+            try {
+                const pRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_players', `${state.roomCode}_${state.uid}`);
+                await fbApi.setDoc(pRef, payload, { merge: true });
+            } catch (e) {}
+        }
+
+        function refreshLobbyCounter() {
+            const total = getAllFighters().length;
+            document.getElementById('lobby-count-badge').textContent = `${total} ${total === 1 ? 'Guerrero' : 'Guerreros'}`;
+        }
+
+        function updateLobbySummaryText() {
+            const stNames = ['Murallas del Alba', 'Bosque Cristal', 'Forja de Lava', 'Hielo Eterno', 'Rey Dragón'];
+            const modeNames = { arena: 'Combate Arena (Empujones)', chaos: 'Caos Total (Súper Empujones)', coop: 'Cooperativo' };
+            document.getElementById('lobby-settings-summary').textContent =
+                `Etapa ${state.stageIndex + 1}: ${stNames[state.stageIndex] || stNames[0]} • ${modeNames[state.combatMode] || modeNames.arena}`;
+        }
+
+        function showLobbyView() {
+            state.screen = 'lobby';
+            document.getElementById('view-arena').classList.add('hidden');
+            document.getElementById('top-bar').classList.remove('hidden');
+            document.getElementById('menu-wrapper').classList.remove('hidden');
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-lobby').classList.remove('hidden');
+
+            const pill = document.getElementById('header-room-pill');
+            pill.classList.remove('hidden');
+            pill.classList.add('flex');
+            document.getElementById('header-room-code').textContent = state.roomCode;
+            document.getElementById('lobby-code-big').textContent = state.roomCode;
+
+            const url = `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`;
+            const qrImg = document.getElementById('lobby-qr-image');
+            const qrFb = document.getElementById('lobby-qr-fallback');
+            document.getElementById('lobby-qr-code-txt').textContent = state.roomCode;
+
+            qrImg.classList.remove('hidden');
+            qrFb.classList.add('hidden');
+            qrImg.onerror = () => {
+                qrImg.classList.add('hidden');
+                qrFb.classList.remove('hidden');
+            };
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${encodeURIComponent(url)}`;
+
+            document.getElementById('lobby-host-config').classList.toggle('hidden', !state.isHost);
+            document.getElementById('lobby-host-btns').classList.toggle('hidden', !state.isHost);
+            document.getElementById('lobby-guest-msg').classList.toggle('hidden', state.isHost);
+            updateLobbySummaryText();
+            refreshLobbyCounter();
+        }
+
+        // =========================================================================
+        // 11. TRANSICIÓN DE ETAPAS (1 A 5) Y PODIO DE RESULTADOS PRO
+        // =========================================================================
+        async function completeCurrentStage() {
+            if (state.screen === 'results') return;
+            sfx.stageClear();
+            player.score += 300;
+            if (!state.isOffline && fbDb && fbUser && fbApi && state.roomCode) {
+                try {
+                    await publishPlayerState();
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                    await fbApi.updateDoc(roomRef, { status: 'results', updatedAt: Date.now() });
+                } catch (e) {}
+            }
+            showStageResultsScreen();
+        }
+
+        function showStageResultsScreen() {
+            state.screen = 'results';
+            document.getElementById('view-arena').classList.add('hidden');
+            document.getElementById('top-bar').classList.remove('hidden');
+            document.getElementById('menu-wrapper').classList.remove('hidden');
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-lobby').classList.add('hidden');
+            document.getElementById('view-results').classList.remove('hidden');
+
+            const isFinal = state.stageIndex >= 4;
+            document.getElementById('res-subtitle').textContent = isFinal
+                ? '👑 CAMPAÑA DE LAS 5 ETAPAS CONQUISTADA 👑'
+                : `ETAPA ${state.stageIndex + 1} DE 5 SUPERADA`;
+            document.getElementById('res-title').textContent = isFinal
+                ? '¡CAMPEONES SUPREMOS DEL CASTILLO!'
+                : `¡${stage ? stage.name : 'ARENA'} COMPLETADA!`;
+            document.getElementById('btn-next-stage').textContent = isFinal
+                ? '🔄 JUGAR NUEVA CAMPAÑA (ETAPA 1)'
+                : `⚡ AVANZAR A ETAPA ${state.stageIndex + 2} →`;
+
+            confetti = [];
+            const cols = ['#fbbf24', '#38bdf8', '#f43f5e', '#4ade80', '#c084fc'];
+            for (let i = 0; i < 80; i++) {
+                confetti.push({
+                    x: Math.random() * 860,
+                    y: Math.random() * -320,
+                    vy: 1.8 + Math.random() * 2.8,
+                    rot: Math.random() * Math.PI,
+                    vrot: (Math.random() - 0.5) * 0.14,
+                    phase: Math.random() * 10,
+                    color: cols[i % cols.length]
+                });
+            }
+
+            const standings = getAllFighters().sort((a, b) => (b.score || 0) - (a.score || 0));
+            const titles = ['🏆 MVP DE LA ARENA', '⚔️ MAESTRO DE PLATAFORMAS', '💥 REY DEL EMPUJÓN', '🌟 GUARDIÁN VELOZ'];
+            const grid = document.getElementById('res-standings-grid');
+            grid.innerHTML = '';
+
+            standings.forEach((f, idx) => {
+                const h = HEROES.find(c => c.id === f.heroId) || HEROES[0];
+                const card = document.createElement('div');
+                card.className = 'pro-panel rounded-xl p-4 flex items-center gap-3.5 border border-amber-400/50';
+
+                const faceHtml = (f.faceData && f.faceData.startsWith('data:image'))
+                    ? `<img src="${f.faceData}" alt="" class="w-16 h-16 rounded-full object-cover border-2 border-amber-300 shrink-0">`
+                    : `<div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl border-2 border-cyan-400 shrink-0" style="background:${h.secondary}">${h.icon}</div>`;
+
+                card.innerHTML = `
+                    ${faceHtml}
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[10px] font-black text-amber-300 uppercase tracking-wider">#${idx + 1} • ${titles[idx % titles.length]}</div>
+                        <div class="text-lg font-black text-white truncate">${f.name}</div>
+                        <div class="text-xs text-slate-300 font-bold">${h.name} • <span class="text-cyan-300">${f.score || 0} PTS</span> • <span class="text-rose-400">${f.kos || 0} KOs</span></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // 12. INTERFAZ DE LOS 10 CAMPEONES Y CONTROLES DE TECLADO + TÁCTIL
+        // =========================================================================
+        function renderHeroGrid() {
+            const grid = document.getElementById('heroes-grid');
+            grid.innerHTML = '';
+            HEROES.forEach(h => {
+                const sel = h.id === state.heroId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `hero-slot rounded-xl p-2.5 flex flex-col items-center text-center ${sel ? 'selected' : ''}`;
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl mb-1 shadow" style="background: linear-gradient(135deg, ${h.primary}, ${h.secondary})">
+                        ${h.icon}
+                    </div>
+                    <span class="font-bold text-[11px] text-white leading-tight">${h.name}</span>
+                    <span class="text-[9px] text-amber-300/90 font-semibold mt-0.5">${h.weapon}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    sfx.ui();
+                    state.heroId = h.id;
+                    document.getElementById('selected-hero-badge').textContent = h.name;
+                    document.getElementById('hero-weapon-info').textContent = `Arma: ${h.weapon} ${h.icon}`;
+                    renderHeroGrid();
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        // Teclado completo en PC
+        window.addEventListener('keydown', (e) => {
+            if (state.screen !== 'arena') return;
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
+            if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+                e.preventDefault();
+                if (!input.jumpHeld) {
+                    jumpQueued = true;
+                    input.jumpHeld = true;
+                }
+            }
+            if (e.code === 'KeyJ' || e.code === 'KeyZ' || e.code === 'Enter') {
+                e.preventDefault();
+                attackQueued = true;
+            }
+            if (e.code === 'KeyK' || e.code === 'KeyX' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+                e.preventDefault();
+                dashQueued = true;
+            }
+            if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+                e.preventDefault();
+                slamQueued = true;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
+            if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jumpHeld = false;
+        });
+
+        function bindArcadePad(id, onDown, onUp) {
+            const el = document.getElementById(id);
+            const press = (e) => {
+                e.preventDefault();
+                el.classList.add('pressed');
+                onDown();
+            };
+            const release = (e) => {
+                e.preventDefault();
+                el.classList.remove('pressed');
+                if (onUp) onUp();
+            };
+            el.addEventListener('touchstart', press, { passive: false });
+            el.addEventListener('touchend', release, { passive: false });
+            el.addEventListener('touchcancel', release, { passive: false });
+            el.addEventListener('mousedown', press);
+            el.addEventListener('mouseup', release);
+            el.addEventListener('mouseleave', release);
+        }
+
+        bindArcadePad('pad-left', () => { input.left = true; }, () => { input.left = false; });
+        bindArcadePad('pad-right', () => { input.right = true; }, () => { input.right = false; });
+        bindArcadePad('pad-jump', () => { jumpQueued = true; });
+        bindArcadePad('pad-attack', () => { attackQueued = true; });
+        bindArcadePad('pad-dash', () => { dashQueued = true; });
+        bindArcadePad('pad-slam', () => { slamQueued = true; });
+
+        window.addEventListener('resize', () => {
+            if (state.screen === 'arena') {
+                const ac = document.getElementById('arena-canvas');
+                ac.width = window.innerWidth;
+                ac.height = window.innerHeight;
+            }
+        });
+
+        // Eventos de Cámara
+        document.getElementById('btn-open-cam').addEventListener('click', openProCamera);
+        document.getElementById('btn-cancel-cam').addEventListener('click', closeProCamera);
+        document.getElementById('btn-snap-face').addEventListener('click', snapLiveFace);
+        document.getElementById('btn-clear-face').addEventListener('click', () => {
+            sfx.ui();
+            state.faceData = '';
+            closeProCamera();
+        });
+        document.getElementById('input-face-file').addEventListener('change', (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (f) loadFaceFromFile(f);
+            e.target.value = '';
+        });
+
+        // Eventos Menú y Lobby
+        document.getElementById('btn-rand-name').addEventListener('click', () => {
+            sfx.ui();
+            document.getElementById('inp-gamer-name').value = PRO_NAMES[Math.floor(Math.random() * PRO_NAMES.length)];
+        });
+        document.getElementById('btn-arcade-bots').addEventListener('click', startArcadeVsBots);
+        document.getElementById('btn-host-room').addEventListener('click', hostOnlineRoom);
+        document.getElementById('btn-join-code').addEventListener('click', () => joinOnlineRoom());
+        document.getElementById('btn-accept-invite').addEventListener('click', () => {
+            joinOnlineRoom(document.getElementById('invite-code-lbl').textContent);
+        });
+
+        document.getElementById('lobby-sel-stage').addEventListener('change', async (e) => {
+            state.stageIndex = parseInt(e.target.value, 10) || 0;
+            updateLobbySummaryText();
+            if (!state.isOffline && state.isHost && fbDb && fbUser && fbApi) {
+                try {
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                    await fbApi.updateDoc(roomRef, { stageIndex: state.stageIndex });
+                } catch (err) {}
+            }
+        });
+
+        document.getElementById('lobby-sel-combat').addEventListener('change', async (e) => {
+            state.combatMode = e.target.value;
+            updateLobbySummaryText();
+            if (!state.isOffline && state.isHost && fbDb && fbUser && fbApi) {
+                try {
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                    await fbApi.updateDoc(roomRef, { combatMode: state.combatMode });
+                } catch (err) {}
+            }
+        });
+
+        document.getElementById('btn-copy-room-url').addEventListener('click', (e) => {
+            sfx.ui();
+            const link = `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`;
+            try {
+                const t = document.createElement('input');
+                t.value = link;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                document.body.removeChild(t);
+                const btn = e.currentTarget;
+                btn.textContent = '✅ ¡LINK COPIADO AL PORTAPAPELES!';
+                setTimeout(() => { btn.textContent = '🔗 Copiar Link Directo de Invitación'; }, 2200);
+            } catch (err) {}
+        });
+
+        document.getElementById('btn-add-lobby-bot').addEventListener('click', () => {
+            sfx.ui();
+            if (getAllFighters().length >= 6) return;
+            const n = state.bots.length;
+            const ch = HEROES[(n * 2 + 1) % HEROES.length];
+            state.bots.push({
+                id: 'bot_' + Date.now(),
+                name: `${ch.name.split(' ')[0]} Bot`,
+                heroId: ch.id,
+                x: 240 + n * 65,
+                y: 1500,
+                vx: 0, vy: 0, facing: 1,
+                stability: 100, score: 0, kos: 0
+            });
+            refreshLobbyCounter();
+        });
+
+        document.getElementById('btn-launch-online').addEventListener('click', async () => {
+            sfx.chest();
+            state.sharedKeys = [];
+            if (localChannel) {
+                localChannel.postMessage({
+                    type: 'room_state',
+                    roomCode: state.roomCode,
+                    data: { hostId: state.uid, status: 'arena', stageIndex: state.stageIndex, combatMode: state.combatMode, sharedKeys: [] }
+                });
+            }
+            if (!state.isOffline && fbDb && fbUser && fbApi && state.roomCode) {
+                try {
+                    const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                    await fbApi.updateDoc(roomRef, {
+                        status: 'arena',
+                        stageIndex: state.stageIndex,
+                        combatMode: state.combatMode,
+                        sharedKeys: [],
+                        updatedAt: Date.now()
+                    });
+                } catch (e) {}
+            }
+            startArenaStage(state.stageIndex);
+        });
+
+        document.getElementById('btn-next-stage').addEventListener('click', async () => {
+            sfx.chest();
+            const nextIdx = (state.stageIndex + 1) % 5;
+            state.sharedKeys = [];
+            if (state.isOffline) {
+                startArenaStage(nextIdx);
+            } else {
+                if (state.isHost && fbDb && fbUser && fbApi) {
+                    try {
+                        const roomRef = fbApi.doc(fbDb, 'artifacts', appId, 'public', 'data', 'arena_pro_rooms', state.roomCode);
+                        await fbApi.updateDoc(roomRef, {
+                            status: 'arena',
+                            stageIndex: nextIdx,
+                            sharedKeys: [],
+                            updatedAt: Date.now()
+                        });
+                    } catch (e) {}
+                }
+                startArenaStage(nextIdx);
+            }
+        });
+
+        function backToMainMenu() {
+            sfx.ui();
+            if (unsubRoomDoc) unsubRoomDoc();
+            if (unsubPlayersCol) unsubPlayersCol();
+            state.screen = 'home';
+            document.getElementById('view-arena').classList.add('hidden');
+            document.getElementById('top-bar').classList.remove('hidden');
+            document.getElementById('header-room-pill').classList.add('hidden');
+            document.getElementById('menu-wrapper').classList.remove('hidden');
+            document.getElementById('view-lobby').classList.add('hidden');
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-home').classList.remove('hidden');
+        }
+
+        document.getElementById('btn-exit-lobby').addEventListener('click', backToMainMenu);
+        document.getElementById('btn-res-home').addEventListener('click', backToMainMenu);
+        document.getElementById('btn-leave-arena').addEventListener('click', () => {
+            if (state.isOffline) backToMainMenu();
+            else showLobbyView();
+        });
+
+        document.querySelectorAll('.emote-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sfx.ui();
+                player.emote = btn.dataset.emote;
+                player.emoteUntil = Date.now() + 3200;
+                publishPlayerState();
+            });
+        });
+
+        function toggleAudio() {
+            sfx.enabled = !sfx.enabled;
+            document.getElementById('btn-audio-top').textContent = sfx.enabled ? '🔊 AUDIO' : '🔇 MUDO';
+            document.getElementById('btn-audio-hud').textContent = sfx.enabled ? '🔊' : '🔇';
+            if (sfx.enabled) sfx.ui();
+        }
+        document.getElementById('btn-audio-top').addEventListener('click', toggleAudio);
+        document.getElementById('btn-audio-hud').addEventListener('click', toggleAudio);
+        document.getElementById('btn-modal-close').addEventListener('click', () => {
+            sfx.ui();
+            document.getElementById('pro-modal').classList.add('hidden');
+        });
+
+        // Loop Maestro a 60 FPS
+        function gameLoop(now) {
+            if (state.screen === 'arena') {
+                updateArenaSimulation(now);
+                renderArenaFrame(now);
+            } else {
+                renderMenuCanvases(now);
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        function checkInviteURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const code = (params.get('room') || '').trim().toUpperCase();
+                if (code.length === 4) {
+                    document.getElementById('invite-code-lbl').textContent = code;
+                    document.getElementById('inp-room-code').value = code;
+                    document.getElementById('invite-banner').classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        // Inicialización inmediata
+        renderHeroGrid();
+        checkInviteURL();
+        requestAnimationFrame(gameLoop);
+        initNetworking();
+    </script>
+</body>
+</html>
