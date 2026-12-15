@@ -2715,8 +2715,8 @@
                 updateHudCards();
             }
 
-            // Sincronización Multijugador (~130 ms)
-            if (now - state.lastNetSync > 130) {
+            // Sincronización Multijugador de Baja Latencia (~85 ms)
+            if (now - state.lastNetSync > 85) {
                 state.lastNetSync = now;
                 publishFastState(false);
             }
@@ -2844,174 +2844,229 @@
         }
 
         // =========================================================================
-        // 8. RENDERIZADOR GRÁFICO AAA EN CANVAS 2D (60 FPS + ILUMINACIÓN + EFECTOS)
+        // 8. RENDERIZADOR GRÁFICO 2D PRO DE LA ARENA A 60 FPS
         // =========================================================================
         function renderArenaFrame(now) {
             if (!stage) return;
-            const ac = document.getElementById('arena-canvas');
-            const ctx = ac.getContext('2d');
-            const W = ac.width;
-            const H = ac.height;
+            const canvas = document.getElementById('arena-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
 
-            // 1. Cielo Atmosférico por Etapa
-            const sky = ctx.createLinearGradient(0, 0, 0, H);
-            sky.addColorStop(0, stage.skyTop);
-            sky.addColorStop(0.55, stage.skyMid);
-            sky.addColorStop(1, stage.skyBot);
-            ctx.fillStyle = sky;
+            // 1. Cielo Atmosférico Multicapa según la Etapa (1 a 5)
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+            skyGrad.addColorStop(0, stage.skyTop);
+            skyGrad.addColorStop(0.55, stage.skyMid);
+            skyGrad.addColorStop(1, stage.skyBot);
+            ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Luna / Sol Arcano y Siluetas de Fortalezas en Parallax
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            // Luna / Sol Arcano con Halo Parallax
+            const sunX = W * 0.78 - camera.x * 0.05;
+            const sunY = H * 0.2 - camera.y * 0.03;
+            const halo = ctx.createRadialGradient(sunX, sunY, 18, sunX, sunY, 150);
+            halo.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+            halo.addColorStop(0.35, 'rgba(251, 191, 36, 0.24)');
+            halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = halo;
             ctx.beginPath();
-            ctx.arc(W * 0.78, H * 0.22, 74, 0, Math.PI * 2);
+            ctx.arc(sunX, sunY, 150, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = 'rgba(9, 13, 26, 0.45)';
-            for (let i = -1; i < 7; i++) {
-                const bx = i * 380 - (camera.x * 0.16) % 380;
-                ctx.fillRect(bx + 120, H - 300, 95, 300);
+            // Estrellas / Chispas ambientales en Parallax
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            for (let i = 0; i < 36; i++) {
+                const sx = ((i * 211 - camera.x * 0.12) % W + W) % W;
+                const sy = ((i * 137 - camera.y * 0.08) % (H * 0.75) + H * 0.75) % (H * 0.75);
+                const r = 1.1 + (i % 3) * 0.7;
                 ctx.beginPath();
-                ctx.moveTo(bx + 105, H - 300);
-                ctx.lineTo(bx + 167, H - 375);
-                ctx.lineTo(bx + 230, H - 300);
+                ctx.arc(sx, sy, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Siluetas lejanas de Torres del Castillo (Parallax)
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.48)';
+            for (let t = 0; t < 9; t++) {
+                const tx = ((t * 360 - camera.x * 0.22) % (W + 360)) - 120;
+                const th = 160 + (t % 3) * 65;
+                ctx.fillRect(tx, H - th, 125, th);
+                ctx.beginPath();
+                ctx.moveTo(tx - 10, H - th);
+                ctx.lineTo(tx + 62.5, H - th - 58);
+                ctx.lineTo(tx + 135, H - th);
                 ctx.closePath();
                 ctx.fill();
             }
 
-            const shakeX = camera.shake ? (Math.random() - 0.5) * camera.shake : 0;
-            const shakeY = camera.shake ? (Math.random() - 0.5) * camera.shake : 0;
-
+            // Aplicar Cámara + Screen Shake de Impactos
             ctx.save();
+            const shakeX = camera.shake > 0 ? (Math.random() - 0.5) * camera.shake * 1.8 : 0;
+            const shakeY = camera.shake > 0 ? (Math.random() - 0.5) * camera.shake * 1.8 : 0;
             ctx.translate(-camera.x + shakeX, -camera.y + shakeY);
 
             // 2. Corrientes de Viento Ascendente
             stage.winds.forEach(w => {
                 const wg = ctx.createLinearGradient(w.x, w.y + w.h, w.x, w.y);
                 wg.addColorStop(0, 'rgba(45, 212, 191, 0.28)');
-                wg.addColorStop(1, 'rgba(45, 212, 191, 0.02)');
+                wg.addColorStop(1, 'rgba(56, 189, 248, 0.04)');
                 ctx.fillStyle = wg;
-                ctx.fillRect(w.x, w.y, w.w, w.h);
+                ctx.beginPath();
+                ctx.roundRect(w.x, w.y, w.w, w.h, 16);
+                ctx.fill();
 
-                ctx.strokeStyle = 'rgba(153, 246, 228, 0.5)';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(153, 246, 228, 0.55)';
+                ctx.lineWidth = 2.5;
                 for (let k = 0; k < 4; k++) {
-                    const lx = w.x + 25 + k * 34;
-                    const ly = w.y + w.h - ((now * 0.22 + k * 85) % w.h);
+                    const lx = w.x + 25 + k * 32;
+                    const offset = ((now * 0.22 + k * 75) % w.h);
+                    const ly = w.y + w.h - offset;
                     ctx.beginPath();
                     ctx.moveTo(lx, ly);
-                    ctx.lineTo(lx, ly - 32);
+                    ctx.lineTo(lx, Math.max(w.y, ly - 38));
                     ctx.stroke();
                 }
             });
 
-            // 3. Plataformas Biseladas Pro (Normales, Hielo y Quebradizas)
+            // 3. Plataformas (Normales, Móviles, Hielo y Quebradizas)
             stage.platforms.forEach(p => {
                 if (p.broken > 0) {
                     ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
                     ctx.setLineDash([8, 8]);
+                    ctx.lineWidth = 2;
                     ctx.strokeRect(p.x, p.y, p.w, p.h);
                     ctx.setLineDash([]);
                     return;
                 }
-                const jiggle = (p.crumbling && p.timer > 0) ? (Math.random() - 0.5) * 5 : 0;
+                const jitX = (p.crumbling && p.timer > 0) ? (Math.random() - 0.5) * 6 : 0;
+                ctx.save();
+                ctx.translate(jitX, 0);
 
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+                // Cuerpo de piedra/obsidiana
+                ctx.fillStyle = stage.platFill;
                 ctx.beginPath();
-                ctx.roundRect(p.x + 4 + jiggle, p.y + 9, p.w, p.h, 12);
+                ctx.roundRect(p.x, p.y, p.w, p.h, 12);
                 ctx.fill();
 
-                ctx.fillStyle = p.crumbling ? '#78350f' : stage.platFill;
-                ctx.beginPath();
-                ctx.roundRect(p.x + jiggle, p.y, p.w, p.h, 12);
-                ctx.fill();
-
+                // Superficie superior brillante
                 ctx.fillStyle = p.crumbling ? '#f59e0b' : stage.platTop;
                 ctx.beginPath();
-                ctx.roundRect(p.x + jiggle, p.y, p.w, 13, [12, 12, 4, 4]);
+                ctx.roundRect(p.x, p.y, p.w, 13, [12, 12, 4, 4]);
                 ctx.fill();
 
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(p.x + 2 + jiggle, p.y + 2, p.w - 4, p.h - 4);
-            });
-
-            // 4. Resortes Rúnicos, Aros de Turbo, Cofres, Gemas y Llaves Rúnicas
-            stage.springs.forEach(sp => {
-                const sq = sp.anim ? Math.sin(sp.anim * 0.5) * 6 : 0;
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(sp.x - 18, sp.y - 12 + sq * 0.3, 36, 12 - sq * 0.3);
-                ctx.fillStyle = '#22d3ee';
+                // Borde sutil iluminado
+                ctx.strokeStyle = stage.ice ? 'rgba(186, 230, 253, 0.7)' : 'rgba(255, 255, 255, 0.16)';
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.roundRect(sp.x - 26, sp.y - 22 + sq * 0.5, 52, 12, 6);
-                ctx.fill();
-            });
-
-            stage.rings.forEach(rg => {
-                ctx.save();
-                ctx.translate(rg.x, rg.y);
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, 16, 34, 0, 0, Math.PI * 2);
+                ctx.roundRect(p.x, p.y, p.w, p.h, 12);
                 ctx.stroke();
                 ctx.restore();
             });
 
-            stage.chests.forEach(ch => {
+            // 4. Resortes / Hongos Rebotadores
+            stage.springs.forEach(sp => {
+                const comp = sp.anim > 0 ? Math.sin(sp.anim * 0.5) * 7 : 0;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(sp.x - 16, sp.y - 12 + comp, 32, 12 - comp);
+                ctx.fillStyle = '#22d3ee';
+                ctx.beginPath();
+                ctx.ellipse(sp.x, sp.y - 14 + comp, 28, 11, 0, Math.PI, 0);
+                ctx.fill();
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+            });
+
+            // 5. Aros de Turbo Aéreo
+            stage.rings.forEach(rg => {
                 ctx.save();
-                ctx.translate(ch.x, ch.y + Math.sin(now * 0.005 + ch.x) * 3);
-                ctx.font = '34px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(ch.opened ? '✨' : '🎁', 0, 0);
+                ctx.translate(rg.x, rg.y);
+                ctx.rotate(now * 0.003);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(0, 0, 28, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 2.5;
+                ctx.setLineDash([10, 8]);
+                ctx.beginPath();
+                ctx.arc(0, 0, 21, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
                 ctx.restore();
             });
 
+            // 6. Gemas, Llaves Rúnicas y Cofres de Poder
             stage.gems.forEach(gm => {
                 if (pickedGems.has(gm.id)) return;
+                const by = gm.y + Math.sin(now * 0.005 + gm.x) * 5;
                 ctx.save();
-                ctx.translate(gm.x, gm.y + Math.sin(now * 0.006 + gm.x) * 5);
-                ctx.font = '22px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('💎', 0, 0);
+                ctx.translate(gm.x, by);
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.moveTo(0, -13);
+                ctx.lineTo(11, 0);
+                ctx.lineTo(0, 13);
+                ctx.lineTo(-11, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#e0f2fe';
+                ctx.lineWidth = 2;
+                ctx.stroke();
                 ctx.restore();
             });
 
             stage.keys.forEach(ky => {
                 if (pickedKeys.has(ky.id)) return;
-                const fy = ky.y + Math.sin(now * 0.006 + ky.x) * 7;
+                const by = ky.y + Math.sin(now * 0.006 + ky.x) * 7;
                 ctx.save();
-                ctx.translate(ky.x, fy);
-                const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
-                glow.addColorStop(0, 'rgba(250, 204, 21, 0.65)');
-                glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
-                ctx.fillStyle = glow;
+                ctx.translate(ky.x, by);
+                const kg = ctx.createRadialGradient(0, 0, 5, 0, 0, 34);
+                kg.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+                kg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = kg;
                 ctx.beginPath();
                 ctx.arc(0, 0, 34, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.font = '34px sans-serif';
+
+                ctx.font = '32px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText('🔑', 0, 0);
                 ctx.restore();
             });
 
-            // 5. Péndulos con Mazas, Sierras de Cristal, Cañones, Monstruos y Jefe Rey Dragón
+            stage.chests.forEach(ch => {
+                ctx.save();
+                ctx.translate(ch.x, ch.y);
+                ctx.fillStyle = ch.opened ? '#475569' : '#b45309';
+                ctx.beginPath();
+                ctx.roundRect(-22, -16, 44, 32, 7);
+                ctx.fill();
+                ctx.strokeStyle = ch.opened ? '#94a3b8' : '#fde047';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.fillStyle = '#fde047';
+                ctx.fillRect(-5, -4, 10, 10);
+                ctx.restore();
+            });
+
+            // 7. Trampas: Mazas Oscilantes, Sierras de Cristal, Cañones y Monstruos
             stage.pendulums.forEach(pd => {
+                const bx = pd.bx ?? pd.x;
+                const by = pd.by ?? (pd.y + pd.len);
                 ctx.strokeStyle = '#94a3b8';
                 ctx.lineWidth = 4;
                 ctx.beginPath();
                 ctx.moveTo(pd.x, pd.y);
-                ctx.lineTo(pd.bx || pd.x, pd.by || pd.y + pd.len);
+                ctx.lineTo(bx, by);
                 ctx.stroke();
 
-                ctx.fillStyle = '#1e293b';
+                ctx.fillStyle = '#334155';
                 ctx.strokeStyle = '#f43f5e';
-                ctx.lineWidth = 3.5;
+                ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.arc(pd.bx || pd.x, pd.by || pd.y + pd.len, 25, 0, Math.PI * 2);
+                ctx.arc(bx, by, 26, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
             });
@@ -3019,16 +3074,17 @@
             stage.saws.forEach(sw => {
                 ctx.save();
                 ctx.translate(sw.x, sw.y);
-                ctx.rotate(now * 0.012);
-                ctx.fillStyle = '#e0f2fe';
+                ctx.rotate(now * 0.014);
+                ctx.fillStyle = '#bae6fd';
                 ctx.strokeStyle = '#0284c7';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                for (let i = 0; i < 10; i++) {
-                    const a = (i / 10) * Math.PI * 2;
-                    const rOut = i % 2 === 0 ? sw.r : sw.r * 0.62;
-                    if (i === 0) ctx.moveTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
-                    else ctx.lineTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
+                const teeth = 10;
+                for (let i = 0; i < teeth * 2; i++) {
+                    const rad = i % 2 === 0 ? sw.r : sw.r * 0.68;
+                    const a = (i * Math.PI) / teeth;
+                    if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+                    else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
                 }
                 ctx.closePath();
                 ctx.fill();
@@ -3036,7 +3092,6 @@
                 ctx.restore();
             });
 
-            // Cañones elementales
             stage.cannons.forEach(cn => {
                 ctx.save();
                 ctx.translate(cn.x, cn.y);
@@ -3050,71 +3105,101 @@
                 ctx.restore();
             });
 
-            // Monstruos patrulleros
             stage.monsters.forEach(m => {
                 if (!m.alive) return;
                 const my = m.kind === 'bat' ? m.y + Math.sin(now * 0.006 + m.x * 0.02) * 18 : m.y - 24;
                 ctx.save();
                 ctx.translate(m.x, my);
-                ctx.font = '34px sans-serif';
+                ctx.fillStyle = m.kind === 'bat' ? '#9333ea' : '#dc2626';
+                ctx.beginPath();
+                ctx.arc(0, 0, 23, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.font = '24px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                const ico = m.kind === 'bat' ? '🦇' : (m.kind === 'golem' ? '👹' : (m.kind === 'frost' ? '🧊' : '👾'));
-                ctx.fillText(ico, 0, 0);
+                ctx.fillText(m.kind === 'bat' ? '🦇' : '👹', 0, 1);
                 ctx.restore();
             });
 
-            // Jefe Rey Dragón en Etapa 5
+            // 8. Jefe Final: Rey Dragón y Cristal Rúnico (Etapa 5)
             if (stage.boss) {
                 const b = stage.boss;
-                // Cristal Rúnico para aturdir/dañar al Rey Dragón
+                // Altar de Cristal Rúnico para atacar al Dragón
                 ctx.save();
-                ctx.translate(b.crystalX, b.crystalY + Math.sin(now * 0.008) * 6);
-                ctx.globalAlpha = b.crystalCd > 0 ? 0.35 : 1;
-                const cg = ctx.createRadialGradient(0, 0, 4, 0, 0, 42);
-                cg.addColorStop(0, 'rgba(56, 189, 248, 0.85)');
-                cg.addColorStop(1, 'rgba(56, 189, 248, 0)');
-                ctx.fillStyle = cg;
+                ctx.translate(b.crystalX, b.crystalY + Math.sin(now * 0.006) * 6);
+                ctx.fillStyle = b.crystalCd > 0 ? 'rgba(100, 116, 139, 0.6)' : '#22d3ee';
                 ctx.beginPath();
-                ctx.arc(0, 0, 42, 0, Math.PI * 2);
+                ctx.moveTo(0, -28);
+                ctx.lineTo(20, 0);
+                ctx.lineTo(0, 28);
+                ctx.lineTo(-20, 0);
+                ctx.closePath();
                 ctx.fill();
-                ctx.font = '36px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('💠', 0, 0);
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
                 ctx.font = '800 11px "Chakra Petch", sans-serif';
-                ctx.fillStyle = '#bae6fd';
-                ctx.fillText(b.crystalCd > 0 ? 'RECARGANDO...' : '¡GOLPEA EL CRISTAL!', 0, -34);
+                ctx.fillStyle = '#fef08a';
+                ctx.textAlign = 'center';
+                ctx.fillText(b.crystalCd > 0 ? 'RECARGANDO...' : '⚡ CRISTAL ANTI-DRAGÓN', 0, -38);
                 ctx.restore();
 
                 if (state.bossHp > 0) {
                     ctx.save();
                     ctx.translate(b.x, b.y);
-                    const dg = ctx.createRadialGradient(0, 0, 18, 0, 0, 110);
-                    dg.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
+                    const dg = ctx.createRadialGradient(0, 0, 15, 0, 0, 88);
+                    dg.addColorStop(0, 'rgba(239, 68, 68, 0.7)');
                     dg.addColorStop(1, 'rgba(239, 68, 68, 0)');
                     ctx.fillStyle = dg;
                     ctx.beginPath();
-                    ctx.arc(0, 0, 110, 0, Math.PI * 2);
+                    ctx.arc(0, 0, 88, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.font = '94px sans-serif';
+                    ctx.font = '82px sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText('🐉', 0, 0);
 
+                    // Barra de Vida del Rey Dragón
                     ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
                     ctx.fillRect(-62, -74, 124, 12);
                     ctx.fillStyle = '#ef4444';
-                    ctx.fillRect(-60, -72, 120 * (state.bossHp / 100), 8);
-                    ctx.font = '900 12px "Chakra Petch", sans-serif';
+                    ctx.fillRect(-60, -72, 120 * Math.max(0, state.bossHp / 100), 8);
+                    ctx.font = '800 12px "Chakra Petch", sans-serif';
                     ctx.fillStyle = '#fde047';
-                    ctx.fillText(`REY DRAGÓN ${state.bossHp}%`, 0, -84);
+                    ctx.fillText(`REY DRAGÓN ${state.bossHp}%`, 0, -82);
                     ctx.restore();
                 }
             }
 
-            // Proyectiles de peligro (Fuego/Hielo/Dragón)
+            // 9. Gran Portal Real de Meta
+            const unlocked = pickedKeys.size >= stage.keys.length && (!stage.boss || state.bossHp <= 0);
+            ctx.save();
+            ctx.translate(stage.portal.x, stage.portal.y);
+            const pg = ctx.createRadialGradient(0, 0, 12, 0, 0, 82);
+            pg.addColorStop(0, unlocked ? 'rgba(52, 211, 153, 0.9)' : 'rgba(251, 191, 36, 0.35)');
+            pg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(0, 0, 82, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = unlocked ? '#34d399' : '#f59e0b';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 44, 62, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.font = '800 13px "Chakra Petch", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText(unlocked ? '✨ ¡PORTAL ABIERTO!' : `🔒 LLAVES ${pickedKeys.size}/${stage.keys.length}`, 0, -76);
+            ctx.restore();
+
+            // 10. Proyectiles de Peligro y Ondas de Armas
             hazards.forEach(hz => {
                 ctx.save();
                 ctx.translate(hz.x, hz.y);
@@ -3124,50 +3209,11 @@
                 ctx.fill();
                 ctx.fillStyle = '#fef08a';
                 ctx.beginPath();
-                ctx.arc(0, 0, hz.r * 0.52, 0, Math.PI * 2);
+                ctx.arc(0, 0, hz.r * 0.5, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             });
 
-            // Portal Real Dorado
-            const bossDefeated = !stage.boss || state.bossHp <= 0;
-            const portalOpen = pickedKeys.size >= stage.keys.length && bossDefeated;
-            ctx.save();
-            ctx.translate(stage.portal.x, stage.portal.y);
-            const pg = ctx.createRadialGradient(0, 0, 12, 0, 0, 86);
-            pg.addColorStop(0, portalOpen ? 'rgba(52, 211, 153, 0.88)' : 'rgba(251, 191, 36, 0.32)');
-            pg.addColorStop(1, 'rgba(16, 185, 129, 0)');
-            ctx.fillStyle = pg;
-            ctx.beginPath();
-            ctx.arc(0, 0, 86, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = portalOpen ? '#34d399' : '#64748b';
-            ctx.lineWidth = 7;
-            ctx.beginPath();
-            ctx.ellipse(0, 4, 44, 62, 0, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.font = '38px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(portalOpen ? '🌀' : '🔒', 0, 4);
-            ctx.font = '900 12px "Chakra Petch", sans-serif';
-            ctx.fillStyle = portalOpen ? '#6ee7b7' : '#fcd34d';
-            ctx.fillText(portalOpen ? '¡ENTRA AL PORTAL!' : `LLAVES ${pickedKeys.size}/${stage.keys.length}`, 0, -72);
-            ctx.restore();
-
-            // Lava incandescente si la etapa tiene magma
-            if (stage.lavaY) {
-                const lg = ctx.createLinearGradient(0, stage.lavaY, 0, stage.height + 120);
-                lg.addColorStop(0, 'rgba(249, 115, 22, 0.92)');
-                lg.addColorStop(0.4, 'rgba(220, 38, 38, 0.96)');
-                lg.addColorStop(1, '#450a0a');
-                ctx.fillStyle = lg;
-                ctx.fillRect(0, stage.lavaY, stage.width, stage.height - stage.lavaY + 180);
-            }
-
-            // Ondas de ataque de armas
             waves.forEach(wv => {
                 ctx.save();
                 ctx.translate(wv.x, wv.y);
@@ -3175,73 +3221,92 @@
                 ctx.strokeStyle = wv.color;
                 ctx.lineWidth = 6;
                 ctx.beginPath();
-                ctx.arc(0, 0, 30, -0.85, 0.85);
+                ctx.arc(0, 0, 28, -0.8, 0.8);
                 ctx.stroke();
                 ctx.restore();
             });
 
-            // Renderizar Amigos Bots
+            // 11. Dibujar Amigos Bots
             state.bots.forEach(b => {
-                const bh = HEROES.find(h => h.id === b.heroId) || HEROES[0];
+                const bh = HEROES.find(h => h.id === b.heroId) || HEROES[1];
                 drawArenaFighter(ctx, {
-                    x: b.x, y: b.y, hero: bh, facing: b.facing || 1,
-                    vx: b.vx || 0, vy: b.vy || 0, time: now,
-                    name: b.name, stability: b.stability ?? 100,
-                    attackAnim: b.attackAnim || 0, dashAnim: b.dashTimer || 0,
-                    shieldBubble: b.shieldBubble || 0, isLocal: false
-                });
-            });
-
-            // Renderizar JUGADORES REMOTOS EN TIEMPO REAL con interpolación suave a 60 FPS
-            const nowEpoch = Date.now();
-            Object.values(state.remoteStates).forEach(rs => {
-                if (!rs || rs.uid === state.uid) return;
-                if (nowEpoch - (rs.updatedAt || 0) > 45000) return;
-
-                if (rs.rx === undefined) { rs.rx = rs.x; rs.ry = rs.y; }
-                // Predicción + interpolación suave (Hermite/Lerp con velocidad)
-                const targetX = (rs.x || 200) + (rs.vx || 0) * 1.4;
-                const targetY = (rs.y || 1500) + (rs.vy || 0) * 0.9;
-                if (Math.hypot(targetX - rs.rx, targetY - rs.ry) > 450) {
-                    rs.rx = rs.x;
-                    rs.ry = rs.y;
-                } else {
-                    rs.rx += (targetX - rs.rx) * 0.28;
-                    rs.ry += (targetY - rs.ry) * 0.28;
-                }
-
-                const prof = state.profiles[rs.uid] || rs;
-                const rh = HEROES.find(h => h.id === (prof.heroId || rs.heroId)) || HEROES[0];
-                const atkRem = (rs.attackingUntil && rs.attackingUntil > nowEpoch) ? 12 : 0;
-                const dshRem = (rs.dashingUntil && rs.dashingUntil > nowEpoch) ? 10 : 0;
-                const bubRem = (rs.bubbleUntil && rs.bubbleUntil > nowEpoch) ? 20 : 0;
-
-                drawArenaFighter(ctx, {
-                    x: rs.rx, y: rs.ry, hero: rh,
-                    facing: rs.facing || 1, vx: rs.vx || 0, vy: rs.vy || 0,
-                    time: now, name: prof.name || rs.name || 'Guerrero',
-                    facePhoto: prof.facePhoto || rs.photoDataUrl || null,
-                    emote: rs.emote || '', emoteUntil: rs.emoteUntil || 0,
-                    attackAnim: atkRem, dashAnim: dshRem,
-                    shieldBubble: bubRem, stability: rs.stability ?? 100,
+                    x: b.x, y: b.y, hero: bh,
+                    facing: b.facing, vx: b.vx, vy: b.vy,
+                    time: now, name: b.name,
+                    attackAnim: b.attackAnim, dashAnim: b.dashTimer,
+                    shieldBubble: b.shieldBubble, stability: b.stability,
                     isLocal: false
                 });
             });
 
-            // Renderizar JUGADOR LOCAL PROTAGONISTA
-            const myHero = HEROES.find(h => h.id === state.heroId) || HEROES[0];
-            drawArenaFighter(ctx, {
-                x: player.x, y: player.y, hero: myHero,
-                facing: player.facing, vx: player.vx, vy: player.vy,
-                sx: player.sx, sy: player.sy, time: now,
-                name: state.name || 'Tú', facePhoto: state.facePhoto,
-                emote: player.emote, emoteUntil: player.emoteUntil,
-                attackAnim: player.attackAnim, dashAnim: player.dashTimer,
-                shieldBubble: player.shieldBubble, powerTimer: player.powerTimer,
-                stability: player.stability, isLocal: true
+            // 12. Dibujar Jugadores Remotos Conectados en Tiempo Real (con su Foto Real)
+            const nowMs = Date.now();
+            Object.values(state.remoteStates).forEach(rp => {
+                if (!rp || rp.uid === state.uid) return;
+                if (nowMs - (rp.updatedAt || 0) > 45000) return;
+
+                // Interpolación suave a 60 FPS
+                rp.rx = rp.rx !== undefined ? rp.rx + ((rp.x - rp.rx) * 0.28) : rp.x;
+                rp.ry = rp.ry !== undefined ? rp.ry + ((rp.y - rp.ry) * 0.28) : rp.y;
+
+                const prof = state.profiles[rp.uid] || {};
+                const rh = HEROES.find(h => h.id === (prof.heroId || rp.heroId)) || HEROES[0];
+                drawArenaFighter(ctx, {
+                    x: rp.rx,
+                    y: rp.ry,
+                    hero: rh,
+                    facing: rp.facing || 1,
+                    vx: rp.vx || 0,
+                    vy: rp.vy || 0,
+                    time: now,
+                    name: prof.name || rp.name || 'Guerrero',
+                    facePhoto: prof.facePhoto || rp.photoDataUrl || '',
+                    emote: rp.emote || '',
+                    emoteUntil: rp.emoteUntil || 0,
+                    attackAnim: (rp.attackingUntil && rp.attackingUntil > nowMs) ? 10 : 0,
+                    dashAnim: (rp.dashingUntil && rp.dashingUntil > nowMs) ? 8 : 0,
+                    shieldBubble: (rp.bubbleUntil && rp.bubbleUntil > nowMs) ? 30 : 0,
+                    stability: rp.stability ?? 100,
+                    isLocal: false
+                });
             });
 
-            // Partículas y textos flotantes
+            // 13. Dibujar Nuestro Guerrero Local
+            const myHero = HEROES.find(h => h.id === state.heroId) || HEROES[0];
+            drawArenaFighter(ctx, {
+                x: player.x,
+                y: player.y,
+                hero: myHero,
+                facing: player.facing,
+                vx: player.vx,
+                vy: player.vy,
+                sx: player.sx,
+                sy: player.sy,
+                time: now,
+                name: state.name || 'Tú',
+                facePhoto: state.facePhoto,
+                faceData: state.faceData,
+                emote: player.emote,
+                emoteUntil: player.emoteUntil,
+                attackAnim: player.attackAnim,
+                dashAnim: player.dashTimer,
+                shieldBubble: player.shieldBubble,
+                powerTimer: player.powerTimer,
+                stability: player.stability,
+                isLocal: true
+            });
+
+            // 14. Río de Magma en Etapas de Lava (3 y 5)
+            if (stage.lavaY) {
+                const lg = ctx.createLinearGradient(0, stage.lavaY, 0, stage.height + 120);
+                lg.addColorStop(0, '#fde047');
+                lg.addColorStop(0.2, '#f97316');
+                lg.addColorStop(1, '#991b1b');
+                ctx.fillStyle = lg;
+                ctx.fillRect(0, stage.lavaY, stage.width, stage.height - stage.lavaY + 140);
+            }
+
+            // 15. Partículas y Textos Flotantes de Combate
             particles.forEach(pt => {
                 ctx.globalAlpha = Math.max(0, pt.alpha);
                 ctx.fillStyle = pt.color;
@@ -3252,7 +3317,6 @@
             ctx.globalAlpha = 1;
 
             floatingTexts.forEach(ft => {
-                ctx.globalAlpha = Math.min(1, ft.life / 18);
                 ctx.font = '900 15px "Chakra Petch", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.strokeStyle = '#020617';
@@ -3261,26 +3325,60 @@
                 ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, ft.x, ft.y);
             });
-            ctx.globalAlpha = 1;
 
             ctx.restore();
         }
 
         // =========================================================================
-        // 9. FIREBASE CLOUD MULTIPLAYER (HOT-JOIN / LATE-JOIN + EVENTOS DE IMPACTO)
+        // 9. MOTOR MULTIJUGADOR HÍBRIDO SEGURO (CANVAS CLOUD + BROADCAST + WSS EXTERNO)
+        //    Evita SecurityError en Canvas y funciona tanto dentro como fuera del visor
         // =========================================================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'guardianes-arena-pro';
-        let app = null;
-        let db = null;
-        let auth = null;
-        let fbOps = null;
-        let currentUser = null;
-        let unsubRoom = null;
-        let unsubPlayers = null;
+        const RELAY_BROKERS = [
+            'wss://broker.emqx.io:8084/mqtt',
+            'wss://broker.hivemq.com:8884/mqtt'
+        ];
+        const TOPIC_ROOT = 'gd_castillo_arena_pro_v4';
+
+        let netMode = 'none'; // 'firebase' | 'mqtt' | 'local'
+        let netConnected = false;
+        let netClient = null;
+        let bcChannel = null;
+
+        // Referencias Firebase Cloud (permitido dentro de Canvas)
+        let fbDb = null;
+        let fbAuth = null;
+        let fbMod = null;
+        let fbAppId = 'guardianes-castillo-arena';
+        let fbUnsubs = [];
+
+        let activeSubscribedCode = '';
+        let currentRoomData = null;
+        let roomWaitResolver = null;
+        let heartbeatInterval = null;
+        let lastFirestoreFastWrite = 0;
         let processedHitSeq = 0;
         let processedKoSeq = 0;
         let completingStageLock = false;
         let joinToastTimer = null;
+
+        function isRestrictedCanvasSandbox() {
+            if (typeof __firebase_config !== 'undefined') return true;
+            const h = (window.location.hostname || '').toLowerCase();
+            if (!h || window.location.protocol === 'blob:' || window.location.protocol === 'data:') return true;
+            if (h.includes('usercontent.goog') || h.includes('gstatic.com') || h.includes('google.com')) return true;
+            return false;
+        }
+
+        function setCloudStatusBadge(mode, label) {
+            const dot = document.getElementById('cloud-status-dot');
+            const txt = document.getElementById('cloud-status-txt');
+            if (dot) {
+                dot.className = mode === 'ok'
+                    ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                    : (mode === 'wait' ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse' : 'w-2.5 h-2.5 rounded-full bg-rose-500');
+            }
+            if (txt) txt.textContent = label;
+        }
 
         function triggerPlayerJoinedAlert(profile) {
             if (!profile) return;
@@ -3291,55 +3389,436 @@
             if (toast) {
                 toast.classList.remove('hidden');
                 if (joinToastTimer) clearTimeout(joinToastTimer);
-                joinToastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+                joinToastTimer = setTimeout(() => toast.classList.add('hidden'), 4400);
             }
-            pushKillFeed(`🔔 <span class="text-emerald-300">${profile.name || 'Guerrero'}</span> se conectó en vivo`, 'border-emerald-400');
+            pushKillFeed(`🔔 <span class="text-emerald-300">${profile.name || 'Guerrero'}</span> entró en vivo a la partida`, 'border-emerald-400');
         }
 
-        async function initFirebaseBackend() {
-            const dot = document.getElementById('cloud-status-dot');
-            const txt = document.getElementById('cloud-status-txt');
+        function initLocalBroadcastChannel() {
+            if (bcChannel) return;
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    throw new Error('Modo Local');
+                if (typeof BroadcastChannel !== 'undefined') {
+                    bcChannel = new BroadcastChannel(TOPIC_ROOT);
+                    bcChannel.onmessage = (ev) => {
+                        if (ev.data && ev.data.topic && ev.data.payload) {
+                            processTopicObject(ev.data.topic, ev.data.payload);
+                        }
+                    };
                 }
+            } catch (e) {}
+        }
+
+        async function tryInitCanvasFirebase() {
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) return false;
+            try {
+                setCloudStatusBadge('wait', 'Conectando Nube...');
                 const [appMod, authMod, fsMod] = await Promise.all([
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
                 ]);
-                fbOps = fsMod;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                app = appMod.initializeApp(firebaseConfig);
-                auth = authMod.getAuth(app);
-                db = fsMod.getFirestore(app);
+                const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(cfg);
+                fbAuth = authMod.getAuth(app);
+                fbDb = fsMod.getFirestore(app);
+                fbMod = fsMod;
+                fbAppId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'guardianes-castillo-arena';
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await authMod.signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await authMod.signInAnonymously(auth);
+                if (!fbAuth.currentUser) {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await authMod.signInWithCustomToken(fbAuth, __initial_auth_token);
+                    } else {
+                        await authMod.signInAnonymously(fbAuth);
+                    }
                 }
-                currentUser = auth.currentUser;
-                if (currentUser && currentUser.uid) {
-                    state.uid = currentUser.uid;
-                }
-
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-                if (txt) txt.textContent = 'Multijugador Cloud Activo';
-            } catch (err) {
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-                if (txt) txt.textContent = 'Modo Local / Bots Activo';
+                netMode = 'firebase';
+                netConnected = true;
+                setCloudStatusBadge('ok', 'Multijugador Cloud Activo');
+                return true;
+            } catch (e) {
+                return false;
             }
         }
 
-        function getRoomDocRef(code) {
-            return fbOps.doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+        function canProbeExternalWebSocket(url) {
+            if (isRestrictedCanvasSandbox()) return false;
+            try {
+                const probe = new WebSocket(url);
+                probe.onerror = () => {};
+                probe.onopen = () => { try { probe.close(); } catch (e) {} };
+                try { probe.close(); } catch (e) {}
+                return true;
+            } catch (err) {
+                return false;
+            }
         }
-        function getPlayersColRef(code) {
-            return fbOps.collection(db, 'artifacts', appId, 'public', 'data', 'rooms', code, 'players');
+
+        async function loadMqttScriptOnDemand() {
+            if (window.mqtt) return true;
+            return new Promise((resolve) => {
+                const sc = document.createElement('script');
+                sc.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js';
+                sc.onload = () => resolve(!!window.mqtt);
+                sc.onerror = () => resolve(false);
+                document.head.appendChild(sc);
+            });
         }
-        function getPlayerDocRef(code, uid) {
-            return fbOps.doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code, 'players', uid);
+
+        async function tryInitExternalWebSocket(idx = 0) {
+            const url = RELAY_BROKERS[idx % RELAY_BROKERS.length];
+            if (!canProbeExternalWebSocket(url)) return false;
+
+            const okLib = await loadMqttScriptOnDemand();
+            if (!okLib || !window.mqtt) return false;
+
+            return new Promise((resolve) => {
+                let settled = false;
+                try {
+                    setCloudStatusBadge('wait', 'Conectando Servidor Global...');
+                    const client = window.mqtt.connect(url, {
+                        clientId: 'gdpro_' + state.uid + '_' + Math.random().toString(36).slice(2, 6),
+                        clean: true,
+                        connectTimeout: 4500,
+                        reconnectPeriod: 2500,
+                        keepalive: 30
+                    });
+                    netClient = client;
+
+                    const timer = setTimeout(() => {
+                        if (!settled) {
+                            settled = true;
+                            try { client.end(true); } catch (e) {}
+                            resolve(false);
+                        }
+                    }, 4800);
+
+                    client.on('connect', () => {
+                        clearTimeout(timer);
+                        netMode = 'mqtt';
+                        netConnected = true;
+                        setCloudStatusBadge('ok', 'Multijugador Global Activo');
+                        if (activeSubscribedCode) {
+                            client.subscribe(`${TOPIC_ROOT}/${activeSubscribedCode}/#`, { qos: 0 });
+                        }
+                        if (!settled) {
+                            settled = true;
+                            resolve(true);
+                        }
+                    });
+
+                    client.on('error', () => {
+                        clearTimeout(timer);
+                        if (!settled) {
+                            settled = true;
+                            try { client.end(true); } catch (e) {}
+                            resolve(false);
+                        }
+                    });
+
+                    client.on('message', (topic, payloadBuf) => {
+                        try {
+                            const raw = new TextDecoder().decode(payloadBuf);
+                            if (raw) processTopicObject(topic, JSON.parse(raw));
+                        } catch (e) {}
+                    });
+                } catch (err) {
+                    if (!settled) {
+                        settled = true;
+                        resolve(false);
+                    }
+                }
+            });
+        }
+
+        async function initNetworkEngine() {
+            initLocalBroadcastChannel();
+
+            // 1. Intentar Cloud Firestore oficial si estamos en Canvas
+            const fbOk = await tryInitCanvasFirebase();
+            if (!fbOk) {
+                // 2. Si estamos alojados fuera de Canvas, conectar por WebSockets seguros
+                const wsOk = await tryInitExternalWebSocket(0) || await tryInitExternalWebSocket(1);
+                if (!wsOk) {
+                    // 3. Modo Multiventana Local sin errores
+                    netMode = 'local';
+                    netConnected = true;
+                    setCloudStatusBadge('ok', 'Sala Local / Multiventana');
+                }
+            }
+
+            if (heartbeatInterval) clearInterval(heartbeatInterval);
+            heartbeatInterval = setInterval(() => {
+                if (!state.isOffline && state.roomCode && netConnected && state.screen !== 'arena') {
+                    publishFastState(false);
+                }
+            }, 1800);
+        }
+
+        async function ensureNetworkConnected() {
+            if (netConnected) return true;
+            await initNetworkEngine();
+            return netConnected;
+        }
+
+        function roomTopic(code, sub) {
+            return `${TOPIC_ROOT}/${code}/${sub}`;
+        }
+
+        function netPublish(topic, obj, retain = false) {
+            // Sincronizar siempre en pestañas locales del mismo navegador al instante
+            if (bcChannel) {
+                try { bcChannel.postMessage({ topic, payload: obj }); } catch (e) {}
+            }
+
+            if (netMode === 'mqtt' && netClient && netConnected) {
+                try {
+                    netClient.publish(topic, JSON.stringify(obj), { qos: 0, retain });
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            if (netMode === 'firebase' && fbDb && fbMod && fbAuth && fbAuth.currentUser && activeSubscribedCode) {
+                const prefix = `${TOPIC_ROOT}/${activeSubscribedCode}/`;
+                if (!topic.startsWith(prefix)) return false;
+                const sub = topic.slice(prefix.length);
+
+                (async () => {
+                    try {
+                        if (sub === 'room') {
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'arena_rooms', activeSubscribedCode);
+                            await fbMod.setDoc(ref, obj, { merge: true });
+                        } else if (sub.startsWith('profile/')) {
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_peers_${activeSubscribedCode}`, state.uid);
+                            await fbMod.setDoc(ref, { profile: obj, updatedAt: Date.now() }, { merge: true });
+                        } else if (sub === 'hello') {
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_peers_${activeSubscribedCode}`, state.uid);
+                            await fbMod.setDoc(ref, { hello: obj, updatedAt: Date.now() }, { merge: true });
+                        } else if (sub.startsWith('state/')) {
+                            const nowMs = Date.now();
+                            if (nowMs - lastFirestoreFastWrite < 130) return;
+                            lastFirestoreFastWrite = nowMs;
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_peers_${activeSubscribedCode}`, state.uid);
+                            await fbMod.setDoc(ref, { state: obj, updatedAt: nowMs }, { merge: true });
+                        } else if (sub.startsWith('hit/')) {
+                            const targetUid = sub.slice(4);
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_events_${activeSubscribedCode}`, targetUid);
+                            await fbMod.setDoc(ref, { hit: obj }, { merge: true });
+                        } else if (sub.startsWith('ko/')) {
+                            const targetUid = sub.slice(3);
+                            const ref = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_events_${activeSubscribedCode}`, targetUid);
+                            await fbMod.setDoc(ref, { ko: obj }, { merge: true });
+                        }
+                    } catch (e) {}
+                })();
+                return true;
+            }
+
+            return netMode === 'local';
+        }
+
+        function processTopicObject(topic, data) {
+            if (!activeSubscribedCode || !data) return;
+            const prefix = `${TOPIC_ROOT}/${activeSubscribedCode}/`;
+            if (!topic.startsWith(prefix)) return;
+
+            const sub = topic.slice(prefix.length);
+            const nowMs = Date.now();
+
+            // 1. Estado Global de la Sala (Soporta Hot-Join / Entrada Directa)
+            if (sub === 'room') {
+                if (!data.roomCode) return;
+                currentRoomData = data;
+                if (roomWaitResolver) {
+                    const r = roomWaitResolver;
+                    roomWaitResolver = null;
+                    r(data);
+                }
+
+                const prevStatus = state.roomStatus;
+                const prevStage = state.stageIndex;
+
+                state.roomStatus = data.status || 'lobby';
+                state.combatMode = data.combatMode || 'arena';
+                state.botsEnabled = !!data.botsEnabled;
+                if (typeof data.bossHp === 'number') state.bossHp = data.bossHp;
+
+                if (Array.isArray(data.collectedKeys)) {
+                    state.collectedKeys = data.collectedKeys;
+                    if (state.screen === 'arena') {
+                        data.collectedKeys.forEach(k => pickedKeys.add(k));
+                    }
+                }
+
+                const remoteStage = typeof data.stageIndex === 'number' ? data.stageIndex : 0;
+                state.stageIndex = remoteStage;
+                updateLobbyUiFromState();
+
+                if (state.roomStatus === 'playing') {
+                    if (state.screen === 'lobby') {
+                        completingStageLock = false;
+                        startArenaStage(remoteStage);
+                        pushKillFeed(`🚀 ¡Entraste en vivo a la Sala <span class="text-amber-300">${activeSubscribedCode}</span>!`, 'border-emerald-400');
+                    } else if (state.screen === 'arena' && remoteStage !== prevStage) {
+                        completingStageLock = false;
+                        startArenaStage(remoteStage);
+                    } else if (state.screen === 'results' && (prevStatus === 'victory' || remoteStage !== prevStage)) {
+                        completingStageLock = false;
+                        startArenaStage(remoteStage);
+                    }
+                } else if (state.roomStatus === 'victory' && state.screen === 'arena') {
+                    showStageResultsScreen();
+                }
+                return;
+            }
+
+            // 2. Solicitud Ping de un invitado recién conectado
+            if (sub === 'ping') {
+                if (data.uid && data.uid !== state.uid) {
+                    writeOwnProfileOnline();
+                    publishFastState(false);
+                    if (state.isHost && currentRoomData) {
+                        netPublish(roomTopic(activeSubscribedCode, 'room'), {
+                            ...currentRoomData,
+                            status: state.screen === 'arena' ? 'playing' : state.roomStatus,
+                            stageIndex: state.stageIndex,
+                            combatMode: state.combatMode,
+                            botsEnabled: state.botsEnabled,
+                            collectedKeys: Array.from(pickedKeys.size ? pickedKeys : state.collectedKeys),
+                            bossHp: state.bossHp,
+                            updatedAt: nowMs
+                        }, true);
+                    }
+                }
+                return;
+            }
+
+            // 3. Aviso en vivo cuando entra un nuevo jugador
+            if (sub === 'hello') {
+                if (data.uid && data.uid !== state.uid) {
+                    const isNew = !state.knownProfileIds.has(data.uid);
+                    state.knownProfileIds.add(data.uid);
+                    state.profiles[data.uid] = {
+                        uid: data.uid,
+                        name: data.name || 'Guerrero',
+                        heroId: data.heroId || 'knight',
+                        facePhoto: data.photoDataUrl || '',
+                        isHost: !!data.isHost,
+                        lastSeen: nowMs
+                    };
+                    if (data.photoDataUrl) getCachedFace(data.photoDataUrl);
+                    if (isNew && (nowMs - (data.ts || 0) < 10000)) {
+                        triggerPlayerJoinedAlert(state.profiles[data.uid]);
+                    }
+                    renderLobbyRoster();
+                    updateHudCards();
+                }
+                return;
+            }
+
+            // 4. Perfil con Rostro Real
+            if (sub.startsWith('profile/')) {
+                if (!data.uid) return;
+                const isFirstSeen = !state.knownProfileIds.has(data.uid);
+                state.knownProfileIds.add(data.uid);
+
+                state.profiles[data.uid] = {
+                    uid: data.uid,
+                    name: data.name || 'Guerrero',
+                    heroId: data.heroId || 'knight',
+                    facePhoto: data.photoDataUrl || '',
+                    isHost: !!data.isHost,
+                    lastSeen: data.lastSeen || nowMs
+                };
+                if (data.photoDataUrl) getCachedFace(data.photoDataUrl);
+
+                if (data.uid !== state.uid) {
+                    if (!state.remoteStates[data.uid]) {
+                        const sp = stage ? stage.spawn : { x: 220, y: 1500 };
+                        state.remoteStates[data.uid] = {
+                            uid: data.uid,
+                            name: data.name || 'Guerrero',
+                            heroId: data.heroId || 'knight',
+                            x: data.x || sp.x,
+                            y: data.y || sp.y,
+                            rx: data.x || sp.x,
+                            ry: data.y || sp.y,
+                            vx: 0, vy: 0, facing: 1,
+                            stability: 100, score: 0, kos: 0,
+                            updatedAt: nowMs
+                        };
+                    }
+                    if (isFirstSeen && state.initialProfilesLoaded) {
+                        triggerPlayerJoinedAlert(state.profiles[data.uid]);
+                    }
+                }
+                renderLobbyRoster();
+                updateHudCards();
+                return;
+            }
+
+            // 5. Posición y Combate en Tiempo Real
+            if (sub.startsWith('state/')) {
+                if (!data.uid || data.uid === state.uid) return;
+                const prev = state.remoteStates[data.uid];
+                state.remoteStates[data.uid] = {
+                    ...(prev || {}),
+                    ...data,
+                    rx: prev && prev.rx !== undefined ? prev.rx : (data.x || 200),
+                    ry: prev && prev.ry !== undefined ? prev.ry : (data.y || 1500),
+                    updatedAt: nowMs
+                };
+                if (!state.profiles[data.uid]) {
+                    state.profiles[data.uid] = {
+                        uid: data.uid,
+                        name: data.name || 'Guerrero',
+                        heroId: data.heroId || 'knight',
+                        facePhoto: '',
+                        isHost: false,
+                        lastSeen: nowMs
+                    };
+                    state.knownProfileIds.add(data.uid);
+                    triggerPlayerJoinedAlert(state.profiles[data.uid]);
+                    renderLobbyRoster();
+                    updateHudCards();
+                }
+                return;
+            }
+
+            // 6. Impacto de Empujón / Ataque recibido
+            if (sub === `hit/${state.uid}`) {
+                if (data.seq && data.seq !== processedHitSeq && (nowMs - (data.ts || 0) < 6000)) {
+                    processedHitSeq = data.seq;
+                    if (state.screen === 'arena') {
+                        receiveKnockback(
+                            data.vx || 10,
+                            data.vy || -8,
+                            data.attackerId,
+                            data.attackerName || 'Rival',
+                            data.dmg || 22,
+                            `💥 ¡${data.attackerName || 'RIVAL'}!`
+                        );
+                    }
+                }
+                return;
+            }
+
+            // 7. Premio de Ring-Out KO
+            if (sub === `ko/${state.uid}`) {
+                if (data.seq && data.seq !== processedKoSeq && (nowMs - (data.ts || 0) < 7000)) {
+                    processedKoSeq = data.seq;
+                    player.kos++;
+                    player.score += 150;
+                    sfx.ko();
+                    spawnConfettiBurst(35);
+                    if (state.screen === 'arena') {
+                        addFloatingText(player.x, player.y - 78, '💥 ¡RING-OUT KO! +150 PTS', '#4ade80');
+                        pushKillFeed(`🏆 ¡Botaste a <span class="text-rose-300">${data.victimName || 'Rival'}</span> de la plataforma! <span class="text-emerald-400">+150 pts</span>`, 'border-amber-400');
+                    }
+                }
+                return;
+            }
         }
 
         function generateRoomCode() {
@@ -3386,8 +3865,16 @@
         }
 
         function detachRoomListeners() {
-            if (unsubRoom) { unsubRoom(); unsubRoom = null; }
-            if (unsubPlayers) { unsubPlayers(); unsubPlayers = null; }
+            if (netMode === 'mqtt' && netClient && activeSubscribedCode) {
+                try { netClient.unsubscribe(`${TOPIC_ROOT}/${activeSubscribedCode}/#`); } catch (e) {}
+            }
+            if (fbUnsubs.length) {
+                fbUnsubs.forEach(u => { try { u(); } catch (e) {} });
+                fbUnsubs = [];
+            }
+            activeSubscribedCode = '';
+            currentRoomData = null;
+            roomWaitResolver = null;
         }
 
         function ensurePlayerName() {
@@ -3401,249 +3888,152 @@
             return state.name;
         }
 
+        async function updateRoomStateOnline(patch = {}) {
+            if (state.isOffline || !state.roomCode) return;
+            const ok = await ensureNetworkConnected();
+            if (!ok) return;
+            currentRoomData = {
+                ...(currentRoomData || {
+                    roomCode: state.roomCode,
+                    hostId: state.uid,
+                    hostName: state.name || 'Anfitrión'
+                }),
+                ...patch,
+                roomCode: state.roomCode,
+                updatedAt: Date.now()
+            };
+            netPublish(roomTopic(state.roomCode, 'room'), currentRoomData, true);
+        }
+
         async function writeOwnProfileOnline() {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode) return;
-            try {
-                const pRef = getPlayerDocRef(state.roomCode, state.uid);
-                await fbOps.setDoc(pRef, {
-                    uid: state.uid,
-                    name: state.name || 'Guerrero',
-                    heroId: state.heroId,
-                    photoDataUrl: state.facePhoto || state.faceData || '',
-                    isHost: state.isHost,
-                    x: Math.round(player.x),
-                    y: Math.round(player.y),
-                    vx: Number(player.vx.toFixed(2)),
-                    vy: Number(player.vy.toFixed(2)),
-                    facing: player.facing,
-                    stability: Math.round(player.stability),
-                    score: player.score,
-                    kos: player.kos,
-                    emote: player.emote || '',
-                    emoteUntil: player.emoteUntil || 0,
-                    lastSeen: Date.now()
-                }, { merge: true });
-            } catch (e) {}
+            if (state.isOffline || !state.roomCode || !netConnected) return;
+            const profilePayload = {
+                uid: state.uid,
+                name: state.name || 'Guerrero',
+                heroId: state.heroId,
+                photoDataUrl: state.facePhoto || state.faceData || '',
+                isHost: state.isHost,
+                x: Math.round(player.x),
+                y: Math.round(player.y),
+                lastSeen: Date.now()
+            };
+            state.profiles[state.uid] = {
+                uid: state.uid,
+                name: profilePayload.name,
+                heroId: profilePayload.heroId,
+                facePhoto: profilePayload.photoDataUrl,
+                isHost: state.isHost,
+                lastSeen: profilePayload.lastSeen
+            };
+            netPublish(roomTopic(state.roomCode, `profile/${state.uid}`), profilePayload, true);
         }
 
-        async function publishFastState(forceFull = false) {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode) return;
-            try {
-                const nowMs = Date.now();
-                const payload = {
-                    uid: state.uid,
-                    name: state.name || 'Guerrero',
-                    heroId: state.heroId,
-                    x: Math.round(player.x),
-                    y: Math.round(player.y),
-                    vx: Number((player.vx + player.knockVx).toFixed(2)),
-                    vy: Number(player.vy.toFixed(2)),
-                    facing: player.facing,
-                    stability: Math.round(player.stability),
-                    score: player.score,
-                    kos: player.kos,
-                    attackingUntil: player.attackAnim > 2 ? nowMs + 240 : 0,
-                    dashingUntil: player.dashTimer > 1 ? nowMs + 240 : 0,
-                    bubbleUntil: player.shieldBubble > 2 ? nowMs + 350 : 0,
-                    emote: player.emoteUntil > nowMs ? player.emote : '',
-                    emoteUntil: player.emoteUntil || 0,
-                    lastSeen: nowMs
-                };
-                if (forceFull && (state.facePhoto || state.faceData)) {
-                    payload.photoDataUrl = state.facePhoto || state.faceData;
-                }
-                await fbOps.setDoc(getPlayerDocRef(state.roomCode, state.uid), payload, { merge: true });
-            } catch (e) {}
+        function publishFastState(forceFull = false) {
+            if (state.isOffline || !state.roomCode || !netConnected) return;
+            const nowMs = Date.now();
+            const payload = {
+                uid: state.uid,
+                name: state.name || 'Guerrero',
+                heroId: state.heroId,
+                x: Math.round(player.x),
+                y: Math.round(player.y),
+                vx: Number((player.vx + player.knockVx).toFixed(2)),
+                vy: Number(player.vy.toFixed(2)),
+                facing: player.facing,
+                stability: Math.round(player.stability),
+                score: player.score,
+                kos: player.kos,
+                attackingUntil: player.attackAnim > 2 ? nowMs + 240 : 0,
+                dashingUntil: player.dashTimer > 1 ? nowMs + 240 : 0,
+                bubbleUntil: player.shieldBubble > 2 ? nowMs + 350 : 0,
+                emote: player.emoteUntil > nowMs ? player.emote : '',
+                emoteUntil: player.emoteUntil || 0,
+                ts: nowMs
+            };
+            netPublish(roomTopic(state.roomCode, `state/${state.uid}`), payload, false);
+            if (forceFull) writeOwnProfileOnline();
         }
 
-        async function sendPendingHitToRemote(targetUid, vx, vy, dmg) {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode || !targetUid) return;
-            try {
-                await fbOps.setDoc(getPlayerDocRef(state.roomCode, targetUid), {
-                    hitEvent: {
-                        seq: Date.now() + Math.floor(Math.random() * 999),
-                        vx: Number(vx.toFixed(2)),
-                        vy: Number(vy.toFixed(2)),
-                        dmg: Math.round(dmg),
-                        attackerId: state.uid,
-                        attackerName: state.name || 'Rival',
-                        ts: Date.now()
-                    }
-                }, { merge: true });
-            } catch (e) {}
+        function sendPendingHitToRemote(targetUid, vx, vy, dmg) {
+            if (state.isOffline || !state.roomCode || !targetUid || !netConnected) return;
+            netPublish(roomTopic(state.roomCode, `hit/${targetUid}`), {
+                seq: Date.now() + Math.floor(Math.random() * 999),
+                vx: Number(vx.toFixed(2)),
+                vy: Number(vy.toFixed(2)),
+                dmg: Math.round(dmg),
+                attackerId: state.uid,
+                attackerName: state.name || 'Rival',
+                ts: Date.now()
+            }, false);
         }
 
-        async function awardRemotePlayerKO(killerUid, victimName) {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode || !killerUid) return;
-            try {
-                await fbOps.setDoc(getPlayerDocRef(state.roomCode, killerUid), {
-                    koAwardEvent: {
-                        seq: Date.now() + Math.floor(Math.random() * 999),
-                        victimName: victimName || 'Rival',
-                        ts: Date.now()
-                    }
-                }, { merge: true });
-            } catch (e) {}
+        function awardRemotePlayerKO(killerUid, victimName) {
+            if (state.isOffline || !state.roomCode || !killerUid || !netConnected) return;
+            netPublish(roomTopic(state.roomCode, `ko/${killerUid}`), {
+                seq: Date.now() + Math.floor(Math.random() * 999),
+                victimName: victimName || 'Rival',
+                ts: Date.now()
+            }, false);
         }
 
-        async function syncCollectedKeysOnline() {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode) return;
-            try {
-                const arr = Array.from(pickedKeys);
-                state.collectedKeys = arr;
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), {
-                    collectedKeys: arr,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {}
+        function syncCollectedKeysOnline() {
+            if (state.isOffline || !state.roomCode) return;
+            const arr = Array.from(pickedKeys);
+            state.collectedKeys = arr;
+            updateRoomStateOnline({ collectedKeys: arr });
         }
 
-        async function syncBossHpOnline(newHp) {
-            if (!db || !fbOps || !currentUser || state.isOffline || !state.roomCode) return;
-            try {
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), {
-                    bossHp: newHp,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {}
+        function syncBossHpOnline(newHp) {
+            if (state.isOffline || !state.roomCode) return;
+            updateRoomStateOnline({ bossHp: newHp });
         }
 
-        // Suscripción en tiempo real a la Sala y Jugadores (SOLUCIONA LATE-JOIN Y AVISOS DE CONEXIÓN)
         function subscribeToMultiplayerRoom(code) {
-            if (!db || !fbOps || !currentUser) return;
-            detachRoomListeners();
+            if (fbUnsubs.length) {
+                fbUnsubs.forEach(u => { try { u(); } catch (e) {} });
+                fbUnsubs = [];
+            }
+            if (netMode === 'mqtt' && netClient) {
+                if (activeSubscribedCode && activeSubscribedCode !== code) {
+                    try { netClient.unsubscribe(`${TOPIC_ROOT}/${activeSubscribedCode}/#`); } catch (e) {}
+                }
+                netClient.subscribe(`${TOPIC_ROOT}/${code}/#`, { qos: 0 });
+            }
 
+            activeSubscribedCode = code;
             state.knownProfileIds = new Set([state.uid]);
             state.initialProfilesLoaded = false;
 
-            // 1. Escuchar estado global de la Sala (status, stageIndex, collectedKeys, bossHp, combatMode)
-            unsubRoom = fbOps.onSnapshot(
-                getRoomDocRef(code),
-                (snap) => {
-                    if (!snap.exists()) return;
-                    const data = snap.data();
-                    const prevStatus = state.roomStatus;
-                    const prevStage = state.stageIndex;
+            if (netMode === 'firebase' && fbDb && fbMod && fbAuth && fbAuth.currentUser) {
+                const roomRef = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'arena_rooms', code);
+                const peersCol = fbMod.collection(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_peers_${code}`);
+                const myEventsRef = fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', `arena_events_${code}`, state.uid);
 
-                    state.roomStatus = data.status || 'lobby';
-                    state.combatMode = data.combatMode || 'arena';
-                    state.botsEnabled = !!data.botsEnabled;
-                    if (typeof data.bossHp === 'number') state.bossHp = data.bossHp;
-
-                    // Sincronizar llaves rúnicas recogidas por cualquier compañero
-                    if (Array.isArray(data.collectedKeys)) {
-                        state.collectedKeys = data.collectedKeys;
-                        if (state.screen === 'arena') {
-                            data.collectedKeys.forEach(k => pickedKeys.add(k));
-                        }
+                fbUnsubs.push(fbMod.onSnapshot(roomRef, (snap) => {
+                    if (snap.exists()) {
+                        processTopicObject(roomTopic(code, 'room'), snap.data());
                     }
+                }, () => {}));
 
-                    const remoteStage = typeof data.stageIndex === 'number' ? data.stageIndex : 0;
-                    updateLobbyUiFromState();
-
-                    // SOLUCIÓN CRÍTICA DE HOT-JOIN / LATE-JOIN:
-                    // Si la sala YA está en 'playing' (porque el anfitrión ya inició antes o acaba de iniciar),
-                    // meter al jugador DIRECTO a la etapa activa sin dejarlo esperando en el lobby!
-                    if (state.roomStatus === 'playing') {
-                        if (state.screen === 'lobby' || state.screen === 'home') {
-                            completingStageLock = false;
-                            startArenaStage(remoteStage);
-                            pushKillFeed(`🚀 ¡Conectado en vivo a la Sala <span class="text-amber-300">${code}</span>!`, 'border-emerald-400');
-                        } else if (state.screen === 'arena' && remoteStage !== prevStage) {
-                            completingStageLock = false;
-                            startArenaStage(remoteStage);
-                        } else if (state.screen === 'results' && (prevStatus === 'victory' || remoteStage !== prevStage)) {
-                            completingStageLock = false;
-                            startArenaStage(remoteStage);
-                        }
-                    } else if (state.roomStatus === 'victory' && state.screen === 'arena') {
-                        showStageResultsScreen();
-                    }
-                },
-                (err) => {
-                    console.warn('Error listener sala:', err);
-                }
-            );
-
-            // 2. Escuchar colección de jugadores conectados en tiempo real
-            unsubPlayers = fbOps.onSnapshot(
-                getPlayersColRef(code),
-                (qs) => {
-                    const nowMs = Date.now();
-                    const nextProfiles = {};
-                    const nextRemotes = {};
-
+                fbUnsubs.push(fbMod.onSnapshot(peersCol, (qs) => {
                     qs.forEach((docSnap) => {
                         const d = docSnap.data();
-                        if (!d || !d.uid) return;
-
-                        nextProfiles[d.uid] = {
-                            uid: d.uid,
-                            name: d.name || 'Guerrero',
-                            heroId: d.heroId || 'knight',
-                            facePhoto: d.photoDataUrl || '',
-                            isHost: !!d.isHost,
-                            lastSeen: d.lastSeen || nowMs
-                        };
-                        if (d.photoDataUrl) getCachedFace(d.photoDataUrl);
-
-                        // Detectar NUEVO JUGADOR que entra al lobby o en mitad de la partida
-                        if (!state.knownProfileIds.has(d.uid)) {
-                            state.knownProfileIds.add(d.uid);
-                            if (state.initialProfilesLoaded && d.uid !== state.uid) {
-                                triggerPlayerJoinedAlert(nextProfiles[d.uid]);
-                            }
-                        }
-
-                        if (d.uid === state.uid) {
-                            // Procesar empujón recibido desde otro dispositivo
-                            if (d.hitEvent && d.hitEvent.seq && d.hitEvent.seq !== processedHitSeq && (nowMs - (d.hitEvent.ts || 0) < 5000)) {
-                                processedHitSeq = d.hitEvent.seq;
-                                if (state.screen === 'arena') {
-                                    receiveKnockback(
-                                        d.hitEvent.vx || 10,
-                                        d.hitEvent.vy || -8,
-                                        d.hitEvent.attackerId,
-                                        d.hitEvent.attackerName || 'Rival',
-                                        d.hitEvent.dmg || 22,
-                                        `💥 ¡${d.hitEvent.attackerName || 'RIVAL'}!`
-                                    );
-                                }
-                            }
-                            // Procesar premio de Ring-Out KO cuando botamos a un amigo fuera de la plataforma
-                            if (d.koAwardEvent && d.koAwardEvent.seq && d.koAwardEvent.seq !== processedKoSeq && (nowMs - (d.koAwardEvent.ts || 0) < 6000)) {
-                                processedKoSeq = d.koAwardEvent.seq;
-                                player.kos++;
-                                player.score += 150;
-                                sfx.ko();
-                                spawnConfettiBurst(35);
-                                if (state.screen === 'arena') {
-                                    addFloatingText(player.x, player.y - 78, '💥 ¡RING-OUT KO! +150 PTS', '#4ade80');
-                                    pushKillFeed(`🏆 ¡Botaste a <span class="text-rose-300">${d.koAwardEvent.victimName}</span> de la plataforma! <span class="text-emerald-400">+150 pts</span>`, 'border-amber-400');
-                                }
-                            }
-                        } else {
-                            const prev = state.remoteStates[d.uid];
-                            nextRemotes[d.uid] = {
-                                ...d,
-                                rx: prev && prev.rx !== undefined ? prev.rx : (d.x || 200),
-                                ry: prev && prev.ry !== undefined ? prev.ry : (d.y || 1500),
-                                updatedAt: d.lastSeen || nowMs
-                            };
-                        }
+                        if (!d) return;
+                        if (d.profile) processTopicObject(roomTopic(code, `profile/${docSnap.id}`), d.profile);
+                        if (d.hello) processTopicObject(roomTopic(code, 'hello'), d.hello);
+                        if (d.state) processTopicObject(roomTopic(code, `state/${docSnap.id}`), d.state);
                     });
+                }, () => {}));
 
-                    state.initialProfilesLoaded = true;
-                    state.profiles = nextProfiles;
-                    state.remoteStates = nextRemotes;
+                fbUnsubs.push(fbMod.onSnapshot(myEventsRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const ev = snap.data();
+                    if (ev.hit) processTopicObject(roomTopic(code, `hit/${state.uid}`), ev.hit);
+                    if (ev.ko) processTopicObject(roomTopic(code, `ko/${state.uid}`), ev.ko);
+                }, () => {}));
+            }
 
-                    renderLobbyRoster();
-                    updateHudCards();
-                },
-                (err) => {
-                    console.warn('Error listener jugadores:', err);
-                }
-            );
+            setTimeout(() => { state.initialProfilesLoaded = true; }, 900);
         }
 
         // Crear Sala Multijugador como Anfitrión
@@ -3653,43 +4043,40 @@
             state.combatMode = document.getElementById('sel-combat-mode').value || 'arena';
             state.stageIndex = parseInt(document.getElementById('sel-start-stage').value || '0', 10);
 
-            if (!db || !currentUser) {
-                showModal('⚠️', 'SERVIDOR NO DISPONIBLE', 'Iniciando en Modo Práctica con Amigos Bots.');
-                startOfflineBotsPractice();
-                return;
-            }
+            await ensureNetworkConnected();
 
+            detachRoomListeners();
             const code = generateRoomCode();
             state.roomCode = code;
             state.isHost = true;
             state.isOffline = false;
             state.roomStatus = 'lobby';
             state.botsEnabled = false;
+            state.bots = [];
+            state.profiles = {};
+            state.remoteStates = {};
             state.collectedKeys = [];
             state.bossHp = 100;
 
-            try {
-                await fbOps.setDoc(getRoomDocRef(code), {
-                    roomCode: code,
-                    hostId: state.uid,
-                    hostName: state.name,
-                    status: 'lobby',
-                    stageIndex: state.stageIndex,
-                    combatMode: state.combatMode,
-                    botsEnabled: false,
-                    collectedKeys: [],
-                    bossHp: 100,
-                    portalOpen: false,
-                    updatedAt: Date.now()
-                });
+            subscribeToMultiplayerRoom(code);
 
-                await writeOwnProfileOnline();
-                renderQrGraphics(code);
-                switchMenuScreen('lobby');
-                subscribeToMultiplayerRoom(code);
-            } catch (e) {
-                showModal('⚠️', 'ERROR AL CREAR SALA', 'No pudimos conectar con la nube. Puedes probar de nuevo o jugar con Amigos Bots.');
-            }
+            await updateRoomStateOnline({
+                roomCode: code,
+                hostId: state.uid,
+                hostName: state.name,
+                status: 'lobby',
+                stageIndex: state.stageIndex,
+                combatMode: state.combatMode,
+                botsEnabled: false,
+                collectedKeys: [],
+                bossHp: 100
+            });
+
+            await writeOwnProfileOnline();
+            renderQrGraphics(code);
+            renderLobbyRoster();
+            updateLobbyUiFromState();
+            switchMenuScreen('lobby');
         }
 
         // Unirse a Sala Existente por Código de 4 Letras o Link Directo (?room=XXXX)
@@ -3701,47 +4088,78 @@
                 showModal('🔑', 'CÓDIGO INCOMPLETO', 'Escribe las 4 letras o números del código de la sala.');
                 return;
             }
-            if (!db || !fbOps || !currentUser) {
-                showModal('⏳', 'CONECTANDO...', 'Espera un segundo a que el servidor multijugador termine de conectar e intenta de nuevo.');
+
+            await ensureNetworkConnected();
+
+            detachRoomListeners();
+            state.profiles = {};
+            state.remoteStates = {};
+            state.bots = [];
+
+            let rData = null;
+
+            if (netMode === 'firebase' && fbDb && fbMod && fbAuth && fbAuth.currentUser) {
+                try {
+                    const snap = await fbMod.getDoc(fbMod.doc(fbDb, 'artifacts', fbAppId, 'public', 'data', 'arena_rooms', code));
+                    if (snap.exists()) rData = snap.data();
+                } catch (e) {}
+                subscribeToMultiplayerRoom(code);
+            } else {
+                const roomPromise = new Promise((resolve) => {
+                    roomWaitResolver = resolve;
+                    setTimeout(() => {
+                        if (roomWaitResolver) {
+                            roomWaitResolver = null;
+                            resolve(currentRoomData);
+                        }
+                    }, 2000);
+                });
+                subscribeToMultiplayerRoom(code);
+                netPublish(roomTopic(code, 'ping'), { uid: state.uid, ts: Date.now() }, false);
+                rData = await roomPromise;
+            }
+
+            if (!rData || !rData.roomCode) {
+                detachRoomListeners();
+                showModal('🔍', 'SALA NO ENCONTRADA', `No encontramos una sala activa con el código ${code}. Revisa las 4 letras con el anfitrión.`);
                 return;
             }
 
-            try {
-                const rSnap = await fbOps.getDoc(getRoomDocRef(code));
-                if (!rSnap.exists()) {
-                    showModal('🔍', 'SALA NO ENCONTRADA', `No encontramos ninguna sala con el código ${code}. Verifica las 4 letras con el anfitrión.`);
-                    return;
-                }
+            currentRoomData = rData;
+            state.roomCode = code;
+            state.isHost = (rData.hostId === state.uid);
+            state.isOffline = false;
+            state.roomStatus = rData.status || 'lobby';
+            state.stageIndex = typeof rData.stageIndex === 'number' ? rData.stageIndex : 0;
+            state.combatMode = rData.combatMode || 'arena';
+            state.botsEnabled = !!rData.botsEnabled;
+            state.collectedKeys = Array.isArray(rData.collectedKeys) ? rData.collectedKeys : [];
+            state.bossHp = typeof rData.bossHp === 'number' ? rData.bossHp : 100;
 
-                const rData = rSnap.data();
-                state.roomCode = code;
-                state.isHost = (rData.hostId === state.uid);
-                state.isOffline = false;
-                state.roomStatus = rData.status || 'lobby';
-                state.stageIndex = typeof rData.stageIndex === 'number' ? rData.stageIndex : 0;
-                state.combatMode = rData.combatMode || 'arena';
-                state.botsEnabled = !!rData.botsEnabled;
-                state.collectedKeys = Array.isArray(rData.collectedKeys) ? rData.collectedKeys : [];
-                state.bossHp = typeof rData.bossHp === 'number' ? rData.bossHp : 100;
+            const stPreview = buildStageData(state.stageIndex);
+            player.x = stPreview.spawn.x + 45;
+            player.y = stPreview.spawn.y;
 
-                // Posicionar inicialmente en el punto de aparición de la etapa activa
-                const stPreview = buildStageData(state.stageIndex);
-                player.x = stPreview.spawn.x + 40;
-                player.y = stPreview.spawn.y;
+            await writeOwnProfileOnline();
+            netPublish(roomTopic(code, 'hello'), {
+                uid: state.uid,
+                name: state.name,
+                heroId: state.heroId,
+                photoDataUrl: state.facePhoto || state.faceData || '',
+                isHost: state.isHost,
+                ts: Date.now()
+            }, false);
+            publishFastState(false);
 
-                await writeOwnProfileOnline();
-                renderQrGraphics(code);
-                subscribeToMultiplayerRoom(code);
+            renderQrGraphics(code);
+            renderLobbyRoster();
+            updateLobbyUiFromState();
 
-                // SI EL ANFITRIÓN YA INICIÓ LA PARTIDA, ENTRAR DIRECTO A LA ETAPA SIN QUEDAR BLOQUEADO
-                if (state.roomStatus === 'playing') {
-                    startArenaStage(state.stageIndex);
-                    pushKillFeed(`⚡ ¡Entraste en vivo a la Sala <span class="text-amber-300">${code}</span>!`, 'border-emerald-400');
-                } else {
-                    switchMenuScreen('lobby');
-                }
-            } catch (e) {
-                showModal('⚠️', 'ERROR DE CONEXIÓN', 'No se pudo entrar a la sala. Verifica tu conexión e inténtalo otra vez.');
+            if (state.roomStatus === 'playing') {
+                startArenaStage(state.stageIndex);
+                pushKillFeed(`⚡ ¡Conectado en vivo a la Sala <span class="text-amber-300">${code}</span>!`, 'border-emerald-400');
+            } else {
+                switchMenuScreen('lobby');
             }
         }
 
@@ -3774,22 +4192,19 @@
             const chosenCombat = document.getElementById('lobby-sel-combat').value || 'arena';
             state.stageIndex = chosenStage;
             state.combatMode = chosenCombat;
+            state.roomStatus = 'playing';
             state.collectedKeys = [];
             state.bossHp = 100;
 
-            try {
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), {
-                    status: 'playing',
-                    stageIndex: chosenStage,
-                    combatMode: chosenCombat,
-                    botsEnabled: state.botsEnabled,
-                    collectedKeys: [],
-                    bossHp: 100,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {
-                startArenaStage(chosenStage);
-            }
+            await updateRoomStateOnline({
+                status: 'playing',
+                stageIndex: chosenStage,
+                combatMode: chosenCombat,
+                botsEnabled: state.botsEnabled,
+                collectedKeys: [],
+                bossHp: 100
+            });
+            startArenaStage(chosenStage);
         }
 
         async function completeCurrentStage() {
@@ -3798,15 +4213,11 @@
             player.score += 300;
             sfx.stageClear();
             spawnConfettiBurst(85);
-            await publishFastState(false);
+            publishFastState(false);
 
-            if (!state.isOffline && state.roomCode && db && fbOps && currentUser) {
-                try {
-                    await fbOps.updateDoc(getRoomDocRef(state.roomCode), {
-                        status: 'victory',
-                        updatedAt: Date.now()
-                    });
-                } catch (e) {}
+            if (!state.isOffline && state.roomCode) {
+                state.roomStatus = 'victory';
+                await updateRoomStateOnline({ status: 'victory' });
             }
             showStageResultsScreen();
         }
@@ -3923,17 +4334,17 @@
             }
             if (!state.isHost) return;
 
-            try {
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), {
-                    status: 'playing',
-                    stageIndex: nextIdx,
-                    collectedKeys: [],
-                    bossHp: 100,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {
-                startArenaStage(nextIdx);
-            }
+            state.stageIndex = nextIdx;
+            state.roomStatus = 'playing';
+            state.collectedKeys = [];
+            state.bossHp = 100;
+            await updateRoomStateOnline({
+                status: 'playing',
+                stageIndex: nextIdx,
+                collectedKeys: [],
+                bossHp: 100
+            });
+            startArenaStage(nextIdx);
         }
 
         // =========================================================================
@@ -4331,22 +4742,22 @@
 
             // Lobby Controles
             on('lobby-sel-stage', 'change', async (e) => {
-                if (!state.isHost || state.isOffline || !fbOps) return;
+                if (!state.isHost || state.isOffline) return;
                 state.stageIndex = parseInt(e.target.value, 10);
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), { stageIndex: state.stageIndex, updatedAt: Date.now() });
+                await updateRoomStateOnline({ stageIndex: state.stageIndex });
             });
             on('lobby-sel-combat', 'change', async (e) => {
-                if (!state.isHost || state.isOffline || !fbOps) return;
+                if (!state.isHost || state.isOffline) return;
                 state.combatMode = e.target.value;
-                await fbOps.updateDoc(getRoomDocRef(state.roomCode), { combatMode: state.combatMode, updatedAt: Date.now() });
+                await updateRoomStateOnline({ combatMode: state.combatMode });
             });
             on('btn-toggle-bots', 'click', async () => {
                 sfx.ui();
                 state.botsEnabled = !state.botsEnabled;
                 const b = document.getElementById('btn-toggle-bots');
                 if (b) b.textContent = `🤖 Bots Rivales: ${state.botsEnabled ? 'ON' : 'OFF'}`;
-                if (!state.isOffline && state.isHost && state.roomCode && fbOps) {
-                    await fbOps.updateDoc(getRoomDocRef(state.roomCode), { botsEnabled: state.botsEnabled, updatedAt: Date.now() });
+                if (!state.isOffline && state.isHost && state.roomCode) {
+                    await updateRoomStateOnline({ botsEnabled: state.botsEnabled });
                 }
             });
 
@@ -4356,10 +4767,11 @@
             });
             on('btn-guest-sync', 'click', async () => {
                 sfx.ui();
-                if (!state.roomCode || !db || !fbOps) return;
-                const snap = await fbOps.getDoc(getRoomDocRef(state.roomCode));
-                if (snap.exists() && snap.data().status === 'playing') {
-                    startArenaStage(snap.data().stageIndex || 0);
+                if (!state.roomCode) return;
+                await ensureNetworkConnected();
+                netPublish(roomTopic(state.roomCode, 'ping'), { uid: state.uid, ts: Date.now() }, false);
+                if (currentRoomData && currentRoomData.status === 'playing') {
+                    startArenaStage(currentRoomData.stageIndex || 0);
                 }
             });
 
@@ -4425,8 +4837,8 @@
                 if (!state.botsEnabled) state.bots = [];
                 else syncBotsForMatch();
                 updateHudCards();
-                if (!state.isOffline && state.isHost && state.roomCode && fbOps) {
-                    await fbOps.updateDoc(getRoomDocRef(state.roomCode), { botsEnabled: state.botsEnabled, updatedAt: Date.now() });
+                if (!state.isOffline && state.isHost && state.roomCode) {
+                    await updateRoomStateOnline({ botsEnabled: state.botsEnabled });
                 }
                 pushKillFeed(`🤖 Amigos Bots: <span class="text-cyan-300">${state.botsEnabled ? 'ACTIVADOS' : 'DESACTIVADOS'}</span>`);
             });
@@ -4509,7 +4921,7 @@
             renderHomeHeroGrid();
             setupEvents();
             requestAnimationFrame(mainLoop);
-            await initFirebaseBackend();
+            await initNetworkEngine();
             detectUrlRoomInvite();
         });
     </script>
